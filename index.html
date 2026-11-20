@@ -1023,8 +1023,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .adj-acts.adj-edit{align-items:center} .adj-acts.adj-edit button[data-m]{flex:0 0 42px} .adj-acts .adj-v{min-width:34px;text-align:center;font-size:1.25rem}
 .adj-none{color:var(--muted);text-align:center;margin:10px 0}
 #stable td.sv-p{color:#3fd18a;font-weight:700} #stable td.sv-m{color:#ff7a70}
-#sCat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;flex-wrap:nowrap}
-#sCat .chip{padding:8px 2px;justify-content:center;text-align:center;font-size:.88rem;white-space:nowrap;min-width:0}
+#sCat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible;flex-wrap:nowrap}
+#sCat .chip{padding:6px 2px;justify-content:center;text-align:center;font-size:.8rem;line-height:1.15;white-space:nowrap;min-width:0}
+#sCat .chip .sc-ic{display:block;font-style:normal;font-size:1.05rem;margin-bottom:2px}
 /* convocation envoyée */
 #notifyMsg.conv-ok{background:rgba(63,209,138,.12);border:1px solid rgba(63,209,138,.45);color:var(--ink);border-radius:12px;padding:9px 12px;text-align:left}
 /* fiche joueur un peu plus compacte + glisser entre onglets */
@@ -1892,10 +1893,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       <input type="search" id="sSearch" placeholder="Chercher un joueur" autocomplete="off" aria-label="Chercher un joueur">
 
       <div class="chips" role="group" aria-label="Catégorie" id="sCat">
-        <button type="button" class="chip" data-cat="general" aria-pressed="true">📋 Général</button>
-        <button type="button" class="chip" data-cat="attaque" aria-pressed="false">⚽ Attaque</button>
-        <button type="button" class="chip" data-cat="gardien" aria-pressed="false">🧤 Gardien</button>
-        <button type="button" class="chip" data-cat="notes" aria-pressed="false">🧮 Notes</button>
+        <button type="button" class="chip" data-cat="general" aria-pressed="true"><i class="sc-ic">📋</i>Général</button>
+        <button type="button" class="chip" data-cat="attaque" aria-pressed="false"><i class="sc-ic">⚽</i>Attaque</button>
+        <button type="button" class="chip" data-cat="defense" aria-pressed="false"><i class="sc-ic">🛡️</i>Défense</button>
+        <button type="button" class="chip" data-cat="gardien" aria-pressed="false"><i class="sc-ic">🧤</i>Gardien</button>
+        <button type="button" class="chip" data-cat="notes" aria-pressed="false"><i class="sc-ic">🧮</i>Notes</button>
       </div>
       <div class="chips" role="group" aria-label="Trier par" id="sSort">
         <button type="button" class="chip" data-sort="note" aria-pressed="true">Note</button>
@@ -2037,7 +2039,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       "L'évolution de ses notes (physique, technique, etc.) à chaque modification de sa carte, en petites courbes."]}
   };
   const home=document.getElementById("home"), screen=document.getElementById("screen"), carte=document.getElementById("carte");
-  function show(route){
+  /* v62 : retour = on retrouve sa place. Chaque étape de l'historique reçoit une clé ; la position de défilement y est gardée et remise quand on y revient. */
+  const SCR={}; let scrN=0; try{ history.scrollRestoration="manual"; }catch(e){}
+  function pageKey(){ let st=history.state; if(!st||!st.k){ st=Object.assign({},st||{},{k:"s"+(++scrN)+"-"+Date.now()}); try{ history.replaceState(st,"",location.href); }catch(e){ return null; } } return st.k; }
+  window.addEventListener("scroll",()=>{ const st=history.state; if(st&&st.k&&!st.fsh&&$("#sheet").hidden)SCR[st.k]=window.scrollY; },{passive:true});
+  function show(route){ const k=history.state&&history.state.fsh?null:pageKey(), y=k?SCR[k]:0; showPage(route);
+    if(y>0){ const go=()=>window.scrollTo(0,y); requestAnimationFrame(go); setTimeout(go,120); } }
+  function showPage(route){
     /* lien d'une notif Hall of Fame : on lance la cérémonie par-dessus l'accueil */
     if(/^hof-\d{4}-\d{2}$/.test(route)){ const k=route.slice(4); history.replaceState(null,"",location.pathname+location.search); route="";
       if(started){ const h=computeHof(k); if(h)setTimeout(()=>playHof(h),300); } else pendingHof=k; }
@@ -3245,25 +3253,34 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       mates.forEach(p=>grid.appendChild(sheetOpt(p,()=>{g.ast=p.id;closeSheet();renderLive();})));
       grid.appendChild(plainOpt("Pas de passe décisive",()=>{g.ast=null;closeSheet();renderLive();}));
       body.appendChild(grid);
-    });
+    },{replace:true});   /* v62 : le but est déjà compté → le retour ferme tout, il ne rouvre pas « Qui a marqué ? » (pas de doublon) */
   }
 
   /* --- feuille de choix --- */
   /* v60 : fenêtres navigables (ajustements, « Prévenir », choix du joueur) : chaque niveau = une entrée d'historique.
      Le retour du téléphone remonte d'un niveau ; « Annuler » ferme tout ; une sortie vers un autre écran (adjGo) laisse
      les entrées en place, si bien que le retour de cet écran rouvre la fenêtre là où on l'avait laissée. */
-  const SHN={stack:[]};
+  /* v62 : TOUTES les fenêtres passent dans l'historique du téléphone : le retour ferme la fenêtre (ou revient à la précédente) au lieu de changer d'écran dessous.
+     Fermer une fenêtre remonte l'historique (asynchrone) : ce qui doit se passer juste après (changer d'écran, ouvrir une autre fenêtre) attend la fin du retour (afterSheet). */
+  const SHN={stack:[],pend:0,q:[],t:null};
+  function shFlush(){ SHN.pend=0; clearTimeout(SHN.t); const q=SHN.q.splice(0); q.forEach(f=>{ try{ f(); }catch(e){ console.warn(e); } }); }
+  function afterSheet(fn){ if(SHN.pend)SHN.q.push(fn); else fn(); }
   function drawSheet(s){ $("#sheetTitle").textContent=s.title; $("#sheetSub").textContent=s.sub; const b=$("#sheetBody"); b.innerHTML=""; s.fill(b); $("#sheet").hidden=false; try{ $("#sheet .sheet-card").scrollTop=0; }catch(e){} }
-  function openSheet(title,sub,fill,o){ const s={title,sub,fill};
-    if(o&&o.nav){ SHN.stack.push(s); try{ history.pushState({fsh:SHN.stack.length},"",location.href); }catch(e){} }
-    else if(SHN.stack.length&&!$("#sheet").hidden){ closeSheet(); }   /* une fenêtre simple ferme d'abord les fenêtres navigables */
+  function openSheet(title,sub,fill,o){ if(SHN.pend){ SHN.q.push(()=>openSheet(title,sub,fill,o)); return; }
+    const s={title,sub,fill};
+    if(o&&o.replace&&SHN.stack.length&&!$("#sheet").hidden){ SHN.stack[SHN.stack.length-1]=s; drawSheet(s); return; }   /* remplace la fenêtre du dessus (le retour ne revient pas à l'étape déjà validée) */
+    if(!(o&&o.nav===false)){ SHN.stack.push(s); try{ history.pushState({fsh:SHN.stack.length},"",location.href); }catch(e){} }
     drawSheet(s); }
   function closeSheet(keep){ $("#sheet").hidden=true;
-    if(!keep&&SHN.stack.length){ const n=SHN.stack.length; SHN.stack.length=0; try{ history.go(-n); }catch(e){} } }
+    if(!keep&&SHN.stack.length){ const n=SHN.stack.length; SHN.stack.length=0; SHN.pend++; clearTimeout(SHN.t); SHN.t=setTimeout(shFlush,700); try{ history.go(-n); }catch(e){ shFlush(); } } }
   function sheetBack(){ if(SHN.stack.length>1){ try{ history.back(); }catch(e){} } else closeSheet(); }   /* revient à la fenêtre d'avant (et la redessine) */
   window.addEventListener("popstate",e=>{ const st=e.state;
-    if(st&&st.fsh){ const s=SHN.stack[st.fsh-1]; if(s){ SHN.stack.length=st.fsh; if(SHN.after){ const f=SHN.after; SHN.after=null; $("#sheet").hidden=true; setTimeout(f,0); return; } drawSheet(s); } else if(!$("#sheet").hidden&&SHN.stack.length){ SHN.stack.length=0; $("#sheet").hidden=true; } }
-    else if(SHN.stack.length&&!$("#sheet").hidden){ SHN.stack.length=0; $("#sheet").hidden=true; } });   /* un changement d'écran (location.hash) déclenche aussi popstate : on garde la pile */
+    if(SHN.pend){ shFlush(); return; }   /* fin d'une fermeture par le bouton : rien d'autre à faire */
+    if(st&&st.fsh){ const s=SHN.stack[st.fsh-1]; if(s){ SHN.stack.length=st.fsh; if(SHN.after){ const f=SHN.after; SHN.after=null; $("#sheet").hidden=true; SHN.keep=true; setTimeout(f,0); setTimeout(()=>{ SHN.keep=false; },400); return; } drawSheet(s); }
+      else if(!$("#sheet").hidden&&SHN.stack.length){ SHN.stack.length=0; $("#sheet").hidden=true; }
+      else if($("#sheet").hidden){ try{ history.back(); }catch(x){} }   /* étape d'une fenêtre déjà fermée : on la saute */
+    }
+    else if(SHN.stack.length&&!$("#sheet").hidden){ SHN.stack.length=0; $("#sheet").hidden=true; } });   /* retour depuis la 1re fenêtre : elle se ferme, l'écran dessous ne bouge pas */
   $("#sheetCancel").addEventListener("click",()=>closeSheet());
   $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
   function sheetOpt(p,onPick){ const b=document.createElement("button"); b.type="button"; b.className="sopt";
@@ -3749,7 +3766,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       p.textContent="Le score, les buts, les passes décisives, le MVP, les compositions et l'image du compte rendu de ce match seront supprimés. Les statistiques des joueurs seront recalculées sans ce match. Tu pourras encore l'annuler depuis l'historique.";
       const b=document.createElement("button"); b.type="button"; b.className="danger-fill"; b.textContent="Supprimer le match";
       b.addEventListener("click",()=>{ api("setMatchStatus",ADMIN.code,rec.id,"supprimer").catch(e=>toast("Suppression non enregistrée : "+errMsg(e))); removeMatch(rec); trash.push(rec); redoStack.length=0; closeSheet(); afterChange();
-        location.hash="historique"; toast("Match du "+dShort(rec.date).toLowerCase()+" supprimé."); });
+        afterSheet(()=>{ location.hash="historique"; }); toast("Match du "+dShort(rec.date).toLowerCase()+" supprimé."); });
       body.appendChild(p); body.appendChild(b);
     });
   });
@@ -4024,6 +4041,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const v={by,stints,best:ok[0]||null,dur,rate}; try{ Object.defineProperty(m,"_gk",{value:{sig,v},writable:true,configurable:true,enumerable:false}); }catch(e){} return v;
   }
   /* cumul : { pid: { gm (matchs avec 10 min au goal), min, ga, sv (buts évités), best (meilleur gardien du match) } } */
+  /* v62 : défense, par joueur : buts encaissés par son équipe pendant qu'il était dans le champ (ses minutes au goal sont dans l'onglet Gardien), +/− de son équipe */
+  function defAgg(ms){ const A={};
+    ms.forEach(m=>{ const k=keeperMatch(m), sb=sc(m,"blanc"), sr=sc(m,"rouge");
+      (m.present||[]).forEach(p=>{ if(!m.team[p])return; const sd=m.team[p]==="rouge"?"rouge":"blanc", conc=sd==="rouge"?sb:sr, mine=sd==="rouge"?sr:sb, g=k&&k.by[p];
+        const x=A[p]||(A[p]={n:0,conc:0,pm:0}); x.n++; x.conc+=conc-(g?g.ga:0); x.pm+=mine-conc; }); });
+    return A; }
   function keeperAgg(ms){ const A={};
     ms.forEach(m=>{ const k=keeperMatch(m); if(!k)return;
       Object.keys(k.by).forEach(p=>{ const o=k.by[p]; if(o.min<GK_MINUTES)return; const x=A[p]||(A[p]={gm:0,min:0,ga:0,sv:0,best:0}); x.gm++; x.min+=o.min; x.ga+=o.ga; x.sv+=o.sv; });
@@ -4052,12 +4075,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   const SG={sort:"note",scope:"season",q:"",view:"table",cat:"general",tsort:"note",tdir:-1};
   try{ const v=localStorage.getItem("fut5v5:stats-vue"); if(v==="cards"||v==="table")SG.view=v; }catch(e){}
   document.querySelectorAll("#sView button").forEach(b=>b.addEventListener("click",()=>{ SG.view=b.dataset.view; try{localStorage.setItem("fut5v5:stats-vue",SG.view)}catch(e){} renderStatsGrid(); }));
-  document.querySelectorAll("#sCat .chip").forEach(b=>b.addEventListener("click",()=>{ SG.cat=b.dataset.cat; SG.tsort=SG.cat==="notes"?"note":SG.cat==="attaque"?"g":SG.cat==="gardien"?"sv":"note"; SG.tdir=-1; renderStatsGrid(); }));
+  document.querySelectorAll("#sCat .chip").forEach(b=>b.addEventListener("click",()=>{ SG.cat=b.dataset.cat; SG.tsort=SG.cat==="notes"?"note":SG.cat==="attaque"?"g":SG.cat==="gardien"?"sv":SG.cat==="defense"?"dpm":"note"; SG.tdir=SG.cat==="defense"?1:-1; renderStatsGrid(); }));
   const TCOLS={
     general:[["note","Note",r=>overall(r.p),"rt"],["mp","Matchs<br>joués",r=>r.s.mp],["w","Victoires",r=>r.s.w],["wp","Victoires<br>%",r=>r.s.mp?Math.round(r.s.w/r.s.mp*100):-1,"pc"],
       ["g","Buts",r=>r.s.g],["a","Passes<br>déc.",r=>r.s.a],["mvp","MVP",r=>r.s.mvp],["csc","CSC",r=>r.s.csc],["min","Minutes",r=>r.s.min]],
-    attaque:[["g","Buts",r=>r.s.g],["gpm","Buts par<br>match",r=>r.s.mp?r.s.g/r.s.mp:-1,"d2"],["a","Passes<br>déc.",r=>r.s.a],["apm","Passes par<br>match",r=>r.s.mp?r.s.a/r.s.mp:-1,"d2"],
-      ["ga","Buts +<br>passes",r=>r.s.g+r.s.a],["mpg","Minutes<br>par but",r=>r.s.g?Math.round(r.s.min/r.s.g):-1,"inv"],["mp","Matchs<br>joués",r=>r.s.mp]],
+    attaque:[["g","Buts",r=>r.s.g],["gpm","Buts par<br>match",r=>r.s.mp?r.s.g/r.s.mp:-1,"d2",r=>r.s.mp],["a","Passes<br>déc.",r=>r.s.a],["apm","Passes par<br>match",r=>r.s.mp?r.s.a/r.s.mp:-1,"d2",r=>r.s.mp],
+      ["ga","Buts +<br>passes",r=>r.s.g+r.s.a],["gapm","B + P<br>par match",r=>r.s.mp?(r.s.g+r.s.a)/r.s.mp:-1,"d2",r=>r.s.mp],["mpg","Minutes<br>par but",r=>r.s.g?Math.round(r.s.min/r.s.g):-1,"inv"],["mp","Matchs<br>joués",r=>r.s.mp]],
+    /* v62 : stats défensives = indicateurs d'équipe quand il joue (l'appli ne compte pas les tacles) ; 5e élément = nombre de matchs (moyenne : 3 minimum) */
+    defense:[["dpm","Buts pris<br>par match",r=>r.df&&r.df.n?r.df.conc/r.df.n:-1,"d2",r=>r.df?r.df.n:0],["dpl","+/−<br>par match",r=>r.df&&r.df.n?r.df.pm/r.df.n:null,"sv",r=>r.df?r.df.n:0],
+      ["csc","CSC",r=>r.s.csc],["def","DEF",r=>clamp(r.p.stats.phy),"rt"],["dmp","Matchs<br>joués",r=>r.df?r.df.n:0]],
     notes:[["note","Note",r=>overall(r.p),"rt"],...STATS.map(([k,code])=>[k,code,r=>clamp(r.p.stats[k]),"rt"])],
     gardien:[["sv","Buts<br>évités",r=>r.gk?r.gk.sv:null,"sv"],["gm","Matchs<br>au goal",r=>r.gk?r.gk.gm:null],["gmin","Minutes<br>au goal",r=>r.gk?r.gk.min:null],
       ["gga","Buts<br>encaissés",r=>r.gk?r.gk.ga:null],["gkb","🧤 Meilleur<br>gardien",r=>r.gk?r.gk.best:0],["hm","🧱<br>Le Mur",r=>r.h.mur||0],["gar","GAR",r=>clamp(r.p.stats.gar),"rt"]]
@@ -4066,6 +4092,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const HT=hofTitles(), hofOn=Object.keys(HT).length>0;
     rows.forEach(r=>r.h=HT[r.p.id]||{});
     const GKA=keeperAgg(matches.filter(m=>SG.scope!=="season"||inSeason(CUR_SEASON)(m))), gkOn=Object.keys(GKA).length>0; rows.forEach(r=>r.gk=GKA[r.p.id]||null);
+    if(SG.cat==="defense"){ const DFA=defAgg(matches.filter(m=>SG.scope!=="season"||inSeason(CUR_SEASON)(m))); rows.forEach(r=>r.df=DFA[r.p.id]||null); }
     /* Hall of Fame seulement dans Général ; tout ce qui touche au gardien dans Gardien */
     const cols=TCOLS[SG.cat].concat(hofOn&&SG.cat==="general"?[["hf","🏃<br>Fidèle",r=>r.h.fidele||0],["hc","🎯<br>Caviars",r=>r.h.caviar||0],["hb","⚽<br>Buteur",r=>r.h.buteur||0],["hm","🧱<br>Mur",r=>r.h.mur||0]]:[]);
     if(SG.cat==="gardien"){ rows=rows.filter(r=>r.gk);
@@ -4073,11 +4100,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(!cols.some(c=>c[0]===SG.tsort)){SG.tsort=cols[0][0];SG.tdir=-1;}
     const col=cols.find(c=>c[0]===SG.tsort);
     /* colonnes « minutes par but » : plus petit = meilleur, les joueurs sans valeur toujours en bas */
-    const v=r=>col[2](r), miss=a=>a==null||(a<0&&col[3]!=="sv");
+    const v=r=>col[2](r), miss=a=>a==null||(a<0&&col[3]!=="sv"), few=r=>!!col[4]&&col[4](r)<3;   /* v62 : une moyenne par match = 3 matchs minimum, sinon en bas (chiffre grisé) */
     rows.sort((x,y)=>{ const a=v(x), b=v(y); if(miss(a)&&miss(b))return x.p.name.localeCompare(y.p.name,"fr"); if(miss(a))return 1; if(miss(b))return -1;
+      if(few(x)!==few(y))return few(x)?1:-1;
       return (SG.tdir<0?(b-a):(a-b))||x.p.name.localeCompare(y.p.name,"fr"); });
     const me=myId();
-    const fmt=(c,val)=>{ if(val==null||(val<0&&c[3]!=="sv"))return '<td class="z">–</td>';
+    const fmt=(c,val,r)=>{ if(val==null||(val<0&&c[3]!=="sv"))return '<td class="z">–</td>';
+      if(c[4]&&c[4](r)<3)return '<td class="z">'+(c[3]==="sv"?svTxt(val):val.toLocaleString("fr-FR",{maximumFractionDigits:2}))+'</td>';
       if(c[3]==="sv")return '<td class="'+(val>=0?"sv-p":"sv-m")+'">'+svTxt(val)+'</td>';
       if(c[3]==="rt")return '<td><span class="rt" style="background:#'+badgeCol(val).slice(1)+'">'+val+'</span></td>';
       if(c[3]==="pc")return '<td>'+val+' %</td>';
@@ -4089,12 +4118,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(SG.tsort==="nom")rows.sort((x,y)=>SG.tdir<0?x.p.name.localeCompare(y.p.name,"fr"):y.p.name.localeCompare(x.p.name,"fr"));
     rows.forEach((r,i)=>{
       h+='<tr data-pid="'+r.p.id+'"'+(r.p.id===me?' class="me"':'')+'><td class="nm"><span class="in"><span class="rk">'+(i+1)+'</span><span>'+r.p.name.replace(/</g,"&lt;")+'</span></span></td>'+
-        cols.map(c=>fmt(c,c[2](r))).join("")+'</tr>';
+        cols.map(c=>fmt(c,c[2](r),r)).join("")+'</tr>';
     });
     $("#stable").innerHTML=h+'</tbody>';
     $("#stable").querySelectorAll("th").forEach(th=>th.addEventListener("click",()=>{ const k=th.dataset.k;
-      if(SG.tsort===k)SG.tdir=-SG.tdir; else {SG.tsort=k; SG.tdir=(k==="nom"||k==="mpg")?1:-1;} renderStatsGrid(); }));
-    $("#stNote").textContent=(SG.cat==="notes"?"Notes actuelles des cartes. ":SG.cat==="gardien"?"Joueurs passés au moins "+GK_MINUTES+" min au goal. Buts évités : voir le carnet (🧤 Les gardiens). ":"")+"Touchez un titre de colonne pour trier, un joueur pour ouvrir sa fiche.";
+      if(SG.tsort===k)SG.tdir=-SG.tdir; else {SG.tsort=k; SG.tdir=(k==="nom"||k==="mpg"||k==="dpm")?1:-1;} renderStatsGrid(); }));
+    $("#stNote").textContent=(SG.cat==="notes"?"Notes actuelles des cartes. ":SG.cat==="gardien"?"Joueurs passés au moins "+GK_MINUTES+" min au goal. Buts évités : voir le carnet (🧤 Les gardiens). ":SG.cat==="defense"?"Indicateurs d'équipe quand il joue (l'appli ne compte pas les tacles) : ils reflètent beaucoup le résultat. Buts pris : seulement quand il est dans le champ. ":"")+(SG.cat==="attaque"||SG.cat==="defense"?"Par match : en grisé et en bas sous 3 matchs. ":"")+"Touchez un titre de colonne pour trier, un joueur pour ouvrir sa fiche.";
   }
   $("#sScope [data-scope=season]").textContent="Saison "+seasonLabel(CUR_SEASON);
   document.querySelectorAll("#sSort .chip").forEach(b=>b.addEventListener("click",()=>{SG.sort=b.dataset.sort;renderStatsGrid()}));
@@ -5355,7 +5384,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const tot=document.createElement("li"); tot.innerHTML="<span><b>Total</b></span><b></b>"; tot.lastElementChild.textContent=x.score+" pts"; ul.appendChild(tot);
       body.appendChild(ul);
       if(x.gk){ const n=document.createElement("p"); n.className="rg-status"; n.textContent=x.gkStat?"🧤 Gardien garanti : meilleur gardien de la saison, "+svTxt(x.gkStat.sv)+" "+svLab(x.gkStat.sv)+" ("+x.gkStat.ga+" encaissés en "+x.gkStat.min+" min, "+x.gkStat.gm+" matchs au goal).":"🧤 Gardien garanti : meilleur gardien de la saison (GAR ≥ "+GK_MIN+") aux points de gardien (3 par victoire, 1 par nul)."; body.appendChild(n); }
-      const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent="Voir sa fiche"; b.addEventListener("click",()=>{ closeSheet(); location.hash="p-"+x.p.id; }); body.appendChild(b); });
+      const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent="Voir sa fiche"; b.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>{ location.hash="p-"+x.p.id; }); }); body.appendChild(b); });
   }
 
   /* ---- Réglages : interrupteur joueur + gestion organisateurs ---- */
@@ -5431,7 +5460,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const me=myId();
     if(rec.mvp||!rec.vote||rec.vote.closed){ toast(rec.mvp?"Le vote est clos : découvre le MVP 👀":"Le vote est clos."); return; }
     if(!me){ openSheet("🗳️ Vote du MVP","Pour voter, identifie-toi d'abord : ouvre ta carte dans Statistiques et touche « C'est moi ».",body=>{
-      const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent="Aller aux Statistiques"; b.addEventListener("click",()=>{closeSheet(); location.hash="stats";}); body.appendChild(b); }); return; }
+      const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent="Aller aux Statistiques"; b.addEventListener("click",()=>{closeSheet(); afterSheet(()=>{ location.hash="stats"; });}); body.appendChild(b); }); return; }
     if(!rec.present.includes(me)){ toast("Seuls les joueurs du match votent."); return; }
     setTimeout(()=>openVoteSheet(rec),350);
   }
@@ -5822,7 +5851,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       if(ids.length){ const box=document.createElement("div"); box.className="rd-hl"; hl.appendChild(box);
         ids.forEach(id=>{ const rec=rdMatch(id), R=rdOf(id); if(!rec||!R)return; const x=R.pl[who], sd=rec.team[who]==="rouge"?"rouge":"blanc", bt=document.createElement("button"); bt.type="button";
           bt.innerHTML='<span>'+rdEsc(new Date(rec.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))+'</span><em>'+(sd==="rouge"?"Couleurs ":"Blanc ")+sc(rec,sd)+"–"+sc(rec,sd==="rouge"?"blanc":"rouge")+' · '+rdFmt(x.n)+'/10'+(R.src==="rattrapage"?' · rattrapage':'')+'</em>';
-          bt.addEventListener("click",()=>{ closeSheet(); location.hash="redac-"+id; }); box.appendChild(bt); }); }
+          bt.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>{ location.hash="redac-"+id; }); }); box.appendChild(bt); }); }
       else hl.textContent=b[2]==="dn"?"Pas encore débloqué. Profites-en, ça ne durera pas.":"Pas encore débloqué. Ça viendra… peut-être.";
       const rp=w.querySelector(".rd-replay"); if(rp)rp.addEventListener("click",()=>{ closeSheet(); playRedacReveal(ids[0],me,k); }); });
     if(mine)setTimeout(()=>{ try{ if(TR_TAB==="badges")renderTrophees(); }catch(e){} },0);
@@ -6370,7 +6399,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   let ADJ_TAB="last", ADJ_RET=null;
   /* sortie vers un autre écran : on redescend d'abord sur la fenêtre des ajustements (l'entrée d'historique reste), puis on part ;
      « retour » depuis la carte ou la fiche rouvre donc les ajustements, au même onglet et à la même stat */
-  function adjGo(fn){ if(SHN.stack.length>1){ SHN.after=fn; try{ history.go(-(SHN.stack.length-1)); }catch(e){ SHN.after=null; $("#sheet").hidden=true; fn(); } return; } $("#sheet").hidden=true; fn(); }
+  function adjGo(fn){ if(SHN.stack.length>1){ SHN.after=fn; try{ history.go(-(SHN.stack.length-1)); }catch(e){ SHN.after=null; $("#sheet").hidden=true; fn(); } return; } $("#sheet").hidden=true; SHN.keep=true; fn(); setTimeout(()=>{ SHN.keep=false; },400); }
   function openAdjPlayer(pid){ const p=byId(pid); if(!p)return;
     openSheet(p.name,"Que veux-tu voir ?",body=>{ const w=document.createElement("div"); w.className="om-list"; body.appendChild(w);
       [["✏️","Modifier sa carte","Notes, photo : le retour te ramène ici.",()=>adjGo(()=>editPlayer(pid))],["📊","Voir sa fiche et ses statistiques","Buts, passes, gardien, rédac…",()=>adjGo(()=>{ location.hash="p-"+pid; })],["↩️","Revenir aux ajustements","",()=>sheetBack()]].forEach(o=>{
@@ -6915,10 +6944,10 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         b.innerHTML='<span class="om-ic">'+(live?"🔴":"📋")+'</span><span><b></b><small></small></span>';
         b.querySelector("b").textContent=(live?"Reprendre le match en cours du ":"Reprendre le match du ")+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
         b.querySelector("small").textContent=(n?n+" présent"+(n>1?"s":""):"aucun présent pour l'instant")+(p.convokedAt?" · convoqués":"")+(p.id===M.id?" · ouvert sur ce téléphone":"");
-        b.addEventListener("click",()=>{ closeSheet(); if(!p._local&&p.id!==M.id)loadPlanned(p); location.hash="match"; }); box.appendChild(b); });
+        b.addEventListener("click",()=>{ closeSheet(); if(!p._local&&p.id!==M.id)loadPlanned(p); afterSheet(()=>{ location.hash="match"; }); }); box.appendChild(b); });
       const nb=document.createElement("button"); nb.type="button"; nb.className="om-row om-new";
       nb.innerHTML='<span class="om-ic">➕</span><span><b>Nouveau match</b><small>Les matchs déjà prévus restent enregistrés. Choisis la date dans l\'écran suivant.</small></span>';
-      nb.addEventListener("click",()=>{ closeSheet(); newPlanned(); location.hash="match"; }); box.appendChild(nb); });
+      nb.addEventListener("click",()=>{ closeSheet(); newPlanned(); afterSheet(()=>{ location.hash="match"; }); }); box.appendChild(nb); });
   }
   function startUI(){
     applyRole(); $("#splash").hidden=true;
@@ -7051,6 +7080,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v62","20 nov. 2026","🛡️","Statistiques : nouvel onglet 🛡️ Défense (buts pris par match dans le champ, +/− par match, CSC, DEF) et colonne « B + P par match » dans Attaque ; les moyennes par match comptent à partir de 3 matchs (sinon en grisé et en bas). Le retour du téléphone revient d'un cran partout : il ferme la fenêtre ouverte (ou revient à la précédente), referme un tiroir du carnet, et on retrouve sa place dans les Stats, l'Historique et les fiches. Nouveau tiroir 📊 Les stats dans le carnet."],
     ["v61","13 nov. 2026","📰","La rédac ne radote plus : plus de 400 phrases, jamais deux fois la même pour un joueur dans la saison, et une mise en page qui change d'un match à l'autre. Elle parle de votre forme du moment (série, rebond, record, trou d'air, « loin de son 10 »… dès 3 rédacs) et cite toujours le meilleur gardien du match, selon sa note GAR. La rédac du 12/11 a été réécrite avec les nouveaux textes (mêmes notes, sans notif)."],
     ["v60.1","13 nov. 2026","↩️","Ajustements : le retour du téléphone remonte d'un cran (Prévenir → ajustements, fiche ou carte du joueur → ajustements au même onglet), toucher un nom ouvre « Modifier sa carte / Voir sa fiche », boutons de la fenêtre « Prévenir » plus aérés."],
     ["v60","13 nov. 2026","🧊","La rédac part à l'heure pile, et sa page se charge bien depuis la notif. Badges : 🧊 Sang-froid et 🧗 Comeback (+0,5), la Clé du match devient 🎢 le Basculeur, 🫁 Marathonien revu (une contribution toutes les 15 min), Fraude à partir de 3 matchs. Gardien (vote des orgas) : bonus dès 15 min, malus dès 5 min ; moyennes et meilleur gardien à 15 min. Ajustements : retour au même endroit, joueur cliquable, boutons espacés. Rédacs de la saison recalculées avec les nouvelles règles."],
@@ -7089,7 +7119,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     ["","Les débuts","🔔","Les notifs : convocation, rappels J-1 et H-2, compte rendu, alertes orgas, au ton de la rédac."],
     ["","Les débuts","⚽","Cartes FUT avec photo, équipes équilibrées, Live Score, historique et stats, installable sur le téléphone."]
   ];
-  let carnetOpen="", cnFromRg=false;
+  let carnetOpen="", cnFromRg=false, carnetPaint=null;
+  window.addEventListener("popstate",e=>{ if(carnetOpen&&!(e.state&&e.state.cnp)){ carnetOpen=""; if(carnetPaint&&location.hash==="#carnet")carnetPaint(); } });
   function carnetVersion(){
     return (window.caches?caches.keys():Promise.resolve([])).then(ks=>{ const m=ks.map(k=>/^fut5v5-\d{4}-\d{2}-\d{2}-(\d+)/.exec(k)).filter(Boolean).map(x=>+x[1]).sort((a,b)=>b-a)[0]; return m?"v"+m:CARNET_NEWS[0][0]; }).catch(()=>CARNET_NEWS[0][0]);
   }
@@ -7099,7 +7130,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     for(let i=0;i<3;i++){ const t=hofOpenAt(k); if(t>d)return t; k=hofKey(hofRange(k)[1]); }
     return null;
   }
-  function renderCarnet(){
+  function renderCarnet(){ if(!(history.state&&history.state.cnp))carnetOpen="";
     const B=$("#carnetBody"); if(!B)return;
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
     const cfg=balCfg(), w=cfg.w, MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -7161,6 +7192,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Bimestres : sept–oct, nov–déc, janv–févr, mars–avr, mai–juin (juil–août sauté s'il y a moins de 2 matchs).</p>"+
         "<p>La cérémonie se lance à la 1re ouverture après son heure d'ouverture, réglée dans Réglages › Événements (dernier jour du bimestre ou 1er du mois suivant, à l'heure choisie). Sans le nouveau script : minuit le 1er du mois suivant. Notif au même moment : une pour tous (sans noms), une perso pour les lauréats.</p>"+
         "<p>Tout se revoit dans 🏆 Trophées (accueil) : cérémonie complète ou directement le résultat, et le palmarès de chaque joueur. Le temple 🏛️ ×N sur les cartes compte les titres gagnés. Les lauréats ont la carte Hall of Fame partout jusqu'au Hall of Fame suivant (ou leur carte or s'ils préfèrent). La dernière récompense gagnée passe devant.</p>"],
+      ["stats","📊","Les stats","Ce que veut dire chaque colonne",
+        "<p>Écran <b>Statistiques</b> : 5 onglets, sur la <b>saison en cours</b> ou <b>toutes les saisons</b>. Touche un titre de colonne pour trier (une 2e fois pour inverser), un joueur pour ouvrir sa fiche.</p>"+
+        "<p><b>📋 Général</b></p><ul><li><b>Note</b> : la note générale de sa carte.</li><li><b>Matchs joués</b>, <b>Victoires</b> et <b>Victoires %</b>.</li><li><b>Buts</b>, <b>Passes déc.</b>, <b>MVP</b> (titres de MVP du match), <b>CSC</b> (buts contre son camp).</li><li><b>Minutes</b> : la durée réelle de chaque match joué (90 quand elle n'est pas connue).</li><li>Les titres du Hall of Fame (Fidèle, Caviars, Buteur, Mur) s'ajoutent quand il y en a.</li></ul>"+
+        "<p><b>⚽ Attaque</b></p><ul><li><b>Buts</b> et <b>Buts par match</b> ; <b>Passes déc.</b> et <b>Passes par match</b>.</li><li><b>Buts + passes</b> et <b>B + P par match</b> : tout ce qui finit au fond grâce à lui, ramené à un match. C'est l'indicateur le plus complet de son poids offensif.</li><li><b>Minutes par but</b> : plus c'est petit, mieux c'est.</li></ul>"+
+        "<p><b>🛡️ Défense</b></p><ul><li><b>Buts pris par match</b> : buts encaissés par son équipe pendant qu'il était <b>dans le champ</b> (ses minutes au goal comptent dans l'onglet Gardien). Plus c'est petit, mieux c'est : c'est le tri par défaut.</li><li><b>+/− par match</b> : buts marqués moins buts encaissés par son équipe, en moyenne, sur les matchs qu'il a joués.</li><li><b>CSC</b>, la note <b>DEF</b> de sa carte et les <b>matchs joués</b>.</li></ul>"+
+        "<p><b>À lire avec du recul</b> : l'appli ne compte ni les tacles ni les ballons récupérés. Ces chiffres sont des <b>indicateurs d'équipe</b> quand il joue : ils reflètent beaucoup le résultat et les coéquipiers. Les badges (🔒 Verrou, 🧀 Gruyère…) restent à part, dans Trophées › Badges.</p>"+
+        "<p><b>🧤 Gardien</b> : buts évités, matchs et minutes au goal, buts encaissés, meilleur gardien du match, Le Mur, GAR. Tout est expliqué dans le tiroir 🧤 Les gardiens.</p>"+
+        "<p><b>🧮 Notes</b> : les notes actuelles des cartes (note générale et les 7 stats).</p>"+
+        "<p><b>Moyennes par match : au moins 3 matchs</b>, comme partout dans l'appli (badges, ajustements, rédac). En dessous, le chiffre reste affiché en grisé et le joueur passe en bas du classement : un seul gros soir ne met personne en tête.</p>"],
       ["gardiens","🧤","Les gardiens","Buts évités, meilleur gardien, Le Mur",
         "<p><b>Pourquoi pas juste les buts encaissés ?</b> Parce qu'on change de gardien en cours de match. Celui qui reste 5 min n'a presque pas le temps d'encaisser, celui qui fait 40 min prend forcément plus de buts. Il faut tenir compte du <b>temps passé au goal</b> et du <b>match</b> (un soir à 40 buts n'est pas un soir à 20).</p>"+
         '<p class="cn-f">Buts évités = buts qu\'un gardien moyen aurait pris sur tes minutes − buts que tu as vraiment pris</p>'+
@@ -7194,7 +7234,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<li>Le barème GAR est provisoire : il sera recalé quand on aura assez de vrais matchs avec la pastille 🧤.</li></ul>"+
         "<p><b>🔍 Le comparatif saison</b> (2e onglet des Ajustements suggérés) regarde toute la saison et compare les joueurs <b>entre eux</b>.</p><ul>"+
         "<li><b>Qui</b> : tous les joueurs avec au moins 3 matchs dans la saison (pas de top 10).</li>"+
-        "<li><b>Quelles stats</b> : TIR (buts / match), PAS (passes déc. / match), GAR (buts évités / match, 15 min au goal ou plus), DEF (buts encaissés par son équipe comparés à la moyenne du match : indicateur d'équipe, à lire avec du recul). À titre indicatif, sans proposition : TEC (buts sans passeur / match) et Global (+/− de son équipe / match comparé à la note générale). PHY et CAR : pas de mesure possible.</li>"+
+        "<li><b>Quelles stats</b> : TIR (buts / match), PAS (passes déc. / match), GAR (buts évités / match, 15 min au goal ou plus), DEF (buts encaissés par son équipe comparés à la moyenne du match : indicateur d'équipe, à lire avec du recul ; c'est en fait la moitié du +/− de son équipe, donc il mesure surtout le résultat, pas la défense du joueur). À titre indicatif, sans proposition : TEC (buts sans passeur / match) et Global (+/− de son équipe / match comparé à la note générale). PHY et CAR : pas de mesure possible.</li>"+
         "<li><b>Note attendue</b> : la note que donnerait le ratio du joueur d'après la grille du groupe (droite note ↔ ratio). Les ratios sont lissés vers la moyenne du groupe quand il y a peu de matchs, pour qu'un gros soir isolé ne fausse pas tout.</li>"+
         "<li><b>Surligné</b> à 3 points d'écart ou plus (5 pour DEF), vert = sous-noté, rouge = sur-noté, avec une <b>proposition argumentée</b> : vers la note attendue (±4 au maximum, ±2 pour DEF), 2 joueurs comparables cités, et une confiance (à confirmer : 3 matchs ; moyenne : 4 ; solide : 5 et plus).</li>"+
         "<li><b>Pas de lien clair</b> entre une note et son ratio dans le groupe (les meilleurs ratios n'ont pas les meilleures notes) : pas de note attendue, l'appli ne propose rien sur cette stat.</li><li><b>Rien ne change tout seul</b> : « Ajuster et prévenir » ouvre la fenêtre ci-dessous.</li></ul>"+
@@ -7252,13 +7292,17 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       if(!d){ P.hidden=true; P.innerHTML=""; return; }
       P.innerHTML='<div class="cn-ph"><i>'+d[1]+"</i><span><b>"+d[2]+"</b><small>"+d[3]+'</small></span><button type="button" class="cn-x" aria-label="Fermer">✕</button></div><div class="cn-b">'+d[4]+"</div>";
       P.dataset.cn=d[0]; P.hidden=false;
-      P.querySelector(".cn-x").addEventListener("click",()=>{ carnetOpen=""; paint(); });
+      P.querySelector(".cn-x").addEventListener("click",()=>{ if(history.state&&history.state.cnp){ try{ history.back(); return; }catch(e){} } carnetOpen=""; paint(); });
       const more=P.querySelector(".cn-more"); if(more)more.addEventListener("click",()=>{ const on=more.getAttribute("aria-expanded")!=="true";
         P.querySelectorAll(".cn-old").forEach(li=>li.hidden=!on); more.setAttribute("aria-expanded",on?"true":"false");
         more.textContent=on?"Replier l'historique":"📜 Voir tout l'historique ("+CARNET_NEWS.length+" étapes)"; }); };
-    B.querySelectorAll(".cn-tile").forEach(t=>t.addEventListener("click",()=>{ carnetOpen=carnetOpen===t.dataset.cn?"":t.dataset.cn; paint();
+    /* v62 : un tiroir ouvert = une étape de l'historique : le retour du téléphone le referme et laisse la liste des tiroirs */
+    B.querySelectorAll(".cn-tile").forEach(t=>t.addEventListener("click",()=>{ const was=carnetOpen; carnetOpen=carnetOpen===t.dataset.cn?"":t.dataset.cn;
+      if(!carnetOpen&&history.state&&history.state.cnp){ carnetOpen=was; try{ history.back(); return; }catch(e){ carnetOpen=""; } }
+      if(carnetOpen&&!was){ try{ history.pushState({cnp:1},"",location.href); }catch(e){} }
+      paint();
       if(carnetOpen)setTimeout(()=>P.scrollIntoView({behavior:"smooth",block:"nearest"}),40); }));
-    paint();
+    carnetPaint=paint; paint();
     carnetVersion().then(v=>{ const e=$("#cnVer"); if(e)e.textContent="Version "+v+" de l'appli · les chiffres marqués ● viennent de tes réglages actuels."; });
   }
   /* ---- Pondération des stats (organisateurs) ---- */
@@ -7475,7 +7519,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 61 · 13 nov. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 62 · 20 nov. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
@@ -7491,8 +7535,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const w=document.createElement("div"); w.className="pchoice";
       w.innerHTML='<button type="button" data-a="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1" fill="#4d74ff"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#e9c76a"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#1ed760"/></svg>Voir les statistiques</button>'+
         '<button type="button" data-a="edit"><svg viewBox="0 0 24 24" fill="none" stroke="#e9c76a" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Modifier la carte</button>';
-      w.querySelector('[data-a="stats"]').addEventListener("click",()=>{ closeSheet(); setTimeout(()=>{location.hash="p-"+pid;},30); });
-      w.querySelector('[data-a="edit"]').addEventListener("click",()=>{ closeSheet(); setTimeout(()=>editPlayer(pid),30); });
+      w.querySelector('[data-a="stats"]').addEventListener("click",()=>{ closeSheet(); afterSheet(()=>{location.hash="p-"+pid;}); });
+      w.querySelector('[data-a="edit"]').addEventListener("click",()=>{ closeSheet(); afterSheet(()=>editPlayer(pid)); });
       body.appendChild(w);
     });
   }
@@ -7545,14 +7589,16 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(r==="home"){ if(location.hash)history.back(); else show("home"); }
     /* retour du carnet du coach : on revient sur l'entrée « Réglages » de l'historique au lieu d'en empiler une nouvelle
        (sinon le retour des Réglages renvoie au carnet, et ainsi de suite en boucle) */
+    else if(r==="reglages"&&location.hash==="#carnet"&&history.state&&history.state.cnp){ history.back(); }   /* v62 : un tiroir ouvert se referme d'abord */
     else if(r==="reglages"&&location.hash==="#carnet"){
       if(cnFromRg){ cnFromRg=false; history.back(); }
-      else { history.replaceState(history.state,"",location.pathname+location.search+"#reglages"); show("reglages"); } }
+      else { const st=Object.assign({},history.state||{}); delete st.k; delete st.cnp; history.replaceState(st,"",location.pathname+location.search+"#reglages"); show("reglages"); } }
     else { if(r==="carnet")cnFromRg=location.hash==="#reglages"; location.hash=r; }
   });
   /* v60 : ouverte directement sur une page (notif, lien) → on glisse l'accueil dessous, pour que « retour » y ramène au lieu de quitter l'appli */
   try{ if(location.hash&&location.hash.length>1&&history.length<=2&&!(history.state&&history.state.fut5)){ const h=location.hash; history.replaceState({fut5:1},"",location.pathname+location.search); history.pushState({fut5:2},"",location.pathname+location.search+h); } }catch(e){}
-  window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+  /* v62 : changer d'écran ferme la fenêtre de l'écran d'avant (sa pile ne doit pas survivre au changement de page) */
+  window.addEventListener("hashchange",()=>{ if(SHN.keep){ SHN.keep=false; } else if(SHN.stack.length&&!(history.state&&history.state.fsh)){ SHN.stack.length=0; $("#sheet").hidden=true; } show(location.hash.slice(1)); });
   boot();
 })();
 </script>
