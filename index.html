@@ -248,7 +248,34 @@ button{font:inherit;color:inherit}
 .live-top button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:9px 12px;font-weight:600;cursor:pointer}
 .live-top .clock{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
 .live-top .end{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.kickbar{display:flex;justify-content:center;margin:0 0 8px}
+.kickbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+/* v63 : patron de la défense, correction des buts, rédac revue */
+.v63-patron{display:flex;align-items:center;gap:12px;background:var(--tile);border:1px solid var(--tile-line);border-radius:16px;padding:12px;margin:10px 0}
+.v63-patron .v63-pic{font-size:1.9rem;line-height:1}
+.v63-patron > div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.v63-patron .lab{color:var(--gold-deep);font-weight:700;font-size:.9rem}
+.v63-patron b{font-size:1.05rem}.v63-patron small{color:var(--muted);font-size:.8rem}
+.v63-patron .chg{align-self:flex-start;margin-top:6px;border:1px solid var(--tile-line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.82rem;font-weight:600;cursor:pointer}
+.v63-fix{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.v63-fix button{flex:1;min-width:140px;border:1.5px solid var(--tile-line);background:var(--tile);color:var(--ink);border-radius:12px;padding:10px;font-weight:700;cursor:pointer}
+.v63-fix button[hidden]{display:none}
+.v63-recap{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--tile-line);font-weight:700}
+.sopt.v63-on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:rgba(233,199,106,.12)}
+.v63-skip{width:100%;margin:6px 0 10px}
+.v63-go[disabled]{opacity:.5;cursor:default}
+.v63-goals{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.v63-grow{display:grid;grid-template-columns:62px 1fr;gap:6px 8px;align-items:center;padding:8px;border:1px solid var(--tile-line);border-left:4px solid #c8cedd;border-radius:12px;background:var(--tile)}
+.v63-grow.rouge{border-left-color:#e2554f}.v63-grow.v63-chg{border-color:var(--gold);background:rgba(233,199,106,.12)}
+.v63-grow input,.v63-grow select{border:1px solid var(--tile-line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px;font:600 .9rem 'Barlow',sans-serif;min-width:0;max-width:100%}
+.v63-grow input{width:62px}.v63-grow .v63-side{font:800 .8rem 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:var(--muted)}
+.v63-grow label{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:.9rem}.v63-grow label select{flex:1}
+.v63-rev{display:flex;flex-direction:column;margin-bottom:8px}
+.v63-rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--tile-line)}
+.v63-rrow span:first-child{display:flex;flex-direction:column}.v63-rrow small{color:var(--muted);font-size:.8rem}
+.v63-n{font:800 1.05rem 'Barlow Condensed',sans-serif;white-space:nowrap}.v63-n .up{color:#2fa866}.v63-n .dn{color:#e2554f}
+#clock{cursor:pointer} #clock.v63-paused{color:var(--gold);animation:v63blink 1.2s steps(2,start) infinite}
+@keyframes v63blink{to{opacity:.45}}
+#live.v63-is-paused .halves{opacity:.45}
 .kickbar .kick{border:0;border-radius:999px;background:var(--gold);color:var(--navy);font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:1.25rem;padding:10px 26px;cursor:pointer}
 .kickbar .kick-undo{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;font-weight:600;font-size:.85rem;padding:7px 14px;cursor:pointer}
 .kickbar .kick[hidden],.kickbar .kick-undo[hidden]{display:none}
@@ -1727,13 +1754,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     <div id="dRedac" hidden></div>
     <div class="dmom"><div class="dmom-top"><b>Momentum</b><span id="dMomSub"></span></div><canvas id="dMom" role="img" aria-label="Momentum du match"></canvas></div>
     <div id="dMvpBox"><p class="dsec">MVP du match</p><div class="dmvp" id="dMvp"></div></div>
+    <div id="v63PatronBox" hidden></div>
     <div id="dGkBox" hidden></div>
     <p class="dlivemvp" id="dLiveMvp" hidden>★ MVP : désigné à la fin du match</p>
     <div class="dtabs" role="tablist" aria-label="Contenu du match">
       <button type="button" role="tab" id="dTabDet" data-t="det" aria-selected="true">Détail</button>
       <button type="button" role="tab" id="dTabCompo" data-t="compo" aria-selected="false">Compo</button>
     </div>
-    <div id="dPaneDet" role="tabpanel" aria-labelledby="dTabDet"><ol class="timeline tl2" id="dTimeline"></ol></div>
+    <div id="dPaneDet" role="tabpanel" aria-labelledby="dTabDet"><ol class="timeline tl2" id="dTimeline"></ol>
+      <div class="v63-fix" id="v63Fix" hidden><button type="button" id="v63FixGoals">✏️ Corriger les buts</button><button type="button" id="v63RedacRev" hidden>📰 Revoir la rédac</button></div></div>
     <div id="dPaneCompo" role="tabpanel" aria-labelledby="dTabCompo" hidden>
       <canvas id="dPitch" role="img" aria-label="Compositions du match"></canvas>
       <p class="dbench" id="dBench"></p>
@@ -1961,7 +1990,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     <button type="button" class="end" id="endMatch">Terminer</button>
   </div>
   <div class="watch-banner" id="watchBanner" hidden><span>⌚ Score saisi sur la montre</span><button type="button" id="watchRelease">Reprendre ici</button></div>
-  <div class="kickbar" id="kickBar" hidden><button type="button" class="kick" id="kickOff">▶ Coup d'envoi</button><button type="button" class="kick-undo" id="kickUndo">↺ Annuler le coup d'envoi</button></div>
+  <div class="kickbar" id="kickBar" hidden><button type="button" class="kick" id="kickOff">▶ Coup d'envoi</button><button type="button" class="kick-undo" id="v63Pause" hidden>❚❚ Pause</button><button type="button" class="kick-undo" id="kickUndo">↺ Recommencer le match</button></div>
   <div class="gkrow"><button type="button" class="gkchip" data-gk="blanc" aria-label="Gardien BLANC"></button><button type="button" class="gkchip" data-gk="rouge" aria-label="Gardien COULEURS"></button></div>
   <div class="halves">
     <button type="button" class="half blanc" data-side="blanc"><svg class="jsy" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4l-7 4 3 7 3-1v14h12V14l3 1 3-7-7-4c-1 2.4-2.8 3.5-5 3.5S12 6.4 11 4z" fill="#f5f7fc" stroke="#9fb0d6" stroke-width="1.2"/></svg><span class="tn">BLANC</span><span class="big" id="scB">0</span><span class="plus">+ But</span></button>
@@ -2802,7 +2831,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(!absolute){ if(diff===0)t="Aujourd'hui"; else if(diff===1)t="Demain"; }
     return t+" à "+d.getHours()+"h"+pad2(d.getMinutes());
   }
-  const M={present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,mvp:null,date:defaultDate(),liveMode:"",keepers:null};
+  const M={present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,mvp:null,date:defaultDate(),liveMode:"",keepers:null,live:null,restart:null};
   const SAVE_KEY="fut5v5:prochain-match";
   let quiet=false;
   /* après convocation (et avant le live) : les modifications restent en brouillon sur ce téléphone jusqu'à « Valider et prévenir » */
@@ -3120,8 +3149,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 
   /* ================= LIVE SCORE ================= */
   let clockTimer=null, wake=null;
-  const minuteNow=()=>M.start?Math.floor((Date.now()-M.start)/60000)+1:1;
-  function tick(){ const s=M.start?Math.floor((Date.now()-M.start)/1000):0; $("#clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+  /* v63 : pauses du chrono (M.live = {pauses:[{a,b}]}, b vide = en pause) : le temps de pause ne compte nulle part (minutes, gardiens, durée, momentum) */
+  function pausedMs(lv,t){ return ((lv&&lv.pauses)||[]).reduce((s,p)=>p.a>=t?s:s+Math.max(0,Math.min(p.b||t,t)-p.a),0); }
+  function elapsedMs(start,lv,t){ t=t||Date.now(); return start?Math.max(0,t-start-pausedMs(lv,t)):0; }
+  function isPausedLive(lv){ const L=(lv&&lv.pauses)||[]; return !!(L.length&&!L[L.length-1].b); }
+  const minuteNow=()=>M.start?Math.floor(elapsedMs(M.start,M.live)/60000)+1:1;
+  function tick(){ const s=M.start?Math.floor(elapsedMs(M.start,M.live)/1000):0, pz=!!M.start&&isPausedLive(M.live), c=$("#clock");
+    c.textContent=(pz?"❚❚ ":"")+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); c.classList.toggle("v63-paused",pz); }
   async function openLive(){
     /* le chrono ne part plus à l'ouverture : il faut toucher « Coup d'envoi » (ou ajouter un but) */
     if(M.start&&!M.keepers)M.keepers=keepersFromLayout(M.layout);
@@ -3130,13 +3164,25 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     pollWatch(); clearInterval(watchTimer); watchTimer=setInterval(pollWatch,8000);
     try{ if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen"); }catch(e){}
   }
-  function kickOff(){ if(M.start||onWatch())return; M.start=Date.now(); if(!M.keepers)M.keepers=keepersFromLayout(M.layout); renderLive(); tick(); }
+  function kickOff(){ if(M.start||onWatch())return; M.start=Date.now(); M.live={pauses:[]}; if(!M.keepers)M.keepers=keepersFromLayout(M.layout); renderLive(); tick(); }
   $("#kickOff").addEventListener("click",()=>{ kickOff(); toast("⏱️ C'est parti !"); });
+  /* v63 : pause / reprise (bouton ou toucher le chrono) */
+  function togglePause(){
+    if(!M.start||onWatch())return;
+    const L=(M.live=M.live||{pauses:[]}).pauses||(M.live.pauses=[]), now=Date.now();
+    if(isPausedLive(M.live)){ L[L.length-1].b=now; toast("▶ C'est reparti !"); } else { L.push({a:now,b:null}); toast("❚❚ Pause : le chrono est arrêté."); }
+    try{ navigator.vibrate&&navigator.vibrate(60); }catch(e){}
+    renderLive(); tick(); }
+  $("#v63Pause").addEventListener("click",togglePause);
+  $("#clock").addEventListener("click",togglePause);
+  /* v63 : « Recommencer le match » (coup d'envoi lancé par erreur) : buts et gardiens effacés, chrono et momentum à zéro */
   $("#kickUndo").addEventListener("click",()=>{
-    if(!M.start||M.goals.length||onWatch())return;
-    openSheet("Annuler le coup d'envoi ?","Le chrono revient à 00:00 et le match redevient « prévu » pour tout le monde.",body=>{
-      const b=document.createElement("button"); b.type="button"; b.className="danger-fill"; b.textContent="Annuler le coup d'envoi";
-      b.addEventListener("click",()=>{ closeSheet(); M.start=null; M.keepers=null; liveUndo.clear(); renderLive(); tick(); toast("Coup d'envoi annulé : le match est de nouveau prévu."); });
+    if(!M.start||onWatch())return;
+    const n=M.goals.length;
+    openSheet("↺ Recommencer le match ?","Le chrono revient à 00:00"+(n?", "+n+" but"+(n>1?"s":"")+" effacé"+(n>1?"s":""):"")+", les gardiens reviennent à ceux de la compo et le momentum repart de zéro. La compo ne change pas."+(n?" Ceux qui suivent le score en direct sont prévenus (« Coup d'envoi refait »).":""),body=>{
+      const b=document.createElement("button"); b.type="button"; b.className="danger-fill"; b.id="v63RestartGo"; b.textContent="↺ Recommencer le match";
+      b.addEventListener("click",()=>{ closeSheet(); M.restart="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+        M.start=null; M.keepers=null; M.goals=[]; M.live=null; liveUndo.clear(); renderLive(); tick(); toast("↺ Match remis à zéro : touche « Coup d'envoi » au coup de sifflet."); });
       body.appendChild(b); });
   });
   function closeLive(){ $("#live").hidden=true; document.body.style.overflow=""; clearInterval(clockTimer); clearInterval(watchTimer); try{wake&&wake.release()}catch(e){} wake=null; }
@@ -3147,7 +3193,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function applyWatchState(m){
     if(!m||m.id!==M.id)return;
     M.liveMode=m.liveMode||"";
-    if(onWatch()){ M.goals=(m.goals||[]).map(g=>Object.assign({},g)); if(m.start)M.start=m.start; if(m.keepers)M.keepers=m.keepers; liveUndo.clear(); }
+    if(onWatch()){ M.goals=(m.goals||[]).map(g=>Object.assign({},g)); M.start=m.start||null; M.live=m.live||null; if(m.keepers)M.keepers=m.keepers; liveUndo.clear(); }   /* v63 : pause et « Recommencer » de la montre suivis aussi */
     persistLocal(); renderNext();
     if(!$("#live").hidden){ renderLive(true); tick(); }
     if(m.statut==="termine")finishedOnWatch(m.id);
@@ -3165,8 +3211,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const show=()=>{ renderHome(); refreshReport(rec).then(()=>{ uploadReport(rec); $("#shareMsg").textContent=""; $("#report").hidden=false; document.body.style.overflow="hidden"; }); };
       if(rec.mvp){ show(); return; }
       if(voteOpen(rec)){ toast("🗳️ Vote du MVP lancé : "+rec.vote.total+" joueurs, clôture à "+hhmm(rec.vote.until)+"."); show(); setTimeout(()=>{$("#reportMvp").hidden=true},400); return; }
-      openMvpSheet(rec,"Match terminé sur la montre : "+sc(rec,"blanc")+" – "+sc(rec,"rouge"),pid=>{
-        rec.mvp=pid; markMvpRevealed(rec.id); api("setMvp",ADMIN.code,rec.id,pid).catch(e=>toast("MVP non enregistré : "+errMsg(e))); show();
+      pickMvpPatron(rec,"Match terminé sur la montre : "+sc(rec,"blanc")+" – "+sc(rec,"rouge"),(pid,pt)=>{
+        rec.mvp=pid; rec.patron=pt; markMvpRevealed(rec.id); api("setMvp",ADMIN.code,rec.id,pid,pt).catch(e=>toast("MVP non enregistré : "+errMsg(e))); show();
       },{later:show});
     }).catch(()=>toast("Match terminé sur la montre."));
   }
@@ -3193,8 +3239,10 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(fromWatch)persistLocal(); else saveMatch();
     renderNext();
     $("#live").classList.toggle("on-watch",onWatch()); $("#watchBanner").hidden=!onWatch();
-    { const pre=!M.start&&!onWatch(), canUndo=!!M.start&&!M.goals.length&&!onWatch();
-      $("#kickBar").hidden=!(pre||canUndo); $("#kickOff").hidden=!pre; $("#kickUndo").hidden=!canUndo; }
+    { const pre=!M.start&&!onWatch(), run=!!M.start&&!onWatch(), pz=run&&isPausedLive(M.live);
+      $("#kickBar").hidden=!(pre||run); $("#kickOff").hidden=!pre; $("#kickUndo").hidden=!run; $("#v63Pause").hidden=!run;
+      $("#v63Pause").textContent=pz?"▶ Reprendre":"❚❚ Pause"; $("#v63Pause").classList.toggle("kick",pz); $("#v63Pause").classList.toggle("kick-undo",!pz);
+      $("#live").classList.toggle("v63-is-paused",pz||(onWatch()&&!!M.start&&isPausedLive(M.live))); }
     $("#scB").textContent=scoreOf("blanc"); $("#scR").textContent=scoreOf("rouge");
     document.querySelectorAll(".gkchip").forEach(b=>{ const sd=b.dataset.gk, L=((M.keepers||keepersFromLayout(M.layout))[sd])||[], p=L.length&&byId(L[L.length-1].pid);
       b.textContent="🧤 "+(p?p.name:"Gardien ?"); b.classList.toggle("none",!p); });
@@ -3212,7 +3260,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* changement de gardien au Live Score du téléphone (sur la montre : pastille 🧤 de l'écran du score) */
   document.querySelectorAll(".gkchip").forEach(b=>b.addEventListener("click",()=>{
     if(onWatch()){ toast("Le gardien se change sur la montre pendant qu'elle saisit le score."); return; }
-    const side=b.dataset.gk, min=M.start?Math.max(0,Math.floor((Date.now()-M.start)/60000)):0;
+    const side=b.dataset.gk, min=M.start?Math.max(0,Math.floor(elapsedMs(M.start,M.live)/60000)):0;
     if(!M.keepers)M.keepers=keepersFromLayout(M.layout);
     const L=M.keepers[side]||(M.keepers[side]=[]), cur=L.length?L[L.length-1].pid:null;
     const players=inTeam(side).sort((a,c)=>(a.id===cur?-1:c.id===cur?1:0)||(slotOf(a.id)?0:1)-(slotOf(c.id)?0:1)||a.name.localeCompare(c.name,"fr"));
@@ -3226,6 +3274,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     return g.own?(n?n+" (contre son camp)":"Contre son camp"):((n||"Buteur non renseigné")+(a?", passe de "+a:"")); }
   document.querySelectorAll(".half").forEach(h=>h.addEventListener("click",()=>{
     if(onWatch()){ toast("Le score est saisi sur la montre. Touche « Reprendre ici » pour le saisir sur le téléphone."); return; }
+    if(M.start&&isPausedLive(M.live)){ toast("❚❚ Match en pause : touche « ▶ Reprendre » d'abord."); return; }
     if(!M.start)kickOff();
     const side=h.dataset.side, min=minuteNow();
     const players=inTeam(side).sort((a,b)=>(slotOf(a.id)?0:1)-(slotOf(b.id)?0:1)||a.name.localeCompare(b.name,"fr"));
@@ -3316,7 +3365,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     });
   }
   function openMvpSheet(rec,title,onPick,opts){
-    opts=opts||{};
+    opts=opts||{}; const pick=id=>{ if(!opts.noClose)closeSheet(); onPick(id); };   /* v63 : noClose → l'étape suivante s'ouvre par-dessus (retour = revenir au MVP) */
     openSheet(title,opts.sub||"Choisis le MVP. Sa carte passera sur le fond sombre dans le compte rendu.",body=>{
       const sug=mvpSuggestions(rec,opts.exclude);
       if(sug.length){
@@ -3327,7 +3376,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
           b.innerHTML='<span class="rk">'+(i+1)+'</span>'; b.appendChild(cv);
           const t=document.createElement("span"); t.innerHTML="<b></b><small></small>"; t.querySelector("b").textContent=p.name+(rec.team[p.id]==="rouge"?" (COULEURS)":" (BLANC)");
           t.querySelector("small").textContent=x.why+" : "+x.pts+" pts"; b.appendChild(t);
-          b.addEventListener("click",()=>{closeSheet();onPick(p.id)}); box.appendChild(b); });
+          b.addEventListener("click",()=>pick(p.id)); box.appendChild(b); });
         body.appendChild(box);
         const n=document.createElement("p"); n.className="sug-note"; n.textContent="Calcul : but 3 pts, passe décisive 2 pts, but de la victoire +2, équipe gagnante +2 (nul +1), 🧤 ±2 pts par but évité au goal (bonus dès 15 min, malus dès 5 min), contre son camp −2.";
         body.appendChild(n);
@@ -3338,10 +3387,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         body.appendChild(v); }
       if(opts.later){ const l=document.createElement("button"); l.type="button"; l.className="later"; l.textContent="Choisir le MVP plus tard"; l.addEventListener("click",()=>{closeSheet();opts.later()}); body.appendChild(l); }
       if(opts.none){ const l=document.createElement("button"); l.type="button"; l.className="later"; l.textContent="Retirer le MVP"; l.addEventListener("click",()=>{closeSheet();opts.none()}); body.appendChild(l); }
+      if(opts.skip){ const l=document.createElement("button"); l.type="button"; l.className="later"; l.id="v63SkipMvp"; l.textContent=opts.skip; l.addEventListener("click",()=>pick("")); body.appendChild(l); }
       ["blanc","rouge"].forEach(side=>{
         const h=document.createElement("p"); h.className="sgroup"; h.innerHTML='<span class="dot '+side+'"></span>'+TEAMNAME[side]; body.appendChild(h);
         const grid=document.createElement("div"); grid.className="sgrid";
-        rec.present.map(byId).filter(p=>p&&rec.team[p.id]===side&&p.id!==opts.exclude).forEach(p=>grid.appendChild(sheetOpt(p,()=>{closeSheet();onPick(p.id)})));
+        rec.present.map(byId).filter(p=>p&&rec.team[p.id]===side&&p.id!==opts.exclude).forEach(p=>grid.appendChild(sheetOpt(p,()=>pick(p.id))));
         body.appendChild(grid);
       });
     });
@@ -3350,7 +3400,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(onWatch()){ try{ const r=await api("watchState",ADMIN.code,M.id); applyWatchState(r&&r.match); if(r&&r.match&&r.match.statut==="termine")return; }
       catch(e){ toast("Buts de la montre non récupérés ("+errMsg(e)+") : le Google Sheet garde ceux de la montre."); } }
     const tmp={goals:M.goals,team:M.team,present:[...M.present]};
-    const pick=()=>openMvpSheet(tmp,"Fin du match : "+scoreOf("blanc")+" – "+scoreOf("rouge"),id=>{M.mvp=id;finishMatch();},{later:()=>{M.mvp=null;finishMatch(true);}});
+    const pick=()=>pickMvpPatron(tmp,"Fin du match : "+scoreOf("blanc")+" – "+scoreOf("rouge"),(id,pt)=>{M.mvp=id;M.patron=pt;finishMatch();},{later:()=>{M.mvp=null;M.patron=null;finishMatch(true);}});
     if(!voteOn()){ pick(); return; }
     openSheet("Fin du match : "+scoreOf("blanc")+" – "+scoreOf("rouge"),"Les joueurs de la compo identifiés dans l'appli votent pour le MVP ("+SETTINGS.mvpVoteMin+" min max). Pas de vote pour soi-même.",body=>{
       const go=document.createElement("button"); go.type="button"; go.className="notify-btn"; go.id="endVote"; go.textContent="🗳️ Terminer et lancer le vote";
@@ -3376,20 +3426,22 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   }
   $("#reportMvp").addEventListener("click",()=>{
     const rec=matches[0]; if(!rec)return;
-    openMvpSheet(rec,"MVP du match",id=>{rec.mvp=id; markMvpRevealed(rec.id); renderHome(); refreshReport(rec).then(()=>uploadReport(rec)); $("#shareMsg").textContent="";
-      api("setMvp",ADMIN.code,rec.id,id).catch(e=>toast("MVP non enregistré : "+errMsg(e)));});
+    pickMvpPatron(rec,"MVP du match",(id,pt)=>{rec.mvp=id; rec.patron=pt; markMvpRevealed(rec.id); renderHome(); refreshReport(rec).then(()=>uploadReport(rec)); $("#shareMsg").textContent="";
+      api("setMvp",ADMIN.code,rec.id,id,pt).catch(e=>toast("MVP non enregistré : "+errMsg(e)));});
   });
   let reportBlob=null, reportUrl=null;
   async function finishMatch(noVote){
     closeLive();
     clearTimeout(syncTimer);
-    const dur=M.start?Math.round((Date.now()-M.start)/60000):0;
+    const dur=M.start?Math.round(elapsedMs(M.start,M.live)/60000):0;
     if(M.start&&!M.keepers)M.keepers=keepersFromLayout(M.layout);
     const rec={id:M.id||("m"+Date.now().toString(36)),date:parseDate(M.date),goals:M.goals.map(g=>Object.assign({},g)),mvp:M.mvp,
       team:Object.assign({},M.team),layout:Object.assign({},M.layout),present:[...M.present],duree:dur>=1&&dur<=240?dur:null,keepers:M.keepers?JSON.parse(JSON.stringify(M.keepers)):null};
     if(rec.mvp)markMvpRevealed(rec.id);   /* l'organisateur qui choisit le MVP le connaît déjà */
     matches.unshift(rec); renderHome();
-    const payload={id:rec.id,date:rec.date.toISOString(),present:rec.present,team:rec.team,layout:rec.layout,goals:rec.goals,start:M.start,mvp:rec.mvp};
+    const payload={id:rec.id,date:rec.date.toISOString(),present:rec.present,team:rec.team,layout:rec.layout,goals:rec.goals,start:M.start,mvp:rec.mvp,live:M.live||undefined,duree:rec.duree||undefined};
+    if(Array.isArray(M.patron)){ payload.patron=M.patron; rec.patron=M.patron.slice(); }   /* v63 : patron de la défense choisi avec le MVP */
+    M.patron=null;
     if(rec.keepers)payload.keepers=rec.keepers; M.keepers=null;
     if(noVote===true)payload.noVote=true;
     M.liveMode="";
@@ -3633,7 +3685,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       $("#nextInfo").innerHTML='<span class="live-now">Match en cours : BLANC '+scoreOf("blanc")+" – "+scoreOf("rouge")+" COULEURS</span>";
       $("#nextLiveLabel").textContent="Reprendre le Live";
       const rec=liveRec(), now=liveMinute();
-      $("#nlMin").textContent=now+"'"; $("#nlScore").textContent=scoreOf("blanc")+" – "+scoreOf("rouge");
+      $("#nlMin").textContent=liveMinLabel(); $("#nlScore").textContent=scoreOf("blanc")+" – "+scoreOf("rouge");
       const ev=$("#nlEv"); ev.innerHTML=""; let b=0,r=0;
       const rows=goalsSorted(rec).map(g=>{ if(g.side==="blanc")b++; else r++; return {g,b,r}; }).slice(-2).reverse();
       rows.forEach(({g,b,r})=>{ const li=document.createElement("li"); const who=g.pid&&byId(g.pid)?byId(g.pid).name:null, ast=g.ast&&byId(g.ast)?byId(g.ast).name:null;
@@ -3670,8 +3722,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   window.FUT5V5_LIVEPOLL=()=>refreshData().then(()=>redrawCurrent()).catch(()=>{});
   /* la minute avance même sans nouveau but */
   setInterval(()=>{ const r=location.hash.slice(1); if(!started||document.visibilityState!=="visible"||!M.start)return;
-    if(r==="direct"){ const lr=liveRec(); if(lr&&detailRec&&detailRec.live){ const now=liveMinute(); const st=$("#dHero .mst"); if(st)st.textContent="EN DIRECT · "+now+"'"; const sp=$("#dTimeline li.sep.now span"); if(sp)sp.textContent="● En cours · "+now+"'"; drawMomentum($("#dMom"),lr,now); } }
-    else if(r===""){ $("#nlMin").textContent=liveMinute()+"'"; if(lastLoad)$("#nlAge").textContent="màj "+ageLabel(lastLoad); } },15000);
+    if(r==="direct"){ const lr=liveRec(); if(lr&&detailRec&&detailRec.live){ const now=liveMinute(); const st=$("#dHero .mst"); if(st)st.textContent="EN DIRECT · "+liveMinLabel(); const sp=$("#dTimeline li.sep.now span"); if(sp)sp.textContent="● En cours · "+liveMinLabel(); drawMomentum($("#dMom"),lr,now); } }
+    else if(r===""){ $("#nlMin").textContent=liveMinLabel(); if(lastLoad)$("#nlAge").textContent="màj "+ageLabel(lastLoad); } },15000);
   if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.type==="fut5v5-push"&&d.tag==="live")setTimeout(livePollNow,600); });
 
   /* ================= ACCUEIL : dernier match ================= */
@@ -3827,10 +3879,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function liveRec(){
     if(!M.made||!M.start)return null;
     lastLiveId=M.id;
-    return {id:M.id,live:true,date:new Date(M.date),present:[...M.present],team:M.team,layout:M.layout,goals:M.goals||[],mvp:null,start:M.start};
+    return {id:M.id,live:true,date:new Date(M.date),present:[...M.present],team:M.team,layout:M.layout,goals:M.goals||[],mvp:null,start:M.start,pauses:M.live};
   }
   let lastLiveId=null;
-  const liveMinute=()=>M.start?Math.max(1,Math.min(150,Math.floor((Date.now()-M.start)/60000)+1)):0;
+  const liveMinute=()=>M.start?Math.max(1,Math.min(150,Math.floor(elapsedMs(M.start,M.live)/60000)+1)):0;
+  const liveMinLabel=()=>(M.start&&isPausedLive(M.live)?"❚❚ Pause · ":"")+liveMinute()+"'";   /* v63 */
   let dTab="det";
   function setDTab(t){ dTab=t; $("#dTabDet").setAttribute("aria-selected",t==="det"?"true":"false"); $("#dTabCompo").setAttribute("aria-selected",t==="compo"?"true":"false");
     $("#dPaneDet").hidden=t!=="det"; $("#dPaneCompo").hidden=t!=="compo"; if(t==="compo"&&detailRec)drawDetailPitch(detailRec); }
@@ -3901,7 +3954,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const sB=scorerMinutes(rec,"blanc"), sR=scorerMinutes(rec,"rouge");
     $("#dHero").innerHTML='<p class="when">'+dLong(rec.date)+'</p><div class="mhead"><div class="mt">'+JSY_W+'<b>BLANC</b></div>'+
       '<div class="ms"><div class="n"><span class="'+(!live&&b0>r0?"w":"")+'">'+b0+'</span><i>–</i><span class="'+(!live&&r0>b0?"w":"")+'">'+r0+'</span></div>'+
-      '</div><div class="mt">'+JSY_R+'<b style="color:#ff8a82">COULEURS</b></div></div><div class="mst'+(live?' on">EN DIRECT · '+now+"'":'">TERMINÉ')+'</div>'+
+      '</div><div class="mt">'+JSY_R+'<b style="color:#ff8a82">COULEURS</b></div></div><div class="mst'+(live?' on">EN DIRECT · '+liveMinLabel():'">TERMINÉ')+'</div>'+
       ((sB.length||sR.length)?'<div class="mscorers"><ul>'+li2(sB)+'</ul><span class="gi">'+IC_BALL+'</span><ul class="r">'+li2(sR)+'</ul></div>':'<p class="nog">Aucun but'+(live?" pour l'instant":"")+'</p>');
     $("#dMomSub").textContent=live?"se remplit minute par minute":"0' – "+Math.max(momBase(rec),...rec.goals.map(g=>Number(g.min)||0))+"'";
     requestAnimationFrame(()=>{ if(detailRec===rec)drawMomentum($("#dMom"),rec,now); });
@@ -3921,15 +3974,17 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       tl.appendChild(li);
     });
     const endLi=document.createElement("li"); endLi.className="sep"+(live?" now":"");
-    endLi.innerHTML="<span>"+(live?"● En cours · "+now+"'":"Fin du match · "+b0+" – "+r0)+"</span>"; tl.appendChild(endLi);
+    endLi.innerHTML="<span>"+(live?"● En cours · "+liveMinLabel():"Fin du match · "+b0+" – "+r0)+"</span>"; tl.appendChild(endLi);
     $("#dEndActs").hidden=live; $("#dLiveMvp").hidden=!live;
     try{ renderGkBox(rec,live); }catch(e){ console.warn(e); }
     try{ if(!live)renderRedacBtn(rec); else $("#dRedac").hidden=true; }catch(e){}
+    try{ renderPatronBox(rec,live); renderFixBtns(rec,live); }catch(e){ console.warn(e); }
     if(live){ $("#dMvpBox").hidden=true; setDTab(dTab); const bl=$("#dBench"); benchFill(rec,bl); return; }
     /* MVP */
     const mv=rec.mvp&&byId(rec.mvp); $("#dMvpBox").hidden=false;
-    const saveMvp=id=>api("setMvp",ADMIN.code,rec.id,id||"").catch(e=>toast("MVP non enregistré : "+errMsg(e)));
-    const setMvp=()=>openMvpSheet(rec,"MVP du match",id=>{rec.mvp=id; if(rec.vote)rec.vote.closed=true; markMvpRevealed(rec.id); saveMvp(id); renderHome(); renderDetail(rec);},rec.mvp?{none:()=>{rec.mvp=null; saveMvp(null); renderHome(); renderDetail(rec);}}:{});
+    const saveMvp=(id,pt)=>api("setMvp",ADMIN.code,rec.id,id||"",pt).catch(e=>toast("MVP non enregistré : "+errMsg(e)));
+    /* v63 : MVP désigné pour la 1re fois → on demande aussi le patron de la défense ; « Changer » le MVP ne touche pas au patron (il a son propre bouton) */
+    const setMvp=()=>(rec.mvp?openMvpSheet:pickMvpPatron)(rec,"MVP du match",(id,pt)=>{rec.mvp=id; if(Array.isArray(pt))rec.patron=pt; if(rec.vote)rec.vote.closed=true; markMvpRevealed(rec.id); saveMvp(id,pt); renderHome(); renderDetail(rec);},rec.mvp?{none:()=>{rec.mvp=null; saveMvp(null); renderHome(); renderDetail(rec);}}:{});
     if(!mv&&voteOpen(rec)){
       const box=$("#dMvp"); voteBox(rec,box);
       if(isAdmin()){ const b=document.createElement("button"); b.type="button"; b.className="mvp-set admin-only"; b.textContent="★ Désigner directement"; b.addEventListener("click",setMvp); box.querySelector(".vote-acts").appendChild(b); }
@@ -3955,6 +4010,81 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     /* compositions (onglet Compo) */
     benchFill(rec,$("#dBench")); setDTab(dTab);
     $("#dShareMsg").textContent="";
+  }
+  /* ===== v63 : détail d'un match terminé : patron de la défense, correction des buts, rédac revue ===== */
+  function renderPatronBox(rec,live){
+    const box=$("#v63PatronBox"); if(!box)return;
+    const ids=patronOf(rec);
+    if(live||(rec.vote&&!rec.vote.closed)||(!ids.length&&!isAdmin())){ box.hidden=true; box.innerHTML=""; return; }
+    box.hidden=false; box.className="v63-patron";
+    box.innerHTML='<span class="v63-pic" aria-hidden="true">🛡️</span><div><span class="lab">Patron de la défense</span><b></b><small></small></div>';
+    box.querySelector("b").textContent=ids.length?ids.map(id=>byId(id).name).join(" et "):"Pas de patron pour ce match";
+    box.querySelector("small").textContent=ids.length?(ids.length>1?"Co-patrons (égalité au vote). ":"")+"+1 à la note de la rédac, jamais sous 5, jamais le flop.":"Il se vote avec le MVP ; un organisateur peut le désigner.";
+    if(isAdmin()){ const b=document.createElement("button"); b.type="button"; b.className="chg admin-only"; b.id="v63PatronSet"; b.textContent=ids.length?"Changer":"🛡️ Désigner";
+      b.addEventListener("click",()=>openPatronSheet(rec,{title:"🛡️ Patron de la défense",skipLabel:"Pas de patron",sel:ids.length===1?ids[0]:null,goLabel:sel=>sel===null?"Choisis un joueur":"Enregistrer",
+        done:sel=>{ closeSheet(); const pt=sel?[sel]:[]; rec.patron=pt; renderDetail(rec);
+          api("setPatron",ADMIN.code,rec.id,pt).then(()=>toast("🛡️ "+(sel?byId(sel).name+" : patron de la défense.":"Pas de patron pour ce match.")+(rdOf(rec.id)?" La rédac est déjà sortie : touche « 📰 Revoir la rédac ».":""))).catch(e=>toast("Patron non enregistré : "+errMsg(e))); }}));
+      box.querySelector("div").appendChild(b); }
+  }
+  function renderFixBtns(rec,live){
+    const box=$("#v63Fix"); if(!box)return;
+    box.hidden=live||!isAdmin(); if(box.hidden)return;
+    $("#v63FixGoals").hidden=!rec.goals.length; $("#v63RedacRev").hidden=!rdOf(rec.id);
+  }
+  $("#v63FixGoals").addEventListener("click",()=>{ if(detailRec&&!detailRec.live)openFixGoals(detailRec); });
+  $("#v63RedacRev").addEventListener("click",()=>{ if(detailRec&&!detailRec.live)openRedacReview(detailRec); });
+  /* correction des buts : buteur (ou contre son camp), passeur, minute ; l'équipe de chaque but ne change pas */
+  function openFixGoals(rec){
+    const G=goalsSorted(rec).map(g=>Object.assign({},g)), G0=JSON.stringify(G), nm=id=>(byId(id)||{}).name||"?";
+    const team=sd=>rec.present.filter(id=>byId(id)&&rec.team[id]===sd).sort((a,b)=>nm(a).localeCompare(nm(b),"fr"));
+    const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+    openSheet("✏️ Corriger les buts","Buteur, passeur ou minute. L'équipe qui marque ne change pas (le score reste le même). Les stats et les fiches suivent tout de suite.",body=>{
+      const f=document.createElement("div"); f.className="v63-goals"; body.appendChild(f);
+      const go=document.createElement("button"); go.type="button"; go.className="notify-btn"; go.id="v63FixSave";
+      const changed=()=>G.filter((g,i)=>JSON.stringify(g)!==JSON.stringify(JSON.parse(G0)[i])).length;
+      const upd=()=>{ const n=changed(); go.disabled=!n; go.textContent=n?"Enregistrer ("+n+" changement"+(n>1?"s":"")+")":"Aucun changement"; };
+      G.forEach((g,i)=>{ const opp=g.side==="rouge"?"blanc":"rouge", r=document.createElement("div"); r.className="v63-grow "+g.side; f.appendChild(r);
+        const draw=()=>{ const o0=JSON.parse(G0)[i], dif=JSON.stringify(g)!==JSON.stringify(o0);
+          r.classList.toggle("v63-chg",dif);
+          const sv=g.own?"o:"+(g.pid||""):(g.pid?"p:"+g.pid:"");
+          r.innerHTML='<input type="number" min="1" max="240" aria-label="Minute" value="'+g.min+'"><span class="v63-side">'+(g.side==="rouge"?"COULEURS":"BLANC")+'</span>'+
+            '<label>⚽ <select class="v63-sc" aria-label="Buteur"><option value="">Je ne sais pas</option>'+team(g.side).map(id=>'<option value="p:'+id+'"'+(sv==="p:"+id?" selected":"")+'>'+esc(nm(id))+'</option>').join("")+
+            '<optgroup label="Contre son camp ('+(opp==="rouge"?"COULEURS":"BLANC")+')"><option value="o:"'+(sv==="o:"?" selected":"")+'>Contre son camp (je ne sais pas qui)</option>'+team(opp).map(id=>'<option value="o:'+id+'"'+(sv==="o:"+id?" selected":"")+'>CSC '+esc(nm(id))+'</option>').join("")+'</optgroup></select></label>'+
+            '<label>👟 <select class="v63-as" aria-label="Passeur"'+(g.own?" disabled":"")+'><option value="">Pas de passe</option>'+team(g.side).filter(id=>id!==g.pid).map(id=>'<option value="'+id+'"'+(g.ast===id?" selected":"")+'>'+esc(nm(id))+'</option>').join("")+'</select></label>';
+          r.querySelector("input").addEventListener("change",e=>{ const v=Math.round(+e.target.value); if(v>=1&&v<=240)g.min=v; draw(); upd(); });
+          r.querySelector(".v63-sc").addEventListener("change",e=>{ const v=e.target.value; g.own=v.startsWith("o:"); g.pid=v.slice(2)||null; if(g.own||g.ast===g.pid)g.ast=null; draw(); upd(); });
+          r.querySelector(".v63-as").addEventListener("change",e=>{ g.ast=e.target.value||null; draw(); upd(); }); };
+        draw(); });
+      go.addEventListener("click",async()=>{ if(go.disabled)return; go.disabled=true; go.textContent="Enregistrement…";
+        try{ const res=await api("editGoals",ADMIN.code,rec.id,G.map(g=>({uid:g.uid,pid:g.pid||null,ast:g.ast||null,own:!!g.own,min:g.min})));
+          rec.goals=(res.goals||G).map(g=>Object.assign({},g)); const mm=matches.find(x=>x.id===rec.id); if(mm&&mm!==rec)mm.goals=rec.goals.map(g=>Object.assign({},g));
+          closeSheet(); renderHome(); renderDetail(rec); toast("✏️ Buts corrigés.");
+          if(res.redac)afterSheet(()=>setTimeout(()=>openRedacReview(rec),250)); }
+        catch(e){ toast("Correction non enregistrée : "+errMsg(e)); upd(); } });
+      body.appendChild(go); upd();
+    });
+  }
+  /* la rédac revoit sa copie : seuls les joueurs dont quelque chose change sont réécrits et prévenus */
+  async function openRedacReview(rec){
+    let r=null; toast("📰 La rédac relit sa copie…");
+    try{ r=await api("redacCheck",ADMIN.code,rec.id); }catch(e){ toast("Impossible de vérifier la rédac : "+errMsg(e)); return; }
+    if(!r||!r.published){ toast("La rédac de ce match n'est pas encore sortie : elle partira avec les bons chiffres."); return; }
+    const C=r.changes||[], f1=n=>n==null?"–":String(n).replace(".",",");
+    openSheet("📰 La rédac doit revoir sa copie",C.length?"Avec les corrections, ça change pour "+C.length+" joueur"+(C.length>1?"s":"")+" :":"Rien à changer : la rédac est à jour.",body=>{
+      if(C.length){ const l=document.createElement("div"); l.className="v63-rev"; body.appendChild(l);
+        C.forEach(c=>{ const d=document.createElement("div"); d.className="v63-rrow"; d.innerHTML='<span><b></b><small></small></span><span class="v63-n"></span>';
+          d.querySelector("b").textContent=c.nom; d.querySelector("small").textContent=c.why||"note recalculée";
+          d.querySelector(".v63-n").innerHTML=c.n0===c.n1?"= "+f1(c.n1):f1(c.n0)+" → <b class='"+(c.n1>c.n0?"up":"dn")+"'>"+f1(c.n1)+"</b>"; l.appendChild(d); });
+        const n=document.createElement("p"); n.className="sug-note"; n.textContent="Les autres joueurs gardent leur note et leur texte mot pour mot. Le MVP ne bouge pas ; le top et le flop du match peuvent changer."; body.appendChild(n);
+        const go=document.createElement("button"); go.type="button"; go.className="notify-btn"; go.id="v63RevGo"; go.textContent="📰 Renvoyer la rédac (notif à "+C.length+" joueur"+(C.length>1?"s":"")+")";
+        go.addEventListener("click",async()=>{ go.disabled=true; go.textContent="Envoi…";
+          try{ const x=await api("redacRevise",ADMIN.code,rec.id); if(x&&x.redac)SETTINGS.redac=x.redac; closeSheet(); renderDetail(rec);
+            toast("📰 Rédac revue : "+x.changed+" joueur"+(x.changed>1?"s":"")+" réécrit"+(x.changed>1?"s":"")+(x.sent?", "+x.sent+" notif"+(x.sent>1?"s":"")+" envoyée"+(x.sent>1?"s":""):"")+"."); }
+          catch(e){ toast("Rédac non renvoyée : "+errMsg(e)); go.disabled=false; } });
+        body.appendChild(go);
+        const l2=document.createElement("button"); l2.type="button"; l2.className="later"; l2.textContent="Plus tard (bouton « 📰 Revoir la rédac » dans le match)"; l2.addEventListener("click",()=>closeSheet()); body.appendChild(l2);
+      }
+    });
   }
   function benchFill(rec,bl){
     const inLayout=new Set(Object.values(rec.layout||{}));
@@ -4045,7 +4175,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function defAgg(ms){ const A={};
     ms.forEach(m=>{ const k=keeperMatch(m), sb=sc(m,"blanc"), sr=sc(m,"rouge");
       (m.present||[]).forEach(p=>{ if(!m.team[p])return; const sd=m.team[p]==="rouge"?"rouge":"blanc", conc=sd==="rouge"?sb:sr, mine=sd==="rouge"?sr:sb, g=k&&k.by[p];
-        const x=A[p]||(A[p]={n:0,conc:0,pm:0}); x.n++; x.conc+=conc-(g?g.ga:0); x.pm+=mine-conc; }); });
+        const x=A[p]||(A[p]={n:0,conc:0,pm:0,pat:0}); x.n++; x.conc+=conc-(g?g.ga:0); x.pm+=mine-conc; if(Array.isArray(m.patron)&&m.patron.indexOf(p)>=0)x.pat++; }); });   /* v63 : titres de patron de la défense */
     return A; }
   function keeperAgg(ms){ const A={};
     ms.forEach(m=>{ const k=keeperMatch(m); if(!k)return;
@@ -4083,7 +4213,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       ["ga","Buts +<br>passes",r=>r.s.g+r.s.a],["gapm","B + P<br>par match",r=>r.s.mp?(r.s.g+r.s.a)/r.s.mp:-1,"d2",r=>r.s.mp],["mpg","Minutes<br>par but",r=>r.s.g?Math.round(r.s.min/r.s.g):-1,"inv"],["mp","Matchs<br>joués",r=>r.s.mp]],
     /* v62 : stats défensives = indicateurs d'équipe quand il joue (l'appli ne compte pas les tacles) ; 5e élément = nombre de matchs (moyenne : 3 minimum) */
     defense:[["dpm","Buts pris<br>par match",r=>r.df&&r.df.n?r.df.conc/r.df.n:-1,"d2",r=>r.df?r.df.n:0],["dpl","+/−<br>par match",r=>r.df&&r.df.n?r.df.pm/r.df.n:null,"sv",r=>r.df?r.df.n:0],
-      ["csc","CSC",r=>r.s.csc],["def","DEF",r=>clamp(r.p.stats.phy),"rt"],["dmp","Matchs<br>joués",r=>r.df?r.df.n:0]],
+      ["pat","🛡️<br>Patron",r=>r.df?r.df.pat:0],["csc","CSC",r=>r.s.csc],["def","DEF",r=>clamp(r.p.stats.phy),"rt"],["dmp","Matchs<br>joués",r=>r.df?r.df.n:0]],
     notes:[["note","Note",r=>overall(r.p),"rt"],...STATS.map(([k,code])=>[k,code,r=>clamp(r.p.stats[k]),"rt"])],
     gardien:[["sv","Buts<br>évités",r=>r.gk?r.gk.sv:null,"sv"],["gm","Matchs<br>au goal",r=>r.gk?r.gk.gm:null],["gmin","Minutes<br>au goal",r=>r.gk?r.gk.min:null],
       ["gga","Buts<br>encaissés",r=>r.gk?r.gk.ga:null],["gkb","🧤 Meilleur<br>gardien",r=>r.gk?r.gk.best:0],["hm","🧱<br>Le Mur",r=>r.h.mur||0],["gar","GAR",r=>clamp(r.p.stats.gar),"rt"]]
@@ -4123,7 +4253,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     $("#stable").innerHTML=h+'</tbody>';
     $("#stable").querySelectorAll("th").forEach(th=>th.addEventListener("click",()=>{ const k=th.dataset.k;
       if(SG.tsort===k)SG.tdir=-SG.tdir; else {SG.tsort=k; SG.tdir=(k==="nom"||k==="mpg"||k==="dpm")?1:-1;} renderStatsGrid(); }));
-    $("#stNote").textContent=(SG.cat==="notes"?"Notes actuelles des cartes. ":SG.cat==="gardien"?"Joueurs passés au moins "+GK_MINUTES+" min au goal. Buts évités : voir le carnet (🧤 Les gardiens). ":SG.cat==="defense"?"Indicateurs d'équipe quand il joue (l'appli ne compte pas les tacles) : ils reflètent beaucoup le résultat. Buts pris : seulement quand il est dans le champ. ":"")+(SG.cat==="attaque"||SG.cat==="defense"?"Par match : en grisé et en bas sous 3 matchs. ":"")+"Touchez un titre de colonne pour trier, un joueur pour ouvrir sa fiche.";
+    $("#stNote").textContent=(SG.cat==="notes"?"Notes actuelles des cartes. ":SG.cat==="gardien"?"Joueurs passés au moins "+GK_MINUTES+" min au goal. Buts évités : voir le carnet (🧤 Les gardiens). ":SG.cat==="defense"?"Indicateurs d'équipe quand il joue (l'appli ne compte pas les tacles) : ils reflètent beaucoup le résultat. Buts pris : seulement quand il est dans le champ. 🛡️ Patron : élu patron de la défense par le vote des joueurs (depuis la v63), la seule mesure individuelle. ":"")+(SG.cat==="attaque"||SG.cat==="defense"?"Par match : en grisé et en bas sous 3 matchs. ":"")+"Touchez un titre de colonne pour trier, un joueur pour ouvrir sa fiche.";
   }
   $("#sScope [data-scope=season]").textContent="Saison "+seasonLabel(CUR_SEASON);
   document.querySelectorAll("#sSort .chip").forEach(b=>b.addEventListener("click",()=>{SG.sort=b.dataset.sort;renderStatsGrid()}));
@@ -4582,7 +4712,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 
   /* --- sauvegarde du match prévu / en cours --- */
   let syncTimer=null, syncBusy=false, syncAgain=false, lastSyncError=0;
-  const plannedPayload=()=>Object.assign({id:M.id,date:parseDate(M.date).toISOString(),present:[...M.present],team:M.team,layout:M.layout,goals:M.goals,start:M.start},M.keepers?{keepers:M.keepers}:{});
+  const plannedPayload=()=>Object.assign({id:M.id,date:parseDate(M.date).toISOString(),present:[...M.present],team:M.team,layout:M.layout,goals:M.goals,start:M.start},M.keepers?{keepers:M.keepers}:{},M.live?{live:M.live}:{},M.restart?{restart:M.restart}:{});
   function scheduleSync(){ if(!isAdmin()||!M.id)return; clearTimeout(syncTimer); syncTimer=setTimeout(syncPlanned,700); }
   async function syncPlanned(){
     if(!isAdmin()||!M.id||(!M.made&&!M.present.size))return;
@@ -4590,7 +4720,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(syncBusy){syncAgain=true;return;}
     syncBusy=true;
     try{ const r=await api("savePlanned",ADMIN.code,plannedPayload()); M.pending=false;
-      if(r&&r.liveMode==="montre")applyWatchState({id:M.id,liveMode:"montre",goals:r.goals,start:r.start}); else persistLocal(); }
+      if(r&&r.liveMode==="montre")applyWatchState({id:M.id,liveMode:"montre",goals:r.goals,start:r.start,live:r.live}); else persistLocal(); }
     catch(e){ M.pending=true; persistLocal();
       if(Date.now()-lastSyncError>60000){lastSyncError=Date.now(); toast("Pas de réseau : c'est gardé sur le téléphone et envoyé dès que possible.");}
       clearTimeout(syncTimer); syncTimer=setTimeout(syncPlanned,15000); }
@@ -4599,7 +4729,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function persistLocal(){
     try{
       if(!M.made&&!M.present.size){localStorage.removeItem(SAVE_KEY);return}
-      localStorage.setItem(SAVE_KEY,JSON.stringify({id:M.id,pending:!!M.pending,present:[...M.present],team:M.team,layout:M.layout,made:M.made,goals:M.goals,start:M.start,date:M.date,convokedAt:M.convokedAt||"",convokedBy:M.convokedBy||"",liveMode:M.liveMode||"",sent:M.sent||null,draft:!!M.draft,keepers:M.keepers||null}));
+      localStorage.setItem(SAVE_KEY,JSON.stringify({id:M.id,pending:!!M.pending,present:[...M.present],team:M.team,layout:M.layout,made:M.made,goals:M.goals,start:M.start,date:M.date,convokedAt:M.convokedAt||"",convokedBy:M.convokedBy||"",liveMode:M.liveMode||"",sent:M.sent||null,draft:!!M.draft,keepers:M.keepers||null,live:M.live||null,restart:M.restart||null}));
     }catch(e){}
   }
   window.addEventListener("online",()=>{ if(M.pending)syncPlanned(); });
@@ -5464,17 +5594,54 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(!rec.present.includes(me)){ toast("Seuls les joueurs du match votent."); return; }
     setTimeout(()=>openVoteSheet(rec),350);
   }
+  /* ===== v63 : le patron de la défense (voté avec le MVP, ou désigné par un orga) : +1 à la note de la rédac, jamais sous 5, jamais le flop ===== */
+  const patronOf=rec=>(rec&&Array.isArray(rec.patron)?rec.patron:[]).filter(id=>byId(id));
+  /* grille des joueurs du match ; o.sel = choix de départ ; o.done(id | "") ; o.ready(sel) ; o.goLabel(sel) ; o.back = libellé du bouton retour */
+  function openPatronSheet(rec,o){
+    o=o||{}; let sel=o.sel===undefined?null:o.sel, go=null; const btns=[];
+    openSheet(o.title||"🛡️ Le patron de la défense",o.sub||"Celui qui a tenu la baraque derrière : tacles, replis, placement. Pas les arrêts au goal : ça, la rédac le compte déjà.",body=>{
+      if(o.recap){ const p=document.createElement("p"); p.className="v63-recap"; p.textContent=o.recap; body.appendChild(p); }
+      const mark=()=>{ btns.forEach(b=>{ const on=b.dataset.pid===sel; b.classList.toggle("v63-on",on); b.setAttribute("aria-pressed",on?"true":"false"); });
+        if(go){ const ok=o.ready?o.ready(sel):sel!==null; go.disabled=!ok; go.textContent=o.goLabel?o.goLabel(sel):"Enregistrer"; } };
+      ["blanc","rouge"].forEach(side=>{
+        const h=document.createElement("p"); h.className="sgroup"; h.innerHTML='<span class="dot '+side+'"></span>'+TEAMNAME[side]; body.appendChild(h);
+        const grid=document.createElement("div"); grid.className="sgrid";
+        rec.present.map(byId).filter(p=>p&&rec.team[p.id]===side&&p.id!==o.exclude).forEach(p=>{ const b=sheetOpt(p,()=>{ sel=p.id; mark(); }); b.dataset.pid=p.id; btns.push(b); grid.appendChild(b); });
+        body.appendChild(grid); });
+      const sk=plainOpt(o.skipLabel||"Je passe",()=>{ sel=""; mark(); }); sk.dataset.pid=""; sk.classList.add("v63-skip"); btns.push(sk); body.appendChild(sk);
+      go=document.createElement("button"); go.type="button"; go.className="notify-btn v63-go"; go.id="v63PatronGo"; go.addEventListener("click",()=>{ if(go.disabled)return; o.done(sel); }); body.appendChild(go);
+      if(o.back){ const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent=o.back; b.addEventListener("click",()=>sheetBack()); body.appendChild(b); }
+      mark();
+    });
+  }
+  /* orga : MVP puis patron (2 étapes) ; done(mvpId, [patron] | []) */
+  function pickMvpPatron(rec,title,done,opts){
+    openMvpSheet(rec,title,pid=>{ const nm=byId(pid)?byId(pid).name:"";
+      openPatronSheet(rec,{title:"🛡️ Et le patron de la défense ?",recap:"⭐ MVP : "+nm,back:"‹ Revenir au MVP",skipLabel:"Pas de patron ce soir",
+        goLabel:sel=>sel===null?"Choisis le patron (ou « Pas de patron »)":"✅ Valider",done:sel=>{ closeSheet(); done(pid,sel?[sel]:[]); }}); },
+      Object.assign({},opts||{},{noClose:true}));
+  }
+  /* v63 : deux questions dans la même fenêtre, l'une après l'autre : ⭐ le MVP (1/2) puis 🛡️ le patron de la défense (2/2).
+     « Je passe » possible à chaque question (au moins un des deux) ; le vote ne part qu'à « Valider mes votes ». */
   function openVoteSheet(rec){
     const me=myId(), again=iVoted(rec,me);
-    openMvpSheet(rec,"🗳️ Vote du MVP · "+sc(rec,"blanc")+" – "+sc(rec,"rouge"),pid=>sendVote(rec,pid),
-      {exclude:me,vote:true,sub:(again?"Tu as déjà voté : tu peux changer d'avis. ":"Qui a porté le match ? Pas toi, petit malin 😏 ")+"Clôture à "+hhmm(rec.vote.until)+"."});
+    openMvpSheet(rec,"🗳️ Ton vote · 1/2 · ⭐ Le MVP",pid=>openVoteStep2(rec,pid),
+      {exclude:me,vote:true,noClose:true,skip:"Je passe pour le MVP →",sub:(again?"Tu as déjà voté : tu peux changer d'avis. ":"Qui a porté le match ? Pas toi, petit malin 😏 ")+"Ensuite : le patron de la défense. Clôture à "+hhmm(rec.vote.until)+"."});
   }
-  async function sendVote(rec,pid){
+  function openVoteStep2(rec,mvp){
+    const me=myId(), nm=mvp&&byId(mvp)?byId(mvp).name:"";
+    openPatronSheet(rec,{exclude:me,title:"🗳️ Ton vote · 2/2 · 🛡️ Le patron de la défense",recap:"⭐ Ton MVP : "+(nm||"je passe"),back:"‹ Revenir au MVP",
+      goLabel:sel=>sel===null?"Choisis un joueur, ou « Je passe »":(!mvp&&!sel?"Choisis au moins un des deux":"✅ Valider mes votes"),
+      ready:sel=>sel!==null&&!!(mvp||sel),
+      done:sel=>{ closeSheet(); sendVote(rec,mvp||"",sel||""); }});
+  }
+  async function sendVote(rec,pid,def){
     const me=myId();
     try{
-      const r=await api("voteMvp",rec.id,me,pid);
+      const r=await api("voteMvp",rec.id,me,pid,def===undefined?undefined:def);
       if(r&&r.closed&&r.ok===false){ toast("Trop tard, le vote est clos."); await refreshData(); renderHome(); show(location.hash.slice(1)); return; }
-      toast("🗳️ A voté ! "+(r.closed?"Tout le monde a voté : le MVP est tombé 👀":r.n+" / "+r.total+" votes."));
+      const nm=id=>id&&byId(id)?byId(id).name:"je passe";
+      toast("🗳️ A voté ! ⭐ "+nm(pid)+(def!==undefined?" · 🛡️ "+nm(def):"")+". "+(r.closed?"Tout le monde a voté : le MVP est tombé 👀":r.n+" / "+r.total+" votes."));
       if(rec.vote&&rec.vote.voters.indexOf(me)<0){ rec.vote.voters.push(me); rec.vote.n=rec.vote.voters.length; }
       if(r.closed){ await refreshData(); }
       renderHome(); const cur=location.hash.slice(1); if(cur==="m-"+rec.id){ lastReveal={id:"",t:0}; show(cur); }
@@ -5556,7 +5723,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     sangfroid:["🧊","Le Sang-froid","up","le but décisif de la victoire, marqué à égalité dans les 15 dernières minutes (+0,5 à la note)","« La rédac a vérifié ton pouls, il n'a pas bougé. »"],
     oneman:["🦸","Le One-man show","up","60 % des buts de son équipe ou plus, et défaite","« Les autres ont fait de la figuration, et encore, des figurants auraient couru. »"],
     pepite:["💎","La Pépite cachée","up","TIR sous 80 et 4 buts ou plus, ou PAS sous 80 et 4 passes ou plus","« Ne dis rien au bureau des notes : on adore les joueurs soldés. »"],
-    verrou:["🔒","Le Verrou","up","DEF 80 ou plus, victoire, et son équipe encaisse au plus 60 % de ce qu'elle marque (+0,5 à la note ; remplace le Fantôme)","« Les attaquants d'en face sont rentrés chez eux en se demandant où était le but. »"],
+    patron:["🛡️","Le Patron","up","élu patron de la défense par le vote des joueurs, ou désigné par les orgas (+1 à la note, jamais sous 5, jamais le flop ; remplace le Fantôme et le Gruyère)","« Pas de statistique pour les tacles, alors ce sont tes coéquipiers qui ont signé le rapport. »"],
+    verrou:["🔒","Le Verrou","up","DEF 75 ou plus, joué surtout dans le champ, et son équipe encaisse au moins 2 buts de moins que la moyenne de la saison, victoire ou pas (+0,5 à la note ; remplace le Fantôme)","« Les attaquants d'en face sont rentrés chez eux en se demandant où était le but. »"],
     plebiscite:["👏","Le Plébiscité","up","élu MVP, à partir de son 2e MVP de la saison (d'affilée ou pas)","« Ce n'est plus du foot, c'est de la campagne électorale. »"],
     couple:["💞","Le Couple de l'année","up","même passeur → même buteur, 3 fois ou plus (pour les deux)","« À ce stade, il vous faut un contrat de mariage. »"],
     rafale:["⚡","La Rafale","up","2 buts en 3 minutes ou moins","« Le temps de boire une gorgée, c'était plié. »"],
@@ -5580,7 +5748,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     sangfroid:"Le score devait être à égalité au moment du but, dans les 15 dernières minutes, et ton équipe ne doit plus jamais être rejointe. Si le match était tranché avant, pas de Sang-froid. +0,5 à la note. Seulement pour les matchs chronométrés.",
     oneman:"Se compte en buts + passes sur les buts de son équipe. Il faut perdre : c'est le badge de celui qui a tout porté pour rien.",
     pepite:"Ta carte te sous-estime : moins de 80 en TIR mais 4 buts ou plus, ou moins de 80 en PAS mais 4 passes ou plus.",
-    verrou:"Exemple : victoire 10–5 ou 6–2 avec DEF 80 ou plus. Un défenseur qui ferme la porte n'est pas un fantôme, même à 0 but 0 passe.",
+    patron:"Depuis la v63, avec le vote du MVP, chaque joueur vote aussi pour le patron de la défense (pas pour lui-même). Le plus de votes l'emporte ; à égalité, co-patrons. +1 à la note, jamais sous 5 et jamais le flop du match : le vote est la seule mesure individuelle de la défense.",
+    verrou:"Verrou élargi (v63) : avec une moyenne de 14 buts pris par équipe sur la saison, il faut en prendre 12 ou moins. Victoire ou défaite, peu importe. Ne compte pas pour celui qui est resté plus de la moitié du match au goal. Avant le 27/11/2026 : DEF 80, victoire, et au plus 60 % de ce que l'équipe marque.",
     cle:"Ex-« Clé du match ». Le but qui met l'équipe gagnante devant pour de bon (plus jamais rejointe), dans un match où l'avantage a changé de camp au moins une fois. S'il tombe à égalité dans les 15 dernières minutes, c'est le Sang-froid à la place. Seulement pour les matchs chronométrés.",
     plebiscite:"Le 1er MVP de la saison ne compte pas : le badge arrive à partir du 2e, d'affilée ou pas.",
     couple:"Le même passeur sert le même buteur 3 fois ou plus dans le match : les deux ont le badge.",
@@ -5605,7 +5774,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     sangfroid:"Le but de la victoire, à égalité, dans le money time : des nerfs d'acier.",
     oneman:"Tu as porté ton équipe à bout de bras… et elle a perdu quand même.",
     pepite:"Ta carte te sous-estime : sur le terrain, tu as fait bien mieux qu'elle.",
-    verrou:"Derrière, c'était fermé à double tour : gros défenseur, victoire, presque rien encaissé.",
+    patron:"Le vestiaire t'a élu patron de la défense : derrière, c'était toi le chef.",
+    verrou:"Derrière, c'était fermé à double tour : gros défenseur, et bien moins de buts pris que d'habitude.",
     cle:"Le but qui a fait basculer un match serré : après lui, l'adversaire n'est plus jamais revenu.",
     plebiscite:"Élu MVP, et ce n'est pas la première fois de la saison.",
     couple:"Un duo passeur → buteur qui a fonctionné encore et encore.",
@@ -6351,14 +6521,16 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
      GAR = buts évités/match (matchs avec au moins 10 min au goal). ±3 max ; 90+ : pas de hausse automatique.
      Décisions partagées (script, clé « ajustements ») : refus (signature), changement (attente de 3 nouveaux matchs). */
   const ADJ_DAYS=61, ADJ_MS=ADJ_DAYS*86400000;
-  const ADJ_KEY={TIR:"tir",PAS:"pas",GAR:"gar"};
+  const ADJ_KEY={TIR:"tir",PAS:"pas",GAR:"gar",DEF:"phy"};
   const adjCfg=()=>(SETTINGS&&SETTINGS.adjust)||{refused:{},changed:{}};
   const adjDown=(note,avg)=>note>=85?(avg===0?-3:avg<1?-2:avg<2?-1:0):note>=75?(avg===0?-2:avg<1?-1:0):0;
   const ADJ_RULE={
     TIR:(note,avg)=>{ const up=avg>=8?3:avg>=6?2:avg>=4?1:0; if(up)return note>=90?0:up; return adjDown(note,avg); },
     PAS:(note,avg)=>{ const up=avg>=6?3:avg>=5?2:avg>=4?1:0; if(up)return note>=90?0:up; return adjDown(note,avg); },
     /* GAR : barème provisoire, à recaler après 4 vrais matchs avec la pastille 🧤 */
-    GAR:(note,avg)=>{ const up=avg>=3.5?3:avg>=2.5?2:avg>=1.5?1:0; if(up)return note>=90?0:up; return note>=70?(avg<=-3.5?-3:avg<=-2.5?-2:avg<=-1.5?-1:0):0; }
+    GAR:(note,avg)=>{ const up=avg>=3.5?3:avg>=2.5?2:avg>=1.5?1:0; if(up)return note>=90?0:up; return note>=70?(avg<=-3.5?-3:avg<=-2.5?-2:avg<=-1.5?-1:0):0; },
+    /* v63 : DEF ← le vote « patron de la défense » : élu 2 fois sur ses 3 derniers matchs → +1 ; DEF 85 et plus, jamais élu sur ses 5 derniers → −1 */
+    DEF:(note,x)=>x&&x.up?(note>=90?0:1):(x&&x.down&&note>=85?-1:0)
   };
   function adjWindow(pid,pred){
     const ms=matches.filter(m=>m.present.includes(pid)&&(!pred||pred(m))).sort((a,b)=>b.date-a.date).slice(0,3);
@@ -6380,6 +6552,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const gk=adjWindow(p.id,m=>{ const k=keeperMatch(m); return !!(k&&k.by[p.id]&&k.by[p.id].min>=GK_MINUTES); });
       if(gk){ const S=gk.map(m=>keeperMatch(m).by[p.id]), avg=S.reduce((x,o)=>x+o.sv,0)/3;
         add("GAR",avg,gk,"3 derniers matchs au goal : "+S.map(o=>svTxt(o.sv)).join(", ")+" buts évités = "+svTxt(avg)+" par match ("+S.reduce((x,o)=>x+o.ga,0)+" encaissés en "+Math.round(S.reduce((x,o)=>x+o.min,0))+" min)"); }
+      /* v63 : DEF, d'après le vote du patron de la défense (matchs où un patron a été élu, joués dans le champ) */
+      { const pm=matches.filter(m=>m.present.includes(p.id)&&patronOf(m).length&&(()=>{ const k=keeperMatch(m); return !k||!k.by[p.id]||k.by[p.id].min<matchDur(m)/2; })()).sort((a,b)=>b.date-a.date);
+        const el=m=>patronOf(m).indexOf(p.id)>=0, w3=pm.slice(0,3), w5=pm.slice(0,5), fresh=w=>hofNow()-w[0].date<=ADJ_MS&&w[0].date-w[w.length-1].date<=ADJ_MS;
+        if(w3.length===3&&fresh(w3)&&w3.filter(el).length>=2) add("DEF",{up:true},w3.slice().reverse(),"🛡️ Élu patron de la défense "+w3.filter(el).length+" fois sur ses 3 derniers matchs");
+        else if(w5.length===5&&fresh(w5)&&!w5.some(el)) add("DEF",{down:true},w5.slice().reverse(),"🛡️ Jamais élu patron de la défense sur ses 5 derniers matchs (avec un DEF de "+clamp(p.stats.phy)+")"); }
     });
     return out.sort((a,b)=>a.name.localeCompare(b.name,"fr")||a.stat.localeCompare(b.stat)); }
   function renderAdjBtn(){ const b=$("#adjBtn"); if(!b)return; b.hidden=!isAdmin(); if(b.hidden)return;
@@ -6390,7 +6567,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     '<li><b>TIR</b> = buts par match, <b>PAS</b> = passes décisives par match, seulement les matchs joués dans le champ. Hausse : TIR 4 → +1, 6 → +2, 8 → +3 ; PAS 4 → +1, 5 → +2, 6 → +3.</li>'+
     '<li><b>Baisse selon la note</b> : à 85 et plus, moins de 2 par match → −1, moins de 1 → −2, zéro → −3 ; de 75 à 84, moins de 1 → −1, zéro → −2 ; sous 75, jamais.</li>'+
     '<li><b>GAR</b> = buts évités par match sur les 3 derniers matchs avec au moins 15 min au goal. Hausse : +1,5 → +1, +2,5 → +2, +3,5 → +3 ; baisse (GAR 70 et plus) : −1,5 → −1, −2,5 → −2, −3,5 → −3. Barème provisoire.</li>'+
-    '<li><b>90 et plus</b> : jamais de hausse automatique. <b>±3 points</b> au maximum. PHY, TEC, CAR, DEF ne sont jamais proposées.</li>'+
+    '<li><b>DEF</b> (v63) = le vote du <b>🛡️ patron de la défense</b>, sur les matchs où un patron a été élu, joués dans le champ : élu 2 fois sur ses 3 derniers matchs → +1 ; DEF 85 et plus et jamais élu sur ses 5 derniers → −1.</li>'+
+    '<li><b>90 et plus</b> : jamais de hausse automatique. <b>±3 points</b> au maximum. PHY, TEC, CAR ne sont jamais proposées.</li>'+
     '<li><b>Accepter</b> change la carte (trace dans l\'onglet Notes, le joueur est prévenu comme d\'habitude). <b>Ajuster</b> : vous choisissez le chiffre. <b>Refuser</b> : ne revient pas tant que ses stats n\'ont pas changé. Après un changement, 3 nouveaux matchs avant de reproposer la même stat.</li></ul>'+
     '<p><b>🔍 Comparatif saison</b> : pour chaque stat, le classement de tous les joueurs avec au moins 3 matchs dans la saison (ratio, note actuelle, note « attendue » d\'après la grille du groupe, écart). À 3 points d\'écart ou plus, une proposition argumentée avec 2 comparaisons ; TIR, PAS, GAR et DEF (indicateur d\'équipe) ; TEC et Global à titre indicatif. Rien ne change tout seul : vous modifiez la carte à la main.</p>'+
     '<p><b>💬 Accepter, Ajuster ou « Ajuster et prévenir »</b> ouvrent la fenêtre « Prévenir X ? » : chiffre modifiable (− / +), arguments à cocher, message modifiable envoyé au joueur avec la notif et affiché sur son accueil.</p>'+
@@ -6912,26 +7090,26 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const src=keepLocal?local:(pick?plannedSrc(pick):null);
       if(src){
         M.id=src.id; M.present=new Set((src.present||[]).filter(id=>roster.some(p=>p.id===id)));
-        Object.assign(M,{team:src.team||{},layout:src.layout||{},made:!!src.made,goals:src.goals||[],start:src.start||null,date:src.date||M.date,folded:!!src.made,pending:!!src.pending,convokedAt:src.convokedAt||M.convokedAt||"",convokedBy:src.convokedBy||M.convokedBy||"",liveMode:src.liveMode||"",keepers:src.keepers||null});
+        Object.assign(M,{team:src.team||{},layout:src.layout||{},made:!!src.made,goals:src.goals||[],start:src.start||null,date:src.date||M.date,folded:!!src.made,pending:!!src.pending,convokedAt:src.convokedAt||M.convokedAt||"",convokedBy:src.convokedBy||M.convokedBy||"",liveMode:src.liveMode||"",keepers:src.keepers||null,live:src.live||null,restart:src.restart||null});
         M.draft=!!src.draft&&!!src.sent; M.sent=src.sent||(M.convokedAt?compoSnap():null);
       } else {
-        Object.assign(M,{id:null,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,date:defaultDate(),pending:false,liveMode:"",sent:null,draft:false,keepers:null});
+        Object.assign(M,{id:null,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,date:defaultDate(),pending:false,liveMode:"",sent:null,draft:false,keepers:null,live:null,restart:null});
         try{localStorage.removeItem(SAVE_KEY)}catch(e){}
       }
     }
   }
   let PLANNED=[];
   const plannedOf=data=>(data&&data.plannedList&&data.plannedList.length?data.plannedList:(data&&data.planned?[data.planned]:[]));
-  const plannedSrc=p=>({id:p.id,present:p.present,team:p.team,layout:p.layout,made:true,goals:p.goals,start:p.start,date:toLocalInput(p.date),convokedAt:p.convokedAt||"",convokedBy:p.convokedBy||"",liveMode:p.liveMode||"",keepers:p.keepers||null});
+  const plannedSrc=p=>({id:p.id,present:p.present,team:p.team,layout:p.layout,made:true,goals:p.goals,start:p.start,date:toLocalInput(p.date),convokedAt:p.convokedAt||"",convokedBy:p.convokedBy||"",liveMode:p.liveMode||"",keepers:p.keepers||null,live:p.lv||null});
   /* v59 : « Organiser un match » → reprendre un des matchs prévus, ou en créer un nouveau */
   function loadPlanned(p){
     const s=plannedSrc(p); M.id=s.id; M.present=new Set((s.present||[]).filter(id=>roster.some(q=>q.id===id)));
-    Object.assign(M,{team:s.team||{},layout:s.layout||{},made:true,goals:s.goals||[],start:s.start||null,date:s.date,folded:true,pending:false,convokedAt:s.convokedAt,convokedBy:s.convokedBy,liveMode:s.liveMode,keepers:s.keepers,draft:false,mvp:null});
+    Object.assign(M,{team:s.team||{},layout:s.layout||{},made:true,goals:s.goals||[],start:s.start||null,date:s.date,folded:true,pending:false,convokedAt:s.convokedAt,convokedBy:s.convokedBy,liveMode:s.liveMode,keepers:s.keepers,live:s.live||null,restart:null,draft:false,mvp:null});
     M.sent=M.convokedAt?compoSnap():null; matchUndo.clear(); liveUndo.clear(); quiet=true; persistLocal(); syncForm(); renderMatch(); quiet=false; }
   function newPlanned(){
     let dd=defaultDate(); const last=PLANNED.map(x=>new Date(x.date)).sort((a,b)=>b-a)[0];   /* par défaut : une semaine après le dernier match prévu */
     if(last){ const x=new Date(last.getTime()+7*86400000); dd=toLocalInput(x); }
-    Object.assign(M,{id:null,convokedAt:"",convokedBy:"",sent:null,draft:false,pending:false,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,mvp:null,date:dd,liveMode:"",keepers:null});
+    Object.assign(M,{id:null,convokedAt:"",convokedBy:"",sent:null,draft:false,pending:false,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,mvp:null,date:dd,liveMode:"",keepers:null,live:null,restart:null});
     try{localStorage.removeItem(SAVE_KEY)}catch(e){} matchUndo.clear(); liveUndo.clear(); quiet=true; syncForm(); renderMatch(); quiet=false; }
   function openMatchChoice(){
     if(M.pending||syncBusy){ toast("Enregistrement du match en cours… réessaie dans un instant."); return; }
@@ -7002,13 +7180,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     ["compte_rendu","Compte rendu","Le score de chaque match (le MVP reste secret 🤫).",true,false],
     ["mon_match","Mon match","Tes buts, passes et le résultat, rien que pour toi.",true,false],
     ["saison","Événements de saison","Halloween, Noël, nouvel an : quand l'appli change de tenue.",true,false],
-    ["mvp_vote","Vote du MVP","À la fin de ton match : vote pour l'homme du match.",true,false],
+    ["mvp_vote","Vote du MVP","À la fin de ton match : vote pour l'homme du match et le patron de la défense.",true,false],
     ["mvp","Révélation du MVP","Quand le MVP d'un match est désigné : à découvrir dans l'appli.",true,false],
-    ["redac","📰 La rédac du match","Le lendemain du match : ta note, tes badges, ta vanne.",true,false],
+    ["redac","📰 La rédac du match","Le lendemain du match : ta note, tes badges, ta vanne (et si la rédac revoit sa copie te concernant).",true,false],
     ["notes","Mes notes","Quand un organisateur modifie ta carte.",true,false],
     ["photo_reponse","Ma photo","Réponse à la photo que tu as proposée.",true,false],
     ["paliers","Paliers","10e but de la saison, 50e match, note qui franchit un cap.",false,false],
-    ["live","Score en direct","Chaque but quand tu n'es pas sur le terrain.",false,false],
+    ["live","Score en direct","Chaque but quand tu n'es pas sur le terrain (et si le coup d'envoi est refait).",false,false],
     ["a_photo","Photo proposée","Un joueur propose une photo à valider.",true,true],
     ["a_cestmoi","Nouveau joueur identifié","Un joueur touche « C'est moi ».",true,true],
     ["a_convoc","Joueurs pas prévenus","La veille à 18h, si personne n'a été convoqué.",true,true],
@@ -7080,6 +7258,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v63","27 nov. 2026","🛡️","La défense a enfin sa voix : avec le MVP, on vote pour le 🛡️ patron de la défense (2 questions dans la même fenêtre, « Je passe » possible) : +1 à sa note de la rédac, jamais sous 5, jamais le flop, nouvelle colonne dans Stats › Défense et ajustements DEF. 🔒 Verrou élargi : DEF 75+, équipe qui prend 2 buts de moins que la moyenne, victoire ou pas. Orgas : ✏️ « Corriger les buts » dans un match terminé, et « 📰 Revoir la rédac » qui ne réécrit et ne prévient que les joueurs concernés. Live (téléphone et montre v1.6) : ❚❚ pause du chrono et ↺ « Recommencer le match » (notif « Coup d'envoi refait » aux suiveurs)."],
     ["v62","20 nov. 2026","🛡️","Statistiques : nouvel onglet 🛡️ Défense (buts pris par match dans le champ, +/− par match, CSC, DEF) et colonne « B + P par match » dans Attaque ; les moyennes par match comptent à partir de 3 matchs (sinon en grisé et en bas). Le retour du téléphone revient d'un cran partout : il ferme la fenêtre ouverte (ou revient à la précédente), referme un tiroir du carnet, et on retrouve sa place dans les Stats, l'Historique et les fiches. Nouveau tiroir 📊 Les stats dans le carnet."],
     ["v61","13 nov. 2026","📰","La rédac ne radote plus : plus de 400 phrases, jamais deux fois la même pour un joueur dans la saison, et une mise en page qui change d'un match à l'autre. Elle parle de votre forme du moment (série, rebond, record, trou d'air, « loin de son 10 »… dès 3 rédacs) et cite toujours le meilleur gardien du match, selon sa note GAR. La rédac du 12/11 a été réécrite avec les nouveaux textes (mêmes notes, sans notif)."],
     ["v60.1","13 nov. 2026","↩️","Ajustements : le retour du téléphone remonte d'un cran (Prévenir → ajustements, fiche ou carte du joueur → ajustements au même onglet), toucher un nom ouvre « Modifier sa carte / Voir sa fiche », boutons de la fenêtre « Prévenir » plus aérés."],
@@ -7167,6 +7346,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Une règle n'est jamais sacrifiée pour la suivante. L'écran de compo affiche par équipe le niveau, le meilleur gardien et « 💪 PHY · costauds ».</p>"],
       ["direct","🔴","Le direct","Live, momentum, rafraîchissement",
         "<p>Le Live se lance au coup d'envoi, depuis ton téléphone ou la montre connectée. Chaque but : buteur, passeur, CSC possible, VAR pour annuler.</p>"+
+        "<p><b>❚❚ Pause</b> (v63) : toucher le chrono (téléphone ou montre), le bouton « ❚❚ Pause » du Live Score ou ••• › « Mettre en pause » sur la montre. Le chrono s'arrête, on ne peut plus ajouter de but jusqu'à « ▶ Reprendre » (le gardien, lui, se change quand même). <b>Le temps de pause ne compte nulle part</b> : minute des buts, temps au goal, durée du match, momentum. Ceux qui suivent voient « ❚❚ Pause · 23' ».</p>"+
+        "<p><b>↺ Recommencer le match</b> (v63) : pour un coup d'envoi lancé par erreur. Sur le téléphone, le bouton sous le chrono (avec confirmation) ; sur la montre, tout en bas du menu •••, en gardant le doigt 2 secondes. Les buts et les changements de gardien sont effacés, chrono et momentum repartent de zéro, le match redevient « prévu » ; la compo et les présents ne bougent pas. Si des buts avaient déjà été annoncés en direct, les abonnés au score en direct reçoivent « 🔁 Coup d'envoi refait ! ».</p>"+
         "<p>Les joueurs suivent sur l'accueil (carte EN DIRECT) et sur la page du match façon SofaScore. Rafraîchi toutes les <b>20 s</b>, et tout de suite à chaque notif de but.</p>"+
         '<p class="cn-f">Momentum = une vague par but</p>'+
         "<ul><li>Elle monte 3 min avant le but, culmine sur le but, retombe en ~10 min.</li><li>Série de la même équipe en moins de 12 min : vague ×1,45.</li><li>Égalisation ou prise d'avance : ×1,2.</li><li>BLANC vers le haut, COULEURS vers le bas.</li></ul>"],
@@ -7176,6 +7357,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<li>Clôture : tout le monde a voté, fin du délai, ou un orga clôture.</li>"+
         "<li>Gagnant : le plus de voix. Égalité : buts + passes du match, puis victoire (ou nul), puis tirage au sort.</li>"+
         "<li>Aucun vote : les orgas sont prévenus et désignent le MVP.</li></ul>"+
+        "<p><b>🛡️ Le patron de la défense</b> (v63) : le même vote pose 2 questions, dans la même fenêtre, l'une après l'autre : ⭐ le MVP (1/2), puis 🛡️ le patron de la défense (2/2). Le vote ne part qu'à « Valider mes votes ».</p>"+
+        "<ul><li><b>Libre</b>, comme le MVP : personne n'est obligé de voter. « Je passe » à chaque question, mais au moins un des deux pour valider. Pas pour soi, le même joueur aux deux questions est permis, on peut changer d'avis jusqu'à la clôture.</li>"+
+        "<li>Avoir répondu à une seule question compte comme « a voté » pour la clôture anticipée.</li>"+
+        "<li>Résultat : le plus de votes. <b>Égalité : co-patrons</b> (tous ont le bonus). Personne ne vote pour un patron : pas de patron ce soir-là (pas de bonus, personne n'est pénalisé).</li>"+
+        "<li>Si l'orga choisit le MVP lui-même (ou le désigne pendant le vote), il choisit aussi le patron, avec « Pas de patron ce soir ». Les votes déjà reçus pour le patron comptent s'il ne le choisit pas. Dans le détail du match : « Changer » / « 🛡️ Désigner ».</li>"+
+        "<li>Il apparaît dans le détail du match après la clôture, dans sa rédac (🛡️ Le Patron : +1, jamais sous 5, jamais le flop) et dans Stats › Défense.</li></ul>"+
         "<p>Le nom reste secret partout (images, textes, notifs) jusqu'à l'animation façon walkout FIFA à l'ouverture du match.</p>"+
         '<p><b>Les 3 suggestions de la fenêtre de vote</b> : l\'appli classe les joueurs du match par points, et propose les 3 premiers (toi exclu, puisqu\'on ne vote pas pour soi). Tout le monde reste votable avec « Un autre joueur ».</p>'+
         '<p class="cn-f">Points = 3 par but + 2 par passe décisive + 2 pour le but de la victoire + 2 équipe gagnante (1 si nul) ± 2 par but évité au goal (bonus dès 15 min dans les cages, malus dès 5 min) − 2 par CSC</p>'+
@@ -7196,7 +7383,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Écran <b>Statistiques</b> : 5 onglets, sur la <b>saison en cours</b> ou <b>toutes les saisons</b>. Touche un titre de colonne pour trier (une 2e fois pour inverser), un joueur pour ouvrir sa fiche.</p>"+
         "<p><b>📋 Général</b></p><ul><li><b>Note</b> : la note générale de sa carte.</li><li><b>Matchs joués</b>, <b>Victoires</b> et <b>Victoires %</b>.</li><li><b>Buts</b>, <b>Passes déc.</b>, <b>MVP</b> (titres de MVP du match), <b>CSC</b> (buts contre son camp).</li><li><b>Minutes</b> : la durée réelle de chaque match joué (90 quand elle n'est pas connue).</li><li>Les titres du Hall of Fame (Fidèle, Caviars, Buteur, Mur) s'ajoutent quand il y en a.</li></ul>"+
         "<p><b>⚽ Attaque</b></p><ul><li><b>Buts</b> et <b>Buts par match</b> ; <b>Passes déc.</b> et <b>Passes par match</b>.</li><li><b>Buts + passes</b> et <b>B + P par match</b> : tout ce qui finit au fond grâce à lui, ramené à un match. C'est l'indicateur le plus complet de son poids offensif.</li><li><b>Minutes par but</b> : plus c'est petit, mieux c'est.</li></ul>"+
-        "<p><b>🛡️ Défense</b></p><ul><li><b>Buts pris par match</b> : buts encaissés par son équipe pendant qu'il était <b>dans le champ</b> (ses minutes au goal comptent dans l'onglet Gardien). Plus c'est petit, mieux c'est : c'est le tri par défaut.</li><li><b>+/− par match</b> : buts marqués moins buts encaissés par son équipe, en moyenne, sur les matchs qu'il a joués.</li><li><b>CSC</b>, la note <b>DEF</b> de sa carte et les <b>matchs joués</b>.</li></ul>"+
+        "<p><b>🛡️ Défense</b></p><ul><li><b>Buts pris par match</b> : buts encaissés par son équipe pendant qu'il était <b>dans le champ</b> (ses minutes au goal comptent dans l'onglet Gardien). Plus c'est petit, mieux c'est : c'est le tri par défaut.</li><li><b>+/− par match</b> : buts marqués moins buts encaissés par son équipe, en moyenne, sur les matchs qu'il a joués.</li><li><b>🛡️ Patron</b> (v63) : nombre de fois élu patron de la défense par le vote des joueurs. C'est la <b>seule mesure individuelle</b> de la défense.</li><li><b>CSC</b>, la note <b>DEF</b> de sa carte et les <b>matchs joués</b>.</li></ul>"+
         "<p><b>À lire avec du recul</b> : l'appli ne compte ni les tacles ni les ballons récupérés. Ces chiffres sont des <b>indicateurs d'équipe</b> quand il joue : ils reflètent beaucoup le résultat et les coéquipiers. Les badges (🔒 Verrou, 🧀 Gruyère…) restent à part, dans Trophées › Badges.</p>"+
         "<p><b>🧤 Gardien</b> : buts évités, matchs et minutes au goal, buts encaissés, meilleur gardien du match, Le Mur, GAR. Tout est expliqué dans le tiroir 🧤 Les gardiens.</p>"+
         "<p><b>🧮 Notes</b> : les notes actuelles des cartes (note générale et les 7 stats).</p>"+
@@ -7220,12 +7407,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       ["ajust","⚖️","L'ajustement des notes","L'appli propose, les orgas décident",
         "<p><b>Les notes ne bougent jamais toutes seules.</b> Après chaque match, l'appli compare la note de chaque joueur à ses 3 derniers matchs et <b>propose</b> un ajustement. Un orga <b>accepte</b>, <b>ajuste</b> le chiffre ou <b>refuse</b> (bouton ⚖️ tout en bas de l'accueil, notif aux orgas après un match).</p>"+
         "<ul><li><b>Sur quoi</b> : les 3 derniers matchs du joueur, joués sur 2 mois maximum (le dernier il y a moins de 2 mois). Sinon, pas de proposition.</li>"+
-        "<li><b>Quelles notes</b> : seulement TIR, PAS et GAR. PHY, TEC, CAR et DEF ne se mesurent pas avec les stats : elles restent à la main.</li>"+
+        "<li><b>Quelles notes</b> : TIR, PAS, GAR et, depuis la v63, DEF (d'après le vote du patron de la défense). PHY, TEC et CAR ne se mesurent pas avec les stats : elles restent à la main.</li>"+
         "<li><b>Combien</b> : ±3 points au maximum par proposition.</li></ul>"+
         table(["Note","⬆️ Hausse","⬇️ Baisse"],[
           ["⚽ TIR (buts / match, dans le champ)","4 → +1 · 6 → +2 · 8 → +3","85+ : < 2 → −1 · < 1 → −2 · 0 → −3<br>75–84 : < 1 → −1 · 0 → −2<br>sous 75 : jamais"],
           ["🎯 PAS (passes déc. / match, dans le champ)","4 → +1 · 5 → +2 · 6 → +3","comme TIR"],
-          ["🧤 GAR (buts évités / match, 15 min au goal)","+1,5 → +1 · +2,5 → +2 · +3,5 → +3","GAR 70+ : −1,5 → −1 · −2,5 → −2 · −3,5 → −3<br>sous 70 : jamais"]])+
+          ["🧤 GAR (buts évités / match, 15 min au goal)","+1,5 → +1 · +2,5 → +2 · +3,5 → +3","GAR 70+ : −1,5 → −1 · −2,5 → −2 · −3,5 → −3<br>sous 70 : jamais"],
+          ["🛡️ DEF (patron de la défense, matchs où un patron a été élu, dans le champ)","élu 2 fois sur ses 3 derniers → +1","DEF 85+ : jamais élu sur ses 5 derniers → −1<br>sous 85 : jamais"]])+
         "<ul><li><b>Dans le champ</b> : pour TIR et PAS, on ne compte pas les matchs où le joueur a passé plus de la moitié du temps au goal.</li>"+
         "<li><b>Plus la note est haute, plus il faut confirmer</b> : la baisse arrive plus vite à 85+, jamais sous 75. <b>À 90 et plus</b>, pas de hausse automatique : ça se décide à la main.</li>"+
         "<li><b>Refus</b> : la même proposition ne revient pas tant que les stats du joueur n'ont pas changé (nouveau match).</li>"+
@@ -7246,8 +7434,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       ["redac","📰","La rédac du match","Notes sur 10, badges, vannes",
         '<p class="cn-rd">« Elle vous a vus jouer. Elle va tout balancer. » La rédac</p>'+
         "<p>Le lendemain du match (Réglages › Événements, <b>8 h</b> par défaut), après la clôture du vote MVP, l'appli écrit la rédac : une <b>note sur 10</b>, des <b>badges</b> et une <b>vanne</b> pour chaque joueur. Notif perso pour les 10, générale pour les autres (interrupteur à part « 📰 La rédac du match » dans Réglages › Notifications). Tout le monde lit tout : la notif, le bouton de la fiche du match (historique) et Trophées › Badges.</p>"+
-        '<p class="cn-f">Note = 5,5 + 0,8 × (buts − moyenne du match) + 0,4 × (passes − moyenne du match) ± victoire / défaite selon l\'écart (1–2 buts : 0,5 ; 3–5 : 1 ; 6 et plus : 1,5) + 1 MVP − 1 par CSC + 0,5 par but évité au goal (bonus à partir de 15 min dans les cages, malus dès 5 min) + 0,5 Verrou + 0,5 Comeback + 0,5 Sang-froid</p>'+
-        "<p>Au demi-point, de 2 à 9,5. Le <b>10</b> seulement si le calcul atteint 10,5 : il donne le badge 🐐 Le GOAT. Vert à partir de 7, orange de 5 à 6,5, rouge en dessous. Une note sous 5 garde une phrase « pour l'honneur ». <b>C'est le collectif qui gagne</b> : un joueur de l'équipe gagnante ne descend jamais sous 5 (sauf but contre son camp) ; s'il n'a ni but ni passe, la rédac le chambre quand même (« juste là pour croquer la victoire »).</p>"+
+        '<p class="cn-f">Note = 5,5 + 0,8 × (buts − moyenne du match) + 0,4 × (passes − moyenne du match) ± victoire / défaite selon l\'écart (1–2 buts : 0,5 ; 3–5 : 1 ; 6 et plus : 1,5) + 1 MVP − 1 par CSC + 0,5 par but évité au goal (bonus à partir de 15 min dans les cages, malus dès 5 min) + 0,5 Verrou + 0,5 Comeback + 0,5 Sang-froid + 1 Patron de la défense</p>'+
+        "<p>Au demi-point, de 2 à 9,5. Le <b>10</b> seulement si le calcul atteint 10,5 : il donne le badge 🐐 Le GOAT. Vert à partir de 7, orange de 5 à 6,5, rouge en dessous. Une note sous 5 garde une phrase « pour l'honneur ». <b>C'est le collectif qui gagne</b> : un joueur de l'équipe gagnante ne descend jamais sous 5 (sauf but contre son camp) ; s'il n'a ni but ni passe, la rédac le chambre quand même (« juste là pour croquer la victoire »). <b>Le patron de la défense</b> (v63) non plus ne descend jamais sous 5, et il n'est jamais le flop du match (le flop passe au suivant).</p>"+
         "<p><b>"+RD_KEYS.length+" badges, cumulables</b> dans un même match. <b>Le titre et la notif vont au badge le plus fort</b> : celui qui dépasse le plus son seuil. À égalité, l'ordre de la liste ci-dessous. Bonne note : l'éloge d'abord, la pique à la fin ; note sous 5 : l'inverse.</p>"+
         "<p><b>Vannes combo</b> : quand deux badges sont au coude-à-coude (à 20 % près), la rédac écrit une seule vanne pour les deux. 🔒 Verrou + un badge offensif = <b>Le Box-to-box</b> ; 🧗 Comeback + Festival, Rafale, Horloge, Marathonien, Basculeur ou Sang-froid = <b>Le Héros du soir</b> ; 🔒 Verrou + 🤥 Fraude au tir = <b>Le Paradoxe</b>.</p>"+
         ["leg","up","dn"].map(f=>"<p><b>"+RD_FAM[f]+"</b></p><ul>"+RD_KEYS.filter(k=>RD_B[k][2]===f).map(k=>"<li>"+RD_B[k][0]+" <b>"+RD_B[k][1]+"</b> : "+RD_B[k][3]+"."+(RD_INFO[k]?" <small>"+RD_INFO[k]+"</small>":"")+"</li>").join("")+"</ul>").join("")+
@@ -7258,7 +7446,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Le choix n'est pas un ordre fixe : le plus fort a le plus de chances, une pique un peu plus qu'un compliment, et ce que le joueur a eu au match d'avant passe derrière. Six mises en page tournent (sec, une chute, deux chutes, la forme en ouverture, la forme en titre, avec un mot de la fin), sans répéter la même trop souvent dans un match. <b>Jamais deux fois la même phrase pour un joueur dans la saison</b>, tant qu'il en reste de neuves.</p>"+
         "<p>Les badges qui dépendent de la minute des buts (Comeback, Basculeur, Sang-froid, Château de sable, Rafale, Horloge, Marathonien, Diesel) ne sont pas donnés pour un match dont le score a été saisi après coup.</p>"+
         "<p>Ça ne compte pour rien (ni stats, ni notes des cartes). Une rédac écrite ne bouge plus (exceptions décidées par Kevin : toutes recalculées en v60, celle du 12/11 réécrite avec les textes v61). Les 4 premiers matchs de la saison ont été rattrapés à la main, sans notif : leurs badges arrivent avec une pastille rouge sur Trophées.</p>"+
-        "<p>Orgas : « 🚀 Publier maintenant » dans Réglages › Événements publie tout de suite la rédac du dernier match.</p>"],
+        "<p>Orgas : « 🚀 Publier maintenant » dans Réglages › Événements publie tout de suite la rédac du dernier match.</p>"+
+        "<p><b>✏️ La rédac revoit sa copie</b> (v63) : une passe oubliée, un buteur inversé ? Dans le détail d'un match terminé, « ✏️ Corriger les buts » (orgas) change le buteur, le passeur ou la minute (l'équipe qui marque ne change pas). Stats, fiches et Hall of Fame pas encore tombé suivent tout de suite. Si la rédac est déjà sortie, l'appli montre pour qui ça change et propose « 📰 Renvoyer la rédac » : <b>seuls les joueurs dont quelque chose change</b> (buts, passes, CSC, note, badges) sont réécrits et reçoivent « 📰 La rédac a revu sa copie » ; les autres gardent leur note et leur texte mot pour mot. Le MVP ne bouge pas ; le top et le flop peuvent changer. « Plus tard » : le bouton « 📰 Revoir la rédac » reste dans le match (il sert aussi après une correction des gardiens ou un changement de patron). Avant la sortie de la rédac, rien à renvoyer : elle partira avec les bons chiffres.</p>"],
       ["tots","🏆","La Team of the Season","Les 10 meilleurs de la saison",
         "<p>En fin de saison (juin), les 10 meilleurs de la saison (sept → juin) sur le terrain.</p>"+
         '<p class="cn-f">Score = 3 par but + 2 par passe déc. + 6 par titre de MVP + 1 par match</p>'+
@@ -7275,7 +7464,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Au moins un gardien : au goal (15 min) dans au moins ¼ des matchs, le moins de buts encaissés pour 60 min, puis titres « Le Mur » et meilleur gardien du match (sans données : GAR ≥ "+GK_MIN+" aux points de gardien, 3 par victoire, 1 par nul). S'il n'est pas dans les 10, il prend la 10e place. Toucher une carte montre le détail des points.</p>"+
         "<p>Poisson d'avril : le 1er avril dès 11 h, chacun reçoit « tu es élu MVP ! »… puis le poisson. Ne spoile personne.</p>"],
       ["notifs","🔔","Les notifs","Qui reçoit quoi",
-        table(["Notif","Pour qui"],[["Convocation, transfert, match annulé","Les concernés"],["Rappels J-1 et H-2","Les convoqués"],["But en direct","Tous (coupé par défaut)"],["Compte rendu, révélation MVP, Hall of Fame, thèmes","Tous"],["Vote du MVP","Identifiés de la compo"],["Tes notes ont évolué, réponse photo","Le joueur"],["Photo à valider, « C'est moi », votes, MVP manquant","Les orgas"]])+
+        table(["Notif","Pour qui"],[["Convocation, transfert, match annulé","Les concernés"],["Rappels J-1 et H-2","Les convoqués"],["But en direct, « Coup d'envoi refait »","Tous (coupé par défaut)"],["La rédac a revu sa copie","Seulement les joueurs concernés"],["Compte rendu, révélation MVP, Hall of Fame, thèmes","Tous"],["Vote du MVP et du patron de la défense","Identifiés de la compo"],["Tes notes ont évolué, réponse photo","Le joueur"],["Photo à valider, « C'est moi », votes, MVP manquant","Les orgas"]])+
         "<p>Le script passe toutes les 15 min. Une notif n'arrive que sur les téléphones qui les ont acceptées : pour toucher tout le monde, WhatsApp reste utile.</p>"],
       ["maj","🛠️","Le vestiaire technique","Où trouver l'appli, et toutes ses versions",
         '<div class="cn-k"><span>📱 <b>iPhone</b> · Safari › Partager › Sur l\'écran d\'accueil</span><span>🤖 <b>Android</b> · Chrome › Installer l\'application</span><span>⌚ <b>Pixel Watch</b> · le Live au poignet</span></div>'+
@@ -7519,7 +7708,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 62 · 20 nov. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 63 · 27 nov. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
