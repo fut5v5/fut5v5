@@ -514,6 +514,14 @@ button{font:inherit;color:inherit}
 .pcardbox{background:var(--tile);border:1px solid var(--tile-line);border-radius:18px;padding:14px;margin:0 0 14px}
 .pcardbox h3{margin:0 0 10px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:1.3rem;display:flex;justify-content:space-between;align-items:baseline}
 #reglages .pcardbox{padding:0}
+/* v64 : match d'essai */
+.v64-band{margin:8px 0 10px;padding:8px 12px;border-radius:12px;border:1.5px dashed #b48cff;background:rgba(150,100,255,.14);color:inherit;font-size:.86rem;line-height:1.35;text-align:center}
+.v64-band-live{margin:6px 12px 0;font-weight:800;letter-spacing:.04em;font-size:.8rem;padding:5px 10px}
+.v64-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(127,127,127,.18)}
+.v64-row>button.v64-go{flex:1;display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer}
+.v64-row>button.v64-go small{opacity:.7;font-size:.8rem}
+.v64-row>button.v64-del{background:none;border:1px solid rgba(127,127,127,.35);border-radius:10px;color:inherit;padding:6px 9px;font-size:1rem;cursor:pointer}
+.v64-empty{opacity:.7;font-size:.86rem;margin:8px 0}
 #reglages .pcardbox h3{margin:0}
 .rg-head{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:14px;cursor:pointer;border-radius:18px}
 .rg-head:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
@@ -1520,6 +1528,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 
     <div class="next" id="nextCard" hidden>
       <div class="next-top"><strong>Prochain match</strong><span id="nextCount"></span></div>
+      <p class="v64-band" id="v64NextBand" hidden>🧪 Match d'essai · ne compte pas</p>
       <p class="when" id="nextWhen"></p>
       <p class="info" id="nextInfo"></p>
       <p class="me-team" id="nextMe" hidden></p>
@@ -1663,6 +1672,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <h2>Organiser un match</h2>
     </div>
+    <p class="v64-band" id="v64MatchBand" hidden>🧪 <b>Match d'essai</b> : rien ne compte (stats, scores, rédac, Hall of Fame). Les notifs ne partent qu'aux organisateurs.</p>
 
     <div class="hbar">
       <button type="button" id="mUndo" disabled title="Annuler (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Annuler</button>
@@ -1750,6 +1760,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <h2 id="dTitle">Détails du match</h2>
     </div>
+    <p class="v64-band" id="v64DetBand" hidden>🧪 <b>Match d'essai</b> : visible seulement par les organisateurs, ne compte nulle part.</p>
     <div class="dhero" id="dHero"></div>
     <div id="dRedac" hidden></div>
     <div class="dmom"><div class="dmom-top"><b>Momentum</b><span id="dMomSub"></span></div><canvas id="dMom" role="img" aria-label="Momentum du match"></canvas></div>
@@ -1862,6 +1873,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       <p class="rg-status">Chaque thème s'active tout seul pour tout le monde à sa date de début, à 10 h, en même temps que la notif (format JJ/MM) et disparaît à sa date de fin. Les joueurs peuvent le couper dans leurs réglages, seulement pour l'événement en cours. « Aperçu » ne change que ton téléphone.</p>
       <div id="seasonList"></div>
       <button type="button" class="notify-btn sz-save" id="seasonSave" hidden>💾 Enregistrer les dates</button>
+    </div>
+    <div class="pcardbox admin-only" id="v64EssaiBox">
+      <h3>🧪 Match d'essai</h3>
+      <p class="rg-status">Un match pour s'entraîner (montre, Apple Watch, Live, vote…) qui marche exactement comme un vrai, mais dans une bulle : il ne compte ni dans les stats, ni dans les scores, ni dans la rédac, le Hall of Fame ou le Drive. Seuls les organisateurs le voient et reçoivent ses notifs (marquées 🧪). Les joueurs ne voient rien.</p>
+      <button type="button" class="notify-btn" id="v64EssaiNew">🧪 Créer un match d'essai</button>
+      <div id="v64EssaiList"></div>
+      <button type="button" class="bal-reset" id="v64EssaiClear" hidden>🗑️ Supprimer tous les matchs d'essai</button>
     </div>
     <div class="pcardbox admin-only" id="idBox">
       <h3>Joueurs identifiés <small id="idCount"></small></h3>
@@ -1989,6 +2007,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     <span class="clock" id="clock">00:00</span>
     <button type="button" class="end" id="endMatch">Terminer</button>
   </div>
+  <div class="v64-band v64-band-live" id="v64LiveBand" hidden>🧪 MATCH D'ESSAI · ne compte pas</div>
   <div class="watch-banner" id="watchBanner" hidden><span>⌚ Score saisi sur la montre</span><button type="button" id="watchRelease">Reprendre ici</button></div>
   <div class="kickbar" id="kickBar" hidden><button type="button" class="kick" id="kickOff">▶ Coup d'envoi</button><button type="button" class="kick-undo" id="v63Pause" hidden>❚❚ Pause</button><button type="button" class="kick-undo" id="kickUndo">↺ Recommencer le match</button></div>
   <div class="gkrow"><button type="button" class="gkchip" data-gk="blanc" aria-label="Gardien BLANC"></button><button type="button" class="gkchip" data-gk="rouge" aria-label="Gardien COULEURS"></button></div>
@@ -2094,8 +2113,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const matchSec=document.getElementById("match"); matchSec.hidden=route!=="match";
     const hist=document.getElementById("historique"), det=document.getElementById("detail");
     hist.hidden=route!=="historique";
-    if(route==="direct"&&started&&!liveRec()){ const lid=M.id||lastLiveId, done=lid&&matches.find(m=>m.id===lid); history.replaceState(null,"",location.pathname+location.search+(done?"#m-"+done.id:"")); route=done?"m-"+done.id:""; }
-    const detRec=route==="direct"?liveRec():route==="match-detail"?matches[0]:(route.startsWith("m-")?matches.find(m=>m.id===route.slice(2)):null);
+    if(route==="direct"&&started&&!liveRec()){ const lid=M.id||lastLiveId, done=lid&&findMatch(lid); history.replaceState(null,"",location.pathname+location.search+(done?"#m-"+done.id:"")); route=done?"m-"+done.id:""; }
+    const detRec=route==="direct"?liveRec():route==="match-detail"?matches[0]:(route.startsWith("m-")?findMatch(route.slice(2)):null);
     det.hidden=!detRec;
     const statsSec=document.getElementById("stats"), playerSec=document.getElementById("player");
     statsSec.hidden=route!=="stats"; playerSec.hidden=!route.startsWith("p-");
@@ -3206,7 +3225,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(finishedShown===id)return; finishedShown=id;
     refreshData().then(()=>{
       redrawCurrent();
-      const rec=matches.find(x=>x.id===id); if(rec)setTimeout(()=>adjNotify(rec),1500);
+      const rec=findMatch(id); if(rec&&!rec.essai)setTimeout(()=>adjNotify(rec),1500);
       if(!rec||!isAdmin()||!wasLive){ if(rec)toast("Match terminé sur la montre : BLANC "+sc(rec,"blanc")+" – "+sc(rec,"rouge")+" COULEURS."); return; }
       const show=()=>{ renderHome(); refreshReport(rec).then(()=>{ uploadReport(rec); $("#shareMsg").textContent=""; $("#report").hidden=false; document.body.style.overflow="hidden"; }); };
       if(rec.mvp){ show(); return; }
@@ -3236,6 +3255,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function addGoal(g){ liveUndo.record(); g.uid="g"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); M.goals.push(g); return g; }
   const scoreOf=side=>M.goals.filter(g=>g.side===side).length;
   function renderLive(fromWatch){
+    v64Bands();
     if(fromWatch)persistLocal(); else saveMatch();
     renderNext();
     $("#live").classList.toggle("on-watch",onWatch()); $("#watchBanner").hidden=!onWatch();
@@ -3410,7 +3430,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     });
   });
   async function uploadReport(rec){
-    if(!isAdmin()||!reportBlob)return;
+    if(!isAdmin()||!reportBlob||(rec&&rec.essai))return;   /* v64 : pas de compte rendu d'essai dans le Drive */
     try{
       const bmp=await createImageBitmap(reportBlob); const cv=document.createElement("canvas"); cv.width=bmp.width; cv.height=bmp.height;
       cv.getContext("2d").drawImage(bmp,0,0); const url=cv.toDataURL("image/jpeg",.85);
@@ -3419,13 +3439,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       await api("saveReport",ADMIN.code,rec.id,url,name);
     }catch(e){}
   }
+  let lastReportRec=null;
   async function refreshReport(rec){
+    lastReportRec=rec;
     reportBlob=await buildReport(Object.assign({},rec,{mvp:null}));   /* le MVP se découvre dans l'appli (animation), pas sur l'image */
     if(reportUrl)URL.revokeObjectURL(reportUrl); reportUrl=URL.createObjectURL(reportBlob);
     $("#reportImg").src=reportUrl; $("#reportMvp").hidden=!!rec.mvp||voteOpen(rec);
   }
   $("#reportMvp").addEventListener("click",()=>{
-    const rec=matches[0]; if(!rec)return;
+    const rec=lastReportRec||matches[0]; if(!rec)return;
     pickMvpPatron(rec,"MVP du match",(id,pt)=>{rec.mvp=id; rec.patron=pt; markMvpRevealed(rec.id); renderHome(); refreshReport(rec).then(()=>uploadReport(rec)); $("#shareMsg").textContent="";
       api("setMvp",ADMIN.code,rec.id,id,pt).catch(e=>toast("MVP non enregistré : "+errMsg(e)));});
   });
@@ -3438,8 +3460,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const rec={id:M.id||("m"+Date.now().toString(36)),date:parseDate(M.date),goals:M.goals.map(g=>Object.assign({},g)),mvp:M.mvp,
       team:Object.assign({},M.team),layout:Object.assign({},M.layout),present:[...M.present],duree:dur>=1&&dur<=240?dur:null,keepers:M.keepers?JSON.parse(JSON.stringify(M.keepers)):null};
     if(rec.mvp)markMvpRevealed(rec.id);   /* l'organisateur qui choisit le MVP le connaît déjà */
-    matches.unshift(rec); renderHome();
-    const payload={id:rec.id,date:rec.date.toISOString(),present:rec.present,team:rec.team,layout:rec.layout,goals:rec.goals,start:M.start,mvp:rec.mvp,live:M.live||undefined,duree:rec.duree||undefined};
+    const ess=!!M.essai; if(ess){ rec.essai=true; ESSAIS.unshift(rec); } else matches.unshift(rec); renderHome();   /* v64 : un match d'essai ne rejoint jamais les vrais matchs */
+    const payload={id:rec.id,date:rec.date.toISOString(),present:rec.present,team:rec.team,layout:rec.layout,goals:rec.goals,start:M.start,mvp:rec.mvp,live:M.live||undefined,duree:rec.duree||undefined,essai:ess||undefined};
     if(Array.isArray(M.patron)){ payload.patron=M.patron; rec.patron=M.patron.slice(); }   /* v63 : patron de la défense choisi avec le MVP */
     M.patron=null;
     if(rec.keepers)payload.keepers=rec.keepers; M.keepers=null;
@@ -3448,11 +3470,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     api("finishMatch",ADMIN.code,payload).then(r=>{ try{localStorage.removeItem(SAVE_KEY)}catch(e){}
         if(r&&r.vote){ rec.vote=r.vote; $("#reportMvp").hidden=true; toast("🗳️ Vote du MVP lancé : "+r.vote.total+" joueurs, clôture à "+hhmm(r.vote.until)+"."); renderHome(); }
         else if(!rec.mvp&&voteOn()&&noVote!==true) toast("Pas assez de joueurs identifiés pour voter : choisis le MVP.");
-        setTimeout(()=>adjNotify(rec),1500);
+        if(!ess)setTimeout(()=>adjNotify(rec),1500);
       })
       .catch(e=>toast("Résultat non enregistré dans le Google Sheet : "+errMsg(e)));
     await refreshReport(rec); $("#shareMsg").textContent="";
-    uploadReport(rec);
+    if(ess)toast("🧪 Match d'essai terminé : rien n'est compté."); else uploadReport(rec);
     $("#report").hidden=false; document.body.style.overflow="hidden";
   }
   function scorerLines(rec,side){
@@ -3674,7 +3696,10 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   });
 
   /* ================= ACCUEIL : prochain match ================= */
+  /* v64 : bandeaux « Match d'essai » (accueil, organisation, Live) */
+  function v64Bands(){ const e=!!M.essai; ["v64NextBand","v64MatchBand","v64LiveBand"].forEach(id=>{ const b=document.getElementById(id); if(b)b.hidden=!e; }); }
   function renderNext(){
+    v64Bands();
     const card=$("#nextCard"); if(!card)return;
     card.hidden=!M.made; if(!M.made)return;
     $("#nextWhen").textContent=whenLabel(M.date);
@@ -3943,6 +3968,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   }
   async function renderDetail(rec){
     detailRec=rec; if(!rec)return;
+    { const db=document.getElementById("v64DetBand"); if(db)db.hidden=!rec.essai; }
     const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
     const asts=side=>{const cnt=new Map(); rec.goals.filter(x=>x.side===side&&x.ast&&byId(x.ast)).forEach(x=>{const k=byId(x.ast).name;cnt.set(k,(cnt.get(k)||0)+1)});
       return [...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+(v>1?" ×"+v:""));};
@@ -4057,7 +4083,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         draw(); });
       go.addEventListener("click",async()=>{ if(go.disabled)return; go.disabled=true; go.textContent="Enregistrement…";
         try{ const res=await api("editGoals",ADMIN.code,rec.id,G.map(g=>({uid:g.uid,pid:g.pid||null,ast:g.ast||null,own:!!g.own,min:g.min})));
-          rec.goals=(res.goals||G).map(g=>Object.assign({},g)); const mm=matches.find(x=>x.id===rec.id); if(mm&&mm!==rec)mm.goals=rec.goals.map(g=>Object.assign({},g));
+          rec.goals=(res.goals||G).map(g=>Object.assign({},g)); const mm=findMatch(rec.id); if(mm&&mm!==rec)mm.goals=rec.goals.map(g=>Object.assign({},g));
           closeSheet(); renderHome(); renderDetail(rec); toast("✏️ Buts corrigés.");
           if(res.redac)afterSheet(()=>setTimeout(()=>openRedacReview(rec),250)); }
         catch(e){ toast("Correction non enregistrée : "+errMsg(e)); upd(); } });
@@ -4712,7 +4738,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 
   /* --- sauvegarde du match prévu / en cours --- */
   let syncTimer=null, syncBusy=false, syncAgain=false, lastSyncError=0;
-  const plannedPayload=()=>Object.assign({id:M.id,date:parseDate(M.date).toISOString(),present:[...M.present],team:M.team,layout:M.layout,goals:M.goals,start:M.start},M.keepers?{keepers:M.keepers}:{},M.live?{live:M.live}:{},M.restart?{restart:M.restart}:{});
+  const plannedPayload=()=>Object.assign({id:M.id,date:parseDate(M.date).toISOString(),present:[...M.present],team:M.team,layout:M.layout,goals:M.goals,start:M.start},M.keepers?{keepers:M.keepers}:{},M.live?{live:M.live}:{},M.restart?{restart:M.restart}:{},M.essai?{essai:true}:{});
   function scheduleSync(){ if(!isAdmin()||!M.id)return; clearTimeout(syncTimer); syncTimer=setTimeout(syncPlanned,700); }
   async function syncPlanned(){
     if(!isAdmin()||!M.id||(!M.made&&!M.present.size))return;
@@ -4729,7 +4755,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function persistLocal(){
     try{
       if(!M.made&&!M.present.size){localStorage.removeItem(SAVE_KEY);return}
-      localStorage.setItem(SAVE_KEY,JSON.stringify({id:M.id,pending:!!M.pending,present:[...M.present],team:M.team,layout:M.layout,made:M.made,goals:M.goals,start:M.start,date:M.date,convokedAt:M.convokedAt||"",convokedBy:M.convokedBy||"",liveMode:M.liveMode||"",sent:M.sent||null,draft:!!M.draft,keepers:M.keepers||null,live:M.live||null,restart:M.restart||null}));
+      localStorage.setItem(SAVE_KEY,JSON.stringify({id:M.id,pending:!!M.pending,present:[...M.present],team:M.team,layout:M.layout,made:M.made,goals:M.goals,start:M.start,date:M.date,convokedAt:M.convokedAt||"",convokedBy:M.convokedBy||"",liveMode:M.liveMode||"",sent:M.sent||null,draft:!!M.draft,keepers:M.keepers||null,live:M.live||null,restart:M.restart||null,essai:!!M.essai}));
     }catch(e){}
   }
   window.addEventListener("online",()=>{ if(M.pending)syncPlanned(); });
@@ -4801,7 +4827,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     else if(r==="carnet"){ try{ renderCarnet(); }catch(e){} }
     else if(r.startsWith("p-")){ if(byId(r.slice(2)))renderPlayer(r.slice(2)); }
     else if(r==="historique")renderHistory();
-    else if(r==="match-detail"||r.startsWith("m-")){ const rec=r==="match-detail"?matches[0]:matches.find(m=>m.id===r.slice(2)); if(rec)renderDetail(rec); }
+    else if(r==="match-detail"||r.startsWith("m-")){ const rec=r==="match-detail"?matches[0]:findMatch(r.slice(2)); if(rec)renderDetail(rec); }
     else if(r==="direct"){ const lr=liveRec(); if(lr)renderDetail(lr); else show("direct"); }
     else if(r==="carte")render();
     else if(r==="match")scheduleMatch();
@@ -5574,7 +5600,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   const hhmm=iso=>{ const d=new Date(iso); return d.getHours()+"h"+String(d.getMinutes()).padStart(2,"0"); };
   const voteOpen=rec=>!!(rec&&!rec.mvp&&rec.vote&&!rec.vote.closed&&new Date(rec.vote.until).getTime()>Date.now());
   const iVoted=(rec,id)=>!!(rec&&rec.vote&&id&&(rec.vote.voters||[]).indexOf(id)>=0);
-  function myVoteMatch(){ const id=myId(); if(!id)return null; return matches.find(m=>voteOpen(m)&&m.present.includes(id)&&!iVoted(m,id))||null; }
+  function myVoteMatch(){ const id=myId(); if(!id)return null; return matches.concat(ESSAIS).find(m=>voteOpen(m)&&m.present.includes(id)&&!iVoted(m,id))||null; }
   function renderVoteBar(){
     const b=$("#meVote"); if(!b)return; const rec=myVoteMatch();
     if(!rec){ b.hidden=true; return; }
@@ -5583,8 +5609,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   }
   /* lien de la notif #vote-<id> ou bandeau de l'accueil */
   async function openVote(id){
-    let rec=matches.find(m=>m.id===id);
-    if(!rec||!rec.vote||!rec.vote.closed){ try{ await refreshData(); renderHome(); }catch(e){} rec=matches.find(m=>m.id===id); }
+    let rec=findMatch(id);
+    if(!rec||!rec.vote||!rec.vote.closed){ try{ await refreshData(); renderHome(); }catch(e){} rec=findMatch(id); }
     if(!rec){ toast("Match introuvable."); return; }
     if(location.hash!=="#m-"+id)location.hash="m-"+id;
     const me=myId();
@@ -5669,7 +5695,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     voteTimer=setTimeout(async()=>{
       if(location.hash!=="#m-"+rec.id||document.visibilityState!=="visible")return;
       try{ await refreshData(); }catch(e){ return; }
-      const r2=matches.find(m=>m.id===rec.id); if(!r2||location.hash!=="#m-"+rec.id)return;
+      const r2=findMatch(rec.id); if(!r2||location.hash!=="#m-"+rec.id)return;
       renderHome(); renderDetail(r2); playMvpReveal(r2);
     },20000);
   }
@@ -7079,6 +7105,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     roster.splice(0,roster.length,...data.players.map(p=>{ const o=old.get(p.id); if(p.fond==="forme")p.fond="or";
       return Object.assign(p,(o&&o.photo&&o._phid===p.photoId)?{photo:o.photo,_phid:o._phid}:{photo:null}); }));
     matches.splice(0,matches.length,...data.matches.map(m=>Object.assign(m,{date:new Date(m.date)})));
+    ESSAIS=(data.essais||[]).filter(m=>m.statut==="termine").map(m=>Object.assign(m,{date:new Date(m.date),essai:true}));   /* v64 : matchs d'essai terminés (organisateurs) */
     PENDING=data.pending||0; PENDING_IDS=data.pendingPlayers||[]; SETTINGS=data.settings||null;
     /* le match prévu n'est pas remplacé pendant qu'on l'organise ou qu'on saisit le score */
     const busy=started&&(location.hash==="#match"||!$("#live").hidden||M.pending||syncBusy);
@@ -7090,26 +7117,27 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const src=keepLocal?local:(pick?plannedSrc(pick):null);
       if(src){
         M.id=src.id; M.present=new Set((src.present||[]).filter(id=>roster.some(p=>p.id===id)));
-        Object.assign(M,{team:src.team||{},layout:src.layout||{},made:!!src.made,goals:src.goals||[],start:src.start||null,date:src.date||M.date,folded:!!src.made,pending:!!src.pending,convokedAt:src.convokedAt||M.convokedAt||"",convokedBy:src.convokedBy||M.convokedBy||"",liveMode:src.liveMode||"",keepers:src.keepers||null,live:src.live||null,restart:src.restart||null});
+        Object.assign(M,{team:src.team||{},layout:src.layout||{},made:!!src.made,goals:src.goals||[],start:src.start||null,date:src.date||M.date,folded:!!src.made,pending:!!src.pending,convokedAt:src.convokedAt||M.convokedAt||"",convokedBy:src.convokedBy||M.convokedBy||"",liveMode:src.liveMode||"",keepers:src.keepers||null,live:src.live||null,restart:src.restart||null,essai:!!src.essai});
         M.draft=!!src.draft&&!!src.sent; M.sent=src.sent||(M.convokedAt?compoSnap():null);
       } else {
-        Object.assign(M,{id:null,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,date:defaultDate(),pending:false,liveMode:"",sent:null,draft:false,keepers:null,live:null,restart:null});
+        Object.assign(M,{id:null,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,date:defaultDate(),pending:false,liveMode:"",sent:null,draft:false,keepers:null,live:null,restart:null,essai:false});
         try{localStorage.removeItem(SAVE_KEY)}catch(e){}
       }
     }
   }
-  let PLANNED=[];
+  let PLANNED=[], ESSAIS=[];
+  const findMatch=id=>matches.find(m=>m.id===id)||ESSAIS.find(m=>m.id===id)||null;   /* v64 : vrais matchs, puis matchs d'essai */
   const plannedOf=data=>(data&&data.plannedList&&data.plannedList.length?data.plannedList:(data&&data.planned?[data.planned]:[]));
-  const plannedSrc=p=>({id:p.id,present:p.present,team:p.team,layout:p.layout,made:true,goals:p.goals,start:p.start,date:toLocalInput(p.date),convokedAt:p.convokedAt||"",convokedBy:p.convokedBy||"",liveMode:p.liveMode||"",keepers:p.keepers||null,live:p.lv||null});
+  const plannedSrc=p=>({id:p.id,present:p.present,team:p.team,layout:p.layout,made:true,goals:p.goals,start:p.start,date:toLocalInput(p.date),convokedAt:p.convokedAt||"",convokedBy:p.convokedBy||"",liveMode:p.liveMode||"",keepers:p.keepers||null,live:p.lv||null,essai:!!p.essai});
   /* v59 : « Organiser un match » → reprendre un des matchs prévus, ou en créer un nouveau */
   function loadPlanned(p){
     const s=plannedSrc(p); M.id=s.id; M.present=new Set((s.present||[]).filter(id=>roster.some(q=>q.id===id)));
-    Object.assign(M,{team:s.team||{},layout:s.layout||{},made:true,goals:s.goals||[],start:s.start||null,date:s.date,folded:true,pending:false,convokedAt:s.convokedAt,convokedBy:s.convokedBy,liveMode:s.liveMode,keepers:s.keepers,live:s.live||null,restart:null,draft:false,mvp:null});
+    Object.assign(M,{team:s.team||{},layout:s.layout||{},made:true,goals:s.goals||[],start:s.start||null,date:s.date,folded:true,pending:false,convokedAt:s.convokedAt,convokedBy:s.convokedBy,liveMode:s.liveMode,keepers:s.keepers,live:s.live||null,restart:null,draft:false,mvp:null,essai:!!s.essai});
     M.sent=M.convokedAt?compoSnap():null; matchUndo.clear(); liveUndo.clear(); quiet=true; persistLocal(); syncForm(); renderMatch(); quiet=false; }
   function newPlanned(){
     let dd=defaultDate(); const last=PLANNED.map(x=>new Date(x.date)).sort((a,b)=>b-a)[0];   /* par défaut : une semaine après le dernier match prévu */
     if(last){ const x=new Date(last.getTime()+7*86400000); dd=toLocalInput(x); }
-    Object.assign(M,{id:null,convokedAt:"",convokedBy:"",sent:null,draft:false,pending:false,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,mvp:null,date:dd,liveMode:"",keepers:null,live:null,restart:null});
+    Object.assign(M,{id:null,convokedAt:"",convokedBy:"",sent:null,draft:false,pending:false,present:new Set(),team:{},layout:{},made:false,folded:false,goals:[],start:null,mvp:null,date:dd,liveMode:"",keepers:null,live:null,restart:null,essai:false});
     try{localStorage.removeItem(SAVE_KEY)}catch(e){} matchUndo.clear(); liveUndo.clear(); quiet=true; syncForm(); renderMatch(); quiet=false; }
   function openMatchChoice(){
     if(M.pending||syncBusy){ toast("Enregistrement du match en cours… réessaie dans un instant."); return; }
@@ -7119,8 +7147,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const box=document.createElement("div"); box.className="om-list"; body.appendChild(box);
       L.sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(p=>{ const b=document.createElement("button"); b.type="button"; b.className="om-row";
         const d=new Date(p.date), n=(p.present||[]).length, live=!!p.start;
-        b.innerHTML='<span class="om-ic">'+(live?"🔴":"📋")+'</span><span><b></b><small></small></span>';
-        b.querySelector("b").textContent=(live?"Reprendre le match en cours du ":"Reprendre le match du ")+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+        b.innerHTML='<span class="om-ic">'+(p.essai?"🧪":live?"🔴":"📋")+'</span><span><b></b><small></small></span>';
+        b.querySelector("b").textContent=(p.essai?(live?"Reprendre le match d'essai en cours":"Reprendre le match d'essai")+" · ":"")+(live?"Reprendre le match en cours du ":"Reprendre le match du ")+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
         b.querySelector("small").textContent=(n?n+" présent"+(n>1?"s":""):"aucun présent pour l'instant")+(p.convokedAt?" · convoqués":"")+(p.id===M.id?" · ouvert sur ce téléphone":"");
         b.addEventListener("click",()=>{ closeSheet(); if(!p._local&&p.id!==M.id)loadPlanned(p); afterSheet(()=>{ location.hash="match"; }); }); box.appendChild(b); });
       const nb=document.createElement("button"); nb.type="button"; nb.className="om-row om-new";
@@ -7134,7 +7162,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     started=true; pendingRedac=null; show(location.hash.slice(1)); if(pendingVote){ const v=pendingVote; pendingVote=null; setTimeout(()=>openVote(v),600); } try{ if(pendingHof){ const h=computeHof(pendingHof); pendingHof=null; if(h)setTimeout(()=>playHof(h),400); } else if(pendingMur){ const k=pendingMur; pendingMur=null; setTimeout(()=>playMurSpecial(k,true),400); } else if(!autoHof())autoMur(); }catch(e){} try{ autoTots(false); }catch(e){} try{ autoRedac(false); }catch(e){}
   }
   async function refreshData(){
-    const data=await api("getData"); lastLoad=Date.now();
+    const data=await api("getData",ADMIN.code||""); lastLoad=Date.now();   /* v64 : avec le code, le serveur ajoute les matchs d'essai */
     try{localStorage.setItem("fut5v5:data",JSON.stringify(data))}catch(e){}
     quiet=true; applyData(data); if(started&&location.hash!=="#match")renderMatch(); quiet=false;
     return data;
@@ -7258,6 +7286,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v64","2 déc. 2026","🧪","🧪 Match d'essai (Réglages › Match d'essai) : un vrai match dans une bulle pour s'entraîner (montre, Live, vote…). Il ne compte nulle part (stats, scores, rédac, Hall of Fame, Drive), seuls les orgas le voient et reçoivent ses notifs, marquées 🧪. À deux montres : ↶ n'annule plus que les buts saisis sur SA montre (v1.7), et les buts se rangent par minute, même arrivés en retard. ⌚ Apple Watch : le Live au poignet avec l'appli Raccourcis (tuto 9)."],
     ["v63","27 nov. 2026","🛡️","La défense a enfin sa voix : avec le MVP, on vote pour le 🛡️ patron de la défense (2 questions dans la même fenêtre, « Je passe » possible) : +1 à sa note de la rédac, jamais sous 5, jamais le flop, nouvelle colonne dans Stats › Défense et ajustements DEF. 🔒 Verrou élargi : DEF 75+, équipe qui prend 2 buts de moins que la moyenne, victoire ou pas. Orgas : ✏️ « Corriger les buts » dans un match terminé, et « 📰 Revoir la rédac » qui ne réécrit et ne prévient que les joueurs concernés. Live (téléphone et montre v1.6) : ❚❚ pause du chrono et ↺ « Recommencer le match » (notif « Coup d'envoi refait » aux suiveurs)."],
     ["v62","20 nov. 2026","🛡️","Statistiques : nouvel onglet 🛡️ Défense (buts pris par match dans le champ, +/− par match, CSC, DEF) et colonne « B + P par match » dans Attaque ; les moyennes par match comptent à partir de 3 matchs (sinon en grisé et en bas). Le retour du téléphone revient d'un cran partout : il ferme la fenêtre ouverte (ou revient à la précédente), referme un tiroir du carnet, et on retrouve sa place dans les Stats, l'Historique et les fiches. Nouveau tiroir 📊 Les stats dans le carnet."],
     ["v61","13 nov. 2026","📰","La rédac ne radote plus : plus de 400 phrases, jamais deux fois la même pour un joueur dans la saison, et une mise en page qui change d'un match à l'autre. Elle parle de votre forme du moment (série, rebond, record, trou d'air, « loin de son 10 »… dès 3 rédacs) et cite toujours le meilleur gardien du match, selon sa note GAR. La rédac du 12/11 a été réécrite avec les nouveaux textes (mêmes notes, sans notif)."],
@@ -7348,6 +7377,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Le Live se lance au coup d'envoi, depuis ton téléphone ou la montre connectée. Chaque but : buteur, passeur, CSC possible, VAR pour annuler.</p>"+
         "<p><b>❚❚ Pause</b> (v63) : toucher le chrono (téléphone ou montre), le bouton « ❚❚ Pause » du Live Score ou ••• › « Mettre en pause » sur la montre. Le chrono s'arrête, on ne peut plus ajouter de but jusqu'à « ▶ Reprendre » (le gardien, lui, se change quand même). <b>Le temps de pause ne compte nulle part</b> : minute des buts, temps au goal, durée du match, momentum. Ceux qui suivent voient « ❚❚ Pause · 23' ».</p>"+
         "<p><b>↺ Recommencer le match</b> (v63) : pour un coup d'envoi lancé par erreur. Sur le téléphone, le bouton sous le chrono (avec confirmation) ; sur la montre, tout en bas du menu •••, en gardant le doigt 2 secondes. Les buts et les changements de gardien sont effacés, chrono et momentum repartent de zéro, le match redevient « prévu » ; la compo et les présents ne bougent pas. Si des buts avaient déjà été annoncés en direct, les abonnés au score en direct reçoivent « 🔁 Coup d'envoi refait ! ».</p>"+
+        "<p><b>À deux montres</b> (v64) : le chrono est partagé. Chaque but garde la montre qui l'a saisi : <b>↶ n'annule que les buts de sa propre montre</b> (montre v1.7 et Apple Watch), jamais ceux de l'autre. Les buts sont <b>rangés par minute</b> : un but saisi hors réseau et arrivé en retard reprend sa place (score, momentum, but de la victoire, rédac).</p>"+
+        "<p><b>⌚ Apple Watch</b> (v64) : pas d'appli à installer, un raccourci de l'appli Raccourcis (tuto 9) : coup d'envoi, buts avec buteur et passeur, CSC, gardien, ↶ son dernier but, pause, FIN, recommencer. Il faut du réseau (pas de file hors connexion comme sur la Pixel Watch).</p>"+
+        "<p><b>🧪 Match d'essai</b> (v64) : Réglages › Match d'essai › « Créer ». Il se monte et se joue comme un vrai (compo, convocation, Live, montres, vote), avec un bandeau 🧪 partout. Rien ne compte : ni stats, ni scores, ni rédac, ni Hall of Fame, ni compte rendu dans le Drive. Seuls les orgas le voient, et ses notifs (marquées 🧪) ne partent qu'à eux ; le vote se fait entre orgas identifiés. On le supprime ensuite (🗑️), pour de bon.</p>"+
         "<p>Les joueurs suivent sur l'accueil (carte EN DIRECT) et sur la page du match façon SofaScore. Rafraîchi toutes les <b>20 s</b>, et tout de suite à chaque notif de but.</p>"+
         '<p class="cn-f">Momentum = une vague par but</p>'+
         "<ul><li>Elle monte 3 min avant le but, culmine sur le but, retombe en ~10 min.</li><li>Série de la même équipe en moins de 12 min : vague ×1,45.</li><li>Égalisation ou prise d'avance : ×1,2.</li><li>BLANC vers le haut, COULEURS vers le bas.</li></ul>"],
@@ -7464,10 +7496,10 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Au moins un gardien : au goal (15 min) dans au moins ¼ des matchs, le moins de buts encaissés pour 60 min, puis titres « Le Mur » et meilleur gardien du match (sans données : GAR ≥ "+GK_MIN+" aux points de gardien, 3 par victoire, 1 par nul). S'il n'est pas dans les 10, il prend la 10e place. Toucher une carte montre le détail des points.</p>"+
         "<p>Poisson d'avril : le 1er avril dès 11 h, chacun reçoit « tu es élu MVP ! »… puis le poisson. Ne spoile personne.</p>"],
       ["notifs","🔔","Les notifs","Qui reçoit quoi",
-        table(["Notif","Pour qui"],[["Convocation, transfert, match annulé","Les concernés"],["Rappels J-1 et H-2","Les convoqués"],["But en direct, « Coup d'envoi refait »","Tous (coupé par défaut)"],["La rédac a revu sa copie","Seulement les joueurs concernés"],["Compte rendu, révélation MVP, Hall of Fame, thèmes","Tous"],["Vote du MVP et du patron de la défense","Identifiés de la compo"],["Tes notes ont évolué, réponse photo","Le joueur"],["Photo à valider, « C'est moi », votes, MVP manquant","Les orgas"]])+
+        table(["Notif","Pour qui"],[["Convocation, transfert, match annulé","Les concernés"],["Rappels J-1 et H-2","Les convoqués"],["But en direct, « Coup d'envoi refait »","Tous (coupé par défaut)"],["La rédac a revu sa copie","Seulement les joueurs concernés"],["Compte rendu, révélation MVP, Hall of Fame, thèmes","Tous"],["Vote du MVP et du patron de la défense","Identifiés de la compo"],["Tes notes ont évolué, réponse photo","Le joueur"],["Photo à valider, « C'est moi », votes, MVP manquant","Les orgas"],["Tout ce qui touche un 🧪 match d'essai","Les orgas seulement (titre 🧪)"]])+
         "<p>Le script passe toutes les 15 min. Une notif n'arrive que sur les téléphones qui les ont acceptées : pour toucher tout le monde, WhatsApp reste utile.</p>"],
       ["maj","🛠️","Le vestiaire technique","Où trouver l'appli, et toutes ses versions",
-        '<div class="cn-k"><span>📱 <b>iPhone</b> · Safari › Partager › Sur l\'écran d\'accueil</span><span>🤖 <b>Android</b> · Chrome › Installer l\'application</span><span>⌚ <b>Pixel Watch</b> · le Live au poignet</span></div>'+
+        '<div class="cn-k"><span>📱 <b>iPhone</b> · Safari › Partager › Sur l\'écran d\'accueil</span><span>🤖 <b>Android</b> · Chrome › Installer l\'application</span><span>⌚ <b>Pixel Watch</b> · le Live au poignet (v1.7)</span><span>⌚ <b>Apple Watch</b> · appli Raccourcis (tuto 9)</span></div>'+
         "<p>L'appli s'installe depuis le navigateur du téléphone, sans passer par un store. Elle se met à jour toute seule à chaque nouvelle version.</p>"+
         '<p class="cn-live">● Toutes les versions</p><ul class="cn-news">'+CARNET_NEWS.map((n,i)=>'<li'+(i>=5?' class="cn-old" hidden':"")+'><i>'+n[2]+"</i><span><b>"+(n[0]?n[0]+" · ":"")+n[1]+"</b>"+esc(n[3])+"</span></li>").join("")+"</ul>"+
         (CARNET_NEWS.length>5?'<button type="button" class="cn-more" aria-expanded="false">📜 Voir tout l\'historique ('+CARNET_NEWS.length+" étapes)</button>":"")]
@@ -7594,7 +7626,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         catch(err){ b.disabled=false; toast("Pas lancé : "+errMsg(err)); } });
       body.appendChild(b); }); });
   function renderReglages(){
-    renderVoteSetting(); try{ renderSeasonSettings(); }catch(e){} try{ if(isAdmin())renderBalance(); }catch(e){} try{ renderEvents(); }catch(e){}
+    renderVoteSetting(); try{ renderSeasonSettings(); }catch(e){} try{ v64RenderEssais(); }catch(e){} try{ if(isAdmin())renderBalance(); }catch(e){} try{ renderEvents(); }catch(e){}
     try{ rgSum("seasonBox",SEASON_RAW?"En cours : "+(((SEASONS.find(x=>x.k===SEASON_RAW.k))||{}).ic||"")+" "+(((SEASONS.find(x=>x.k===SEASON_RAW.k))||{}).name||SEASON_RAW.k):""); }catch(e){}
     try{ rgSum("rgAff",document.documentElement.dataset.theme==="light"?"Mode clair":"Mode sombre"); }catch(e){}
     const on=!!pushToken()&&("Notification" in window)&&Notification.permission==="granted";
@@ -7617,6 +7649,48 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         box.appendChild(row); }); };
     group("Pour moi",false); if(isAdmin())group("Organisateur",true);
   }
+  /* ===== v64 : matchs d'essai (organisateurs) ===== */
+  function v64RenderEssais(){
+    const box=$("#v64EssaiList"); if(!box)return; box.innerHTML="";
+    const prev=PLANNED.filter(p=>p.essai&&!ESSAIS.some(m=>m.id===p.id)), L=prev.map(p=>({p,live:!!p.start,fin:false})).concat(ESSAIS.map(m=>({p:m,fin:true})));
+    rgSum("v64EssaiBox",L.length?L.length+" en cours ou terminé"+(L.length>1?"s":""):"");
+    $("#v64EssaiClear").hidden=L.length<2;
+    if(!L.length){ box.innerHTML='<p class="v64-empty">Aucun match d\'essai pour l\'instant.</p>'; return; }
+    L.forEach(({p,live,fin})=>{ const row=document.createElement("div"); row.className="v64-row";
+      row.innerHTML='<button type="button" class="v64-go"><b></b><small></small></button><button type="button" class="v64-del" aria-label="Supprimer ce match d\'essai">🗑️</button>';
+      const d=new Date(p.date), b=(p.goals||[]).filter(g=>g.side==="blanc").length, r=(p.goals||[]).filter(g=>g.side==="rouge").length;
+      row.querySelector("b").textContent=(fin?"🏁 Terminé : ":live?"🔴 En cours : ":"📋 Prévu : ")+"BLANC "+b+" – "+r+" COULEURS";
+      row.querySelector("small").textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"short"})+" · "+(p.present||[]).length+" joueurs"+(fin?" · voir le détail":" · l'ouvrir");
+      row.querySelector(".v64-go").addEventListener("click",()=>{ if(fin){ location.hash="m-"+p.id; return; } v64Open(p); });
+      row.querySelector(".v64-del").addEventListener("click",()=>v64Delete(p.id));
+      box.appendChild(row); });
+  }
+  function v64Open(p){
+    if(M.pending||syncBusy){ toast("Enregistrement du match en cours… réessaie dans un instant."); return; }
+    if(M.start&&!M.essai&&M.id!==p.id){ toast("Un vrai match est en cours sur ce téléphone : termine-le d'abord."); return; }
+    loadPlanned(p); if(!(p.present||[]).length){ Object.assign(M,{made:false,folded:false}); quiet=true; persistLocal(); syncForm(); renderMatch(); quiet=false; }
+    location.hash="match";
+  }
+  $("#v64EssaiNew").addEventListener("click",async()=>{ const bt=$("#v64EssaiNew");
+    if(M.pending||syncBusy){ toast("Enregistrement du match en cours… réessaie dans un instant."); return; }
+    if(M.start&&!M.essai){ toast("Un vrai match est en cours sur ce téléphone : termine-le d'abord."); return; }
+    bt.disabled=true;
+    try{ const r=await api("createEssai",ADMIN.code,{}); await refreshData(); const p=PLANNED.find(x=>x.id===r.id);
+      if(p){ v64Open(p); toast("🧪 Match d'essai créé : choisis les joueurs comme d'habitude."); } else toast("Match d'essai créé : recharge l'appli.");
+    }catch(e){ toast("Match d'essai non créé : "+errMsg(e)); }
+    bt.disabled=false; });
+  async function v64Delete(id){
+    const n=id?1:PLANNED.filter(p=>p.essai).length+ESSAIS.length;
+    openSheet(id?"Supprimer ce match d'essai ?":"Supprimer les "+n+" matchs d'essai ?","Il disparaît pour de bon (buts compris). Les vrais matchs ne bougent pas.",body=>{
+      const go=document.createElement("button"); go.type="button"; go.className="notify-btn"; go.textContent="🗑️ Supprimer";
+      go.addEventListener("click",async()=>{ closeSheet(); try{ await api("deleteEssais",ADMIN.code,id||""); const was=M.essai&&(!id||M.id===id);
+          if(was){ M.essai=false; M.id=null; try{localStorage.removeItem(SAVE_KEY)}catch(e){} }
+          await refreshData(); redrawCurrent(); v64RenderEssais(); toast("🗑️ Supprimé."); }catch(e){ toast("Suppression impossible : "+errMsg(e)); } });
+      body.appendChild(go);
+      const no=document.createElement("button"); no.type="button"; no.className="later"; no.textContent="Annuler"; no.addEventListener("click",closeSheet); body.appendChild(no); });
+  }
+  $("#v64EssaiClear").addEventListener("click",()=>v64Delete(""));
+  window.FUT5V5_V64={ st:()=>({M,matches,ESSAIS,PLANNED}), persist:()=>{persistLocal();renderMatch();}, sync:()=>syncPlanned(), live:()=>openLive(), finish:nv=>finishMatch(nv), refresh:()=>refreshData() };   /* pour les tests */
   $("#pushToggle").addEventListener("click",async()=>{ const b=$("#pushToggle"); b.disabled=true;
     if(pushToken()&&Notification.permission==="granted")await disablePush(); else await enablePush();
     b.disabled=false; renderReglages(); renderPushBar(); });
@@ -7708,7 +7782,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 63 · 27 nov. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 64 · 2 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
