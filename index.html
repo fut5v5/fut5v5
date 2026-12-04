@@ -34,7 +34,7 @@
 [hidden]{display:none!important}
 html{height:100%}
 body{
-  margin:0; min-height:100%;
+  margin:0; min-height:100%; min-height:100vh; min-height:100lvh;
   background-color:#0c1a3d;
   background-image:linear-gradient(115deg,transparent 0 38%,rgba(70,110,255,.08) 38% 55%,transparent 55%),linear-gradient(180deg,#0c1a3d 0%,#16295e 100%);
   background-attachment:fixed;
@@ -379,6 +379,10 @@ body.viewer .bench.v65-nob,body.viewer .btitle.v65-nob{display:none}
 .v65-fp small{display:block;color:var(--muted);font-size:.74rem}
 .v65-vs{background:var(--bg);border:1px solid var(--tile-line);border-radius:8px;padding:3px 8px;font-weight:800;font-size:.8rem}
 .v65-rad{position:relative;height:250px;margin-top:6px}
+.v66-kind{margin:0 0 8px;text-align:center;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.v66-cw{position:relative;max-width:120px;margin:0 auto}
+.v66-gl{position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.v66-how{margin:6px 0 0;font-size:.74rem;color:var(--muted);text-align:center}
 .v65-rad svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .v65-duo{display:flex;gap:8px;margin:0 0 12px}
 .v65-duo>*{flex:1 1 0;min-width:0}
@@ -7850,17 +7854,25 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     box.innerHTML=STATS.map(([k,l])=>{ const a=k==="gar"?gk(B):av(B,k), b=k==="gar"?gk(R):av(R,k), ra=Math.round(a), rb=Math.round(b);
       return '<div class="v65-eq"><span class="v'+(ra>rb?" w":"")+'">'+ra+'</span><span class="bl"><i style="width:'+w(a)+'%"></i></span><span class="k">'+l+'</span><span class="br"><i style="width:'+w(b)+'%"></i></span><span class="v'+(rb>ra?" w":"")+'">'+rb+'</span></div>'; }).join("")+
       '<small>Moyennes de chaque équipe · GAR : le meilleur gardien de l\'équipe</small>'; }
-  /* joueurs vedettes : le plus en forme de chaque équipe (rédac, au moins 3 notes), sinon la meilleure carte */
+  /* joueurs vedettes (v66) : le duel du match = le plus en forme de chaque équipe, GARDIEN COMPRIS.
+     Forme = moyenne de la rédac sur ses 3 derniers matchs de la saison (avant ce match) ; moins de 3 → note de la carte. */
+  function v65Form3(pid,before){ const ss=seasonStart(before||new Date()), v=[];
+    rdList().forEach(r=>{ const x=r.pl&&r.pl[pid]; if(!x||x.n==null)return; const mm=matches.find(z=>z.id===r.id); if(!mm||mm.date>=before||seasonStart(mm.date)!==ss)return; v.push([mm.date,+x.n]); });
+    v.sort((a,b)=>a[0]-b[0]); const l=v.slice(-3).map(x=>x[1]); return {n:l.length,avg:l.length>=3?l.reduce((a,b)=>a+b,0)/3:null,last:l}; }
   function v65Stars(box,m){
     if(!box)return; if(!m){ box.innerHTML=""; return; }
-    const pick=s=>{ const L=v65Side(m,s).map(p=>({p,f:v65Form(p.id,m.date)})); if(!L.length)return null;
+    const gkOf=s=>(m.layout||{})[(s==="rouge"?"r":"b")+"-gk"];
+    const pick=s=>{ const g=gkOf(s), L=v65Side(m,s).map(p=>({p,f:v65Form3(p.id,m.date),gk:p.id===g})); if(!L.length)return null;
       const ok=L.filter(x=>x.f.n>=3).sort((a,b)=>b.f.avg-a.f.avg||avgStats(b.p)-avgStats(a.p)); return (ok[0]||L.sort((a,b)=>avgStats(b.p)-avgStats(a.p))[0]); };
     const a=pick("blanc"), b=pick("rouge"); if(!a||!b){ box.innerHTML=""; return; }
-    box.innerHTML='<p class="v65-sec">⭐ Joueurs vedettes</p><div class="v65-stars"><div class="v65-fp"><div><canvas></canvas><b></b><small></small></div><span class="v65-vs">Vs</span><div><canvas></canvas><b></b><small></small></div></div><div class="v65-rad"></div></div>';
+    const kind=a.gk&&b.gk?"Duel de gardiens":(a.gk||b.gk)?"Le joueur face au gardien":"Le duel du match";
+    box.innerHTML='<p class="v65-sec">⭐ Joueurs vedettes</p><div class="v65-stars"><p class="v66-kind">'+kind+'</p><div class="v65-fp"><div><div class="v66-cw"><canvas></canvas></div><b></b><small></small></div><span class="v65-vs">Vs</span><div><div class="v66-cw"><canvas></canvas></div><b></b><small></small></div></div><div class="v65-rad"></div>'+
+      '<p class="v66-how">Le plus en forme de chaque équipe, gardien compris : moyenne de la rédac sur ses 3 derniers matchs de la saison (sinon, la meilleure carte).</p></div>';
     const cols=box.querySelectorAll(".v65-fp>div");
-    [a,b].forEach((x,i)=>{ drawCard(cols[i].querySelector("canvas"),x.p,.42); cols[i].querySelector("b").textContent=x.p.name;
-      cols[i].querySelector("small").textContent=(i?"COULEURS":"BLANC")+" · rédac "+(x.f.n?v65F1(x.f.avg):"–"); });
-    const el=box.querySelector(".v65-rad"), K=STATS.filter(s=>s[0]!=="gar");
+    [a,b].forEach((x,i)=>{ drawCard(cols[i].querySelector("canvas"),x.p,.42); cols[i].querySelector("b").textContent=(x.gk?"🧤 ":"")+x.p.name;
+      if(x.gk)cols[i].querySelector(".v66-cw").insertAdjacentHTML("beforeend",'<span class="v66-gl" title="Au goal">🧤</span>');
+      cols[i].querySelector("small").textContent=(i?"COULEURS":"BLANC")+(x.gk?" · au goal":"")+" · "+(x.f.n>=3?"forme "+v65F1(x.f.avg):"carte "+avgStats(x.p)); });
+    const el=box.querySelector(".v65-rad"), K=(a.gk||b.gk)?STATS.slice():STATS.filter(s=>s[0]!=="gar");
     const draw=()=>{ const W=el.clientWidth,H=el.clientHeight; if(!W)return; const cx=W/2,cy=H/2+2,R=Math.max(40,Math.min(W/2-58,H/2-30));
       const pt=(i,v,k)=>{ const an=-Math.PI/2+i*2*Math.PI/K.length, r=R*(k==null?Math.max(0,(clamp(v)-40)/60):k); return [cx+r*Math.cos(an),cy+r*Math.sin(an)]; };
       let s='<svg aria-hidden="true">'+[1,.66,.33].map(k=>'<polygon points="'+K.map((_,i)=>pt(i,0,k).join(",")).join(" ")+'" fill="none" stroke="var(--tile-line)"/>').join("");
@@ -8073,7 +8085,16 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       if(cur===r){ window.scrollTo({top:0,behavior:"smooth"}); return; }
       if(cur&&V65_NAV.some(x=>x[0]===cur)){ history.replaceState(history.state,"",location.pathname+location.search+"#"+r); show(r); } else location.hash=r; }));
   }
-  function v65Nav(){ const nav=$("#v65Nav"); if(!nav)return; const r=location.hash.slice(1)||"home", on=V65_NAV.some(x=>x[0]===r)&&(r!=="admin"||isAdmin());
+  /* v65.1 : iPhone (appli installée) : sur une page courte, la barre fixée en bas pouvait rester « collée » plus haut.
+     On force le recalcul de sa position après chaque changement de page et on corrige l'écart s'il reste. */
+  function v65NavFix(){ const nav=$("#v65Nav"); if(!nav||nav.hidden)return;
+    nav.style.bottom="0px"; nav.style.transform="translateZ(0)"; void nav.offsetHeight; nav.style.transform="";
+    const vv=window.visualViewport, H=vv?vv.height+vv.offsetTop:window.innerHeight, g=Math.round(H-nav.getBoundingClientRect().bottom);
+    if(g>1&&g<240)nav.style.bottom=(-g)+"px"; }
+  { const fx=()=>{ requestAnimationFrame(v65NavFix); setTimeout(v65NavFix,250); setTimeout(v65NavFix,700); };
+    window.addEventListener("hashchange",fx); window.addEventListener("pageshow",fx); window.addEventListener("orientationchange",fx);
+    if(window.visualViewport)window.visualViewport.addEventListener("resize",fx); }
+  function v65Nav(){ const nav=$("#v65Nav"); if(!nav)return; requestAnimationFrame(v65NavFix); const r=location.hash.slice(1)||"home", on=V65_NAV.some(x=>x[0]===r)&&(r!=="admin"||isAdmin());
     nav.hidden=!on; document.body.classList.toggle("v65-hasnav",on);
     nav.querySelectorAll("[data-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.nav===r?"page":"false"));
     const bd=(k,t)=>{ const i=nav.querySelector('[data-nav="'+k+'"] .v65-bdg'); if(!i)return; i.hidden=!t; i.textContent=t===true?"":String(t||""); i.classList.toggle("dot",t===true); };
@@ -8277,6 +8298,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v65.1","4 déc. 2026","⭐","Joueurs vedettes : le plus en forme de chaque équipe sur ses 3 derniers matchs de la saison, gardien compris (🧤, duel de gardiens possible). iPhone : la barre d'onglets reste bien en bas sur les pages courtes (Trophées, Pronos). Montre v1.8 : pause en double toucher sur le chrono, et vibration toutes les 5 s tant que le match est en pause."],
     ["v65","4 déc. 2026","🔮","Nouveau look (barre d'onglets en bas, page Admin pour les orgas, carte du prochain match façon appli de score avec sa 🔔, page du match en onglets : Préparation, Détail, Compo) ; 🔮 Pronos (3 questions, bonus de l'outsider face à la Stat IA, classement par saison, notifs) ; le direct animé et sonore pour ceux qui suivent ; notes de la rédac sur la compo et partage avec ou sans les notes ; Réinitialiser revient à la compo envoyée ; heure de début des thèmes ; mise à jour express au retour dans l'appli."],
     ["v64","2 déc. 2026","🧪","🧪 Match d'essai (Réglages › Match d'essai) : un vrai match dans une bulle pour s'entraîner (montre, Live, vote…). Il ne compte nulle part (stats, scores, rédac, Hall of Fame, Drive), seuls les orgas le voient et reçoivent ses notifs, marquées 🧪. À deux montres : ↶ n'annule plus que les buts saisis sur SA montre (v1.7), et les buts se rangent par minute, même arrivés en retard. ⌚ Apple Watch : le Live au poignet avec l'appli Raccourcis (tuto 9)."],
     ["v63","27 nov. 2026","🛡️","La défense a enfin sa voix : avec le MVP, on vote pour le 🛡️ patron de la défense (2 questions dans la même fenêtre, « Je passe » possible) : +1 à sa note de la rédac, jamais sous 5, jamais le flop, nouvelle colonne dans Stats › Défense et ajustements DEF. 🔒 Verrou élargi : DEF 75+, équipe qui prend 2 buts de moins que la moyenne, victoire ou pas. Orgas : ✏️ « Corriger les buts » dans un match terminé, et « 📰 Revoir la rédac » qui ne réécrit et ne prévient que les joueurs concernés. Live (téléphone et montre v1.6) : ❚❚ pause du chrono et ↺ « Recommencer le match » (notif « Coup d'envoi refait » aux suiveurs)."],
@@ -8355,6 +8377,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<ol><li>Date, heure, joueurs présents.</li><li>« Faire les équipes » : l'appli équilibre toute seule. <b>Nouvelle proposition</b> pour en tirer une autre, <b>Permuter</b> (⇄) pour échanger les maillots.</li><li>Appui long pour glisser une carte, simple toucher pour ouvrir la fiche.</li><li>« Prévenir les joueurs » : chacun reçoit son équipe (et « les pronos sont ouverts »).</li><li>Après envoi, tout changement reste en <b>brouillon</b> sur ton téléphone : un avertissement orange s'affiche sous les boutons, les joueurs voient encore l'ancienne compo. « Prévenir à nouveau les joueurs » montre le récap des changements puis envoie.</li></ol>"+
         "<p><b>↺ Réinitialiser</b> : compo déjà envoyée → retour à la compo envoyée (même après une Nouvelle proposition) ; pas encore envoyée → retour à la dernière proposition générée. Les déplacements et Permuter ne changent pas ce point de départ.</p>"+
         "<p>À la validation, seuls les concernés sont prévenus : transfert, ajout, retrait, ou « Mercato dans ton vestiaire ». « Joueurs prévenus le… » affiche toujours le dernier envoi.</p>"+
+        "<p><b>⭐ Joueurs vedettes</b> (onglet Détail de la page du match) : le duel du match = le joueur <b>le plus en forme de chaque équipe, gardien compris</b>. La forme = la moyenne de ses notes de la rédac sur ses <b>3 derniers matchs de la saison</b> (avant ce match). Moins de 3 matchs dans la saison : on prend la note de sa carte. Égalité : la meilleure carte. Ça donne « Le duel du match », « Le joueur face au gardien » ou « Duel de gardiens » ; le gardien a un 🧤 sur sa carte et devant son nom, et le radar ajoute alors la stat GAR.</p>"+
         "<p><b>📲 Compo sur WhatsApp</b> : si des joueurs ont déjà des notes de la rédac, l'appli demande « avec ou sans les notes ». Avec : la moyenne de chacun à la rédac sur sa carte, et un encart qui l'explique (avec la moyenne de chaque équipe).</p>"+
         '<div class="cn-k"><span>⏰ Rappel <b>J-1</b></span><span>🔥 Rappel <b>H-2</b></span><span>⚠️ Alerte orga si personne n\'est convoqué la veille</span></div>'],
       ["note","🧮","La note générale","Comment on passe de 7 stats à un chiffre",
@@ -8372,6 +8395,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       ["direct","🔴","Le direct","Live, momentum, rafraîchissement",
         "<p>Le Live se lance au coup d'envoi, depuis ton téléphone ou la montre connectée. Chaque but : buteur, passeur, CSC possible, VAR pour annuler.</p>"+
         "<p><b>❚❚ Pause</b> (v63) : toucher le chrono (téléphone ou montre), le bouton « ❚❚ Pause » du Live Score ou ••• › « Mettre en pause » sur la montre. Le chrono s'arrête, on ne peut plus ajouter de but jusqu'à « ▶ Reprendre » (le gardien, lui, se change quand même). <b>Le temps de pause ne compte nulle part</b> : minute des buts, temps au goal, durée du match, momentum. Ceux qui suivent voient « ❚❚ Pause · 23' ».</p>"+
+        "<p><b>Montre v1.8</b> : pour éviter une pause par erreur, toucher le chrono ne fait que « l'armer » (« ❚❚ ? » en orange et un anneau qui se vide en 3 s) : il faut le toucher une 2e fois pour mettre en pause (pareil pour reprendre par le chrono). Le gros bouton « ▶ REPRENDRE » et ••• › « Mettre en pause » restent en un geste. Tant que le match est en pause, la montre <b>vibre toutes les 5 secondes</b>, même écran éteint, jusqu'à la reprise.</p>"+
         "<p><b>↺ Recommencer le match</b> (v63) : pour un coup d'envoi lancé par erreur. Sur le téléphone, le bouton sous le chrono (avec confirmation) ; sur la montre, tout en bas du menu •••, en gardant le doigt 2 secondes. Les buts et les changements de gardien sont effacés, chrono et momentum repartent de zéro, le match redevient « prévu » ; la compo et les présents ne bougent pas. Si des buts avaient déjà été annoncés en direct, les abonnés au score en direct reçoivent « 🔁 Coup d'envoi refait ! ».</p>"+
         "<p><b>À deux montres</b> (v64) : le chrono est partagé. Chaque but garde la montre qui l'a saisi : <b>↶ n'annule que les buts de sa propre montre</b> (montre v1.7 et Apple Watch), jamais ceux de l'autre. Les buts sont <b>rangés par minute</b> : un but saisi hors réseau et arrivé en retard reprend sa place (score, momentum, but de la victoire, rédac).</p>"+
         "<p><b>⌚ Apple Watch</b> (v64) : pas d'appli à installer, un raccourci de l'appli Raccourcis (tuto 9) : coup d'envoi, buts avec buteur et passeur, CSC, gardien, ↶ son dernier but, pause, FIN, recommencer. Il faut du réseau (pas de file hors connexion comme sur la Pixel Watch).</p>"+
@@ -8799,7 +8823,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 65 · 4 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 65.1 · 4 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
