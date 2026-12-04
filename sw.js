@@ -1,5 +1,5 @@
 /* FUT 5V5 : service worker (installation, ouverture hors connexion, mises à jour) */
-const VERSION = 'fut5v5-2026-12-02-64-essai-apple';
+const VERSION = 'fut5v5-2026-12-04-65-pronos-direct';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/badge-96.png'];
 
@@ -52,7 +52,8 @@ self.addEventListener('notificationclick', e => {
   const hash = (e.notification.data && e.notification.data.url) || '#';
   const target = new URL('./' + (hash.startsWith('#') ? hash : '#' + hash), self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { c.navigate(target).catch(() => {}); return c.focus(); } }
+    /* v65 : l'appli est déjà ouverte → on la ramène devant et on lui dit où aller (sans la recharger : plus rapide) */
+    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { try { c.postMessage({ type: 'fut5v5-open', hash: hash.startsWith('#') ? hash : '#' + hash }); } catch (err) { c.navigate(target).catch(() => {}); } return c.focus(); } }
     return self.clients.openWindow(target);
   }));
 });
