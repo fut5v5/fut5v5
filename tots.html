@@ -201,9 +201,11 @@ const D=(()=>{ try{ return (window.parent&&window.parent!==window&&window.parent
 const MATCHS=D?D.matchs:18, MIN=D?D.min:Math.ceil(MATCHS/4), SAISON=D?D.saison:"2026-27";
 const BOARD=D?D.board:{buts:268, record:"13-9, le 14 mars", blanc:9, couleurs:7, nuls:2};
 const RAW=[["Romain",17,19,6,4,52,86],["Yanis",16,14,11,3,48,85],["Mehdi",18,9,14,2,70,84],["Bastien",15,12,5,2,45,83],["Hugo",16,6,12,1,58,82],["Julien",14,10,3,1,72,81],["Antoine",16,4,9,1,80,80],["Lucas",12,8,5,1,40,80],["Florian",15,5,6,0,66,79],["Nathan",13,6,4,0,50,78],["Quentin",14,5,5,0,61,77],["Théo",11,5,3,0,44,77],["Sofiane",10,4,4,0,47,76],["Toi",12,3,4,0,55,76],["Kylian",9,4,2,0,42,75],["Damien",10,2,4,0,63,75],["Rayan",8,3,3,0,46,74],["Loïc",9,2,2,0,68,74],["Cédric",9,2,2,0,68,74],["Yohan",6,2,1,0,49,72],["Benoît",6,1,2,0,57,72],["Samuel",5,1,1,0,45,71],["Adrien",4,3,1,0,50,74],["Maxime",3,1,2,0,60,72]];
-const ALL=D?D.players.map(x=>Object.assign({},x,{pts:3*x.b+2*x.p+6*x.v+x.m})):RAW.map(r=>({n:r[0],m:r[1],b:r[2],p:r[3],v:r[4],vp:0,gar:r[5],ov:r[6],pts:3*r[2]+2*r[3]+6*r[4]+r[1]}));
+/* v66 : + défense (podium 🛡️), buts évités ×2, points décisifs, calculés par l'appli (x.x) */
+const XP=x=>x&&x.x?(x.x.def||0)+(x.x.sv||0)+(x.x.dec||0):0;
+const ALL=D?D.players.map(x=>Object.assign({},x,{hs:x.hs||0,pts:Math.round((3*x.b+2*x.p+6*x.v+x.m+XP(x))*10)/10})):RAW.map(r=>({n:r[0],m:r[1],b:r[2],p:r[3],v:r[4],vp:0,gar:r[5],ov:r[6],pts:3*r[2]+2*r[3]+6*r[4]+r[1]}));
 /* départage : points, puis titres de MVP, points de victoire (3/victoire, 1/nul), buts, passes, le moins de matchs joués, note générale ; sinon ex æquo */
-const CRIT=[["v","titres de MVP",1],["vp","points de victoire",1],["b","buts",1],["p","passes",1],["m","matchs joués",-1],["ov","note générale",1]];
+const CRIT=[["v","titres de MVP",1],["hs","titres du Hall of Fame de la saison",1],["vp","points de victoire",1],["b","buts",1],["p","passes",1],["m","matchs joués",-1],["ov","note générale",1]];
 function cmp(a,b){ if(b.pts!==a.pts)return b.pts-a.pts; for(const [k,,s] of CRIT){ if(a[k]!==b[k])return s*(b[k]-a[k]); } return 0; }
 function decide(a,b){ for(const [k,lab,s] of CRIT){ if(a[k]!==b[k])return {k,lab,low:s<0}; } return null; }
 const RANKED=ALL.filter(x=>x.m>=MIN).sort(cmp);
@@ -1064,9 +1066,9 @@ async function start(direct){
 }
 
 /* ---------- classement complet et « pourquoi » ---------- */
-function calc(p){return '<div class="calc"><span>'+p.b+' buts × 3</span><span>'+3*p.b+'</span><span>'+p.p+' passes × 2</span><span>'+2*p.p+'</span><span>'+p.v+' MVP × 6</span><span>'+6*p.v+'</span><span>'+p.m+' matchs joués × 1</span><span>'+p.m+'</span><span class="tot">Total</span><span class="tot">'+p.pts+' pts</span></div>';}
+function calc(p){return '<div class="calc"><span>'+p.b+' buts × 3</span><span>'+3*p.b+'</span><span>'+p.p+' passes × 2</span><span>'+2*p.p+'</span><span>'+p.v+' MVP × 6</span><span>'+6*p.v+'</span><span>'+p.m+' matchs joués × 1</span><span>'+p.m+'</span>'+(p.x&&p.x.def?'<span>🛡️ Podium de la défense</span><span>'+p.x.def+'</span>':'')+(p.x&&p.x.sv?'<span>🧤 Buts évités × 2</span><span>'+String(p.x.sv).replace(".",",")+'</span>':'')+(p.x&&p.x.dec?'<span>🗝️ Points décisifs</span><span>'+p.x.dec+'</span>':'')+'<span class="tot">Total</span><span class="tot">'+p.pts+' pts</span></div>';}
 function sheet(html){const s=document.createElement("div");s.className="sheet";s.innerHTML='<div class="pan" role="dialog" aria-modal="true">'+html+'</div>';s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".x"))s.remove();});stage.appendChild(s);return s;}
-const RULES='<ol class="sub"><li>Les points (3 par but, 2 par passe, 6 par titre de MVP, 1 par match joué)</li><li>Le plus de titres de MVP</li><li>Le plus de points de victoire (3 par victoire, 1 par nul)</li><li>Le plus de buts</li><li>Le plus de passes</li><li>Le moins de matchs joués (plus efficace)</li><li>La meilleure note générale</li></ol><p class="sub">Égalité parfaite : même place (ex æquo). Si ça tombe à la 10e place, les deux entrent dans l\'équipe.</p>';
+const RULES='<ol class="sub"><li>Les points (3 par but, 2 par passe, 6 par titre de MVP, 1 par match joué ; 🛡️ podium de la défense : patron 6, 2e 4, 3e 2, cité 1 ; 🧤 2 par but évité ; 🗝️ points décisifs : but de la victoire 3, sa passe 2, égalisation ou avantage 1, sa passe 1)</li><li>Le plus de titres de MVP</li><li>Le plus de titres du Hall of Fame de la saison</li><li>Le plus de points de victoire (3 par victoire, 1 par nul)</li><li>Le plus de buts</li><li>Le plus de passes</li><li>Le moins de matchs joués (plus efficace)</li><li>La meilleure note générale</li></ol><p class="sub">Égalité parfaite : même place (ex æquo). Si ça tombe à la 10e place, les deux entrent dans l\'équipe.</p>';
 function why(p){
   const i=RANKED.indexOf(p), pr=RANKED[i-1], nx=RANKED[i+1];
   let ctxt=""; if(pr&&!p.ties.includes(pr))ctxt+="À "+(pr.pts-p.pts)+" pts de "+pr.n+" ("+ord(pr.rank)+"). "; if(nx&&!p.ties.includes(nx))ctxt+=(p.pts-nx.pts)+" pts d'avance sur "+nx.n+" ("+ord(nx.rank)+").";
@@ -1124,7 +1126,7 @@ async function shareImage(){
     c.font='800 '+Math.round(2.2*f)+'px "Barlow Condensed",sans-serif'; c.textAlign="left"; c.lineJoin="round"; c.lineWidth=.2*f; c.strokeStyle="rgba(8,14,40,.9)"; c.fillStyle="#fff";
     for(const [n,img] of [[p.b,ball],[p.p,boot]]){ if(!n)continue; c.drawImage(img,gx,gy,isz,isz); if(n>1){ const t="×"+n; c.strokeText(t,gx+isz+.1*f,gy+isz*.86); c.fillText(t,gx+isz+.1*f,gy+isz*.86); } gy+=isz+.25*f*2.2; }
   }
-  c.textAlign="center"; c.fillStyle="#f8f6ef"; c.font='600 32px "Barlow",sans-serif'; c.fillText("Barème : but 3 pts · passe déc. 2 pts · MVP 6 pts · match joué 1 pt",Wd/2,py+ph+80);
+  c.textAlign="center"; c.fillStyle="#f8f6ef"; c.font='600 32px "Barlow",sans-serif'; c.fillText("Barème : but 3 · passe 2 · MVP 6 · match 1 · défense, buts évités, points décisifs",Wd/2,py+ph+80);
   c.fillStyle="#e9c76a"; c.font='italic 800 40px "Barlow Condensed",sans-serif'; c.fillText("FUT 5V5",Wd/2,py+ph+150);
   return await new Promise((ok,ko)=>cv.toBlob(b=>b?ok(b):ko(new Error("image")),"image/png"));
 }
