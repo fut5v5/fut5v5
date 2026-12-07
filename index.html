@@ -253,7 +253,34 @@ body.viewer .act[data-go=historique] .t,.act[style*="flex-direction:row"] .t{fle
 .v65-bell svg{width:20px;height:20px}
 .v65-bell.on{background:var(--gold);border-color:var(--gold);color:#0c1a3d}
 .v65-aff{display:grid;grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr) 30px;align-items:center;gap:4px;margin:8px 0 2px}
-.v65-arr{width:30px;height:30px;border-radius:50%;border:1px solid var(--tile-line);background:var(--bg);color:var(--ink);padding:0;font-size:1.2rem;line-height:1;cursor:pointer}
+.v65-arr{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);padding:0 0 2px;font:800 1.6rem/1 'Barlow',sans-serif;cursor:pointer;flex:none;transition:background .2s,opacity .2s}
+.v65-arr.hot{background:var(--gold);color:#0c1a3d;box-shadow:0 0 0 0 rgba(233,199,106,.55);animation:v654pulse 1.8s ease-out infinite}
+@keyframes v654pulse{0%{box-shadow:0 0 0 0 rgba(233,199,106,.55)}70%{box-shadow:0 0 0 10px rgba(233,199,106,0)}100%{box-shadow:0 0 0 0 rgba(233,199,106,0)}}
+@media (prefers-reduced-motion: reduce){.v65-arr.hot{animation:none}}
+.v654-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}.v654-dots i{width:7px;height:7px;border-radius:50%;background:var(--tile-line);transition:all .2s}.v654-dots i.on{width:18px;border-radius:4px;background:var(--gold)}
+.v654-wait{position:relative;background:var(--tile);border:1.5px dashed var(--tile-line);border-radius:16px;padding:16px 14px 14px;text-align:center;overflow:hidden}
+.v654-wait .v654-ic{font-size:2rem;display:block;margin-bottom:4px;position:static}.v654-wait b{display:block;font:800 1.15rem/1.2 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--gold)}.v654-wait p{margin:6px 0 10px;color:var(--muted);font-size:.9rem}
+.v654-ghost{display:flex;justify-content:center;align-items:center;gap:14px}.v654-ghost i{width:58px;height:80px;border-radius:10px 10px 22px 22px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,rgba(255,255,255,.1) 6px 12px);border:1.5px solid var(--tile-line)}.v654-ghost span{font:800 1.1rem 'Barlow Condensed',sans-serif;color:var(--muted)}
+.v66-how{margin-top:22px!important}
+.v654-prov{margin:6px 0 0;font-size:.76rem;color:var(--muted);text-align:center}.v654-pv{font:600 .7rem 'Barlow',sans-serif;color:var(--muted);text-transform:none}
+.v654-fm{background:var(--tile);border:1px solid var(--tile-line);border-radius:18px;padding:8px 6px 10px}.v654-fm table{width:100%;border-collapse:collapse;font-size:.9rem}
+.v654-fm th{font-weight:700;color:var(--muted);font-size:.72rem;padding:4px 2px}.v654-fm th button{background:none;border:0;color:inherit;font:inherit;padding:4px 2px;cursor:pointer}.v654-fm th button.on{color:var(--gold)}
+.v654-fm td{padding:6px 2px;border-top:1px solid var(--tile-line);text-align:center;vertical-align:middle}.v654-fm td.rk{color:var(--muted);font-weight:800;width:22px}
+.v654-fm .nm{text-align:left}.v654-fm td.nm button{background:none;border:0;color:var(--ink);font:700 .92rem 'Barlow',sans-serif;padding:0;cursor:pointer;text-align:left}
+.v654-fm .pil{display:inline-block;min-width:34px;padding:2px 4px;border-radius:7px;font:800 .9rem/1.2 'Barlow Condensed','Arial Narrow',sans-serif;color:#0c1a3d}
+.v654-fm td small{display:block;font-size:.62rem;color:var(--muted);margin-top:1px}.v654-fm td.lo .pil{color:var(--muted);border:1px dashed var(--tile-line)}
+.v654-fm em{font-style:normal;font-size:.7rem;margin-left:4px}.v654-fm em.up{color:#3fd27a}.v654-fm em.dn{color:#ff6a60}
+.v654-fm .pil{border:0;cursor:pointer}.v654-fm .pil:disabled{cursor:default}
+.v654-fmh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px;text-align:center}.v654-fmh div{background:var(--tile);border:1px solid var(--tile-line);border-radius:12px;padding:8px 4px}.v654-fmh b{display:block;font:800 1.35rem/1.1 'Barlow Condensed',sans-serif}.v654-fmh small{font-size:.7rem;color:var(--muted)}
+.v654-fmr{display:block;width:100%;text-align:left;background:var(--tile);border:1px solid var(--tile-line);border-radius:14px;padding:10px 12px;margin:0 0 8px;color:inherit;cursor:pointer}
+.v654-fmr .t{display:flex;align-items:center;gap:8px}.v654-fmr .t .d{flex:1;font-weight:700}.v654-fmr .t svg{width:20px;height:20px}
+.v654-fmr .r{font:800 .85rem 'Barlow',sans-serif;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.08)}.v654-fmr .r.V{color:#3fd27a}.v654-fmr .r.D{color:#ff7b63}.v654-fmr .r.N{color:#f5a524}
+.v654-fmr .n{min-width:38px;text-align:center;padding:3px 6px;border-radius:8px;color:#0c1a3d;font:800 1rem 'Barlow Condensed',sans-serif}
+.v654-fmr .s,.v654-fmr .b{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:.84rem}.v654-fmr .s .z{color:var(--muted)}
+.v654-fmr .b span{font-size:.76rem;padding:2px 7px;border-radius:999px;border:1px solid var(--tile-line)}
+.v654-fmr .v{margin:6px 0 0;font-style:italic;font-size:.84rem;color:var(--muted);line-height:1.35}
+.v654-cmpw{margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(233,199,106,.6);background:rgba(233,199,106,.08);font-size:.86rem;line-height:1.4}
+.v654-leg{margin:10px 4px 0;font-size:.76rem;color:var(--muted);line-height:1.4}
 .v65-arr[hidden]{display:block!important;visibility:hidden}
 .v65-arr:disabled{opacity:.25;cursor:default}
 .v65-tm{display:grid;justify-items:center;gap:2px}
@@ -1314,6 +1341,19 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .tr-pal .ic{width:16px;height:16px;vertical-align:-3px}
 /* Réglages › Événements */
 .ev{border-top:1px solid var(--tile-line);padding:12px 0}
+.v654-evb{padding:12px}.v654-evi{margin:0 2px 10px!important}
+.v654-e{background:var(--bg);border:1px solid var(--tile-line);border-radius:16px;padding:10px 12px;margin:0 0 8px}
+.v654-eh{display:flex;align-items:center;gap:10px}.v654-eh>div{flex:1;min-width:0}.v654-eh .ic{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;background:linear-gradient(135deg,rgba(233,199,106,.25),rgba(233,199,106,.06));border:1px solid rgba(233,199,106,.45)}
+.v654-eh b{display:block;font:800 1.2rem/1.1 'Barlow Condensed',sans-serif}.v654-eh small{display:block;margin-top:3px;font-size:.82rem;color:var(--muted);line-height:1.3}.v654-eh small.on{color:var(--gold)}
+.v654-es{margin:8px 0 0}
+.v654-ei{width:26px;height:26px;flex:none;border-radius:50%;border:1px solid var(--tile-line);background:transparent;color:var(--muted);font:800 .8rem 'Barlow',sans-serif;cursor:pointer}.v654-ei.on{border-color:var(--gold);color:var(--gold)}
+.v654-ex{margin:8px 0 0;font-size:.84rem;color:var(--muted);line-height:1.45}
+.v654-er .a{color:var(--muted);font-size:.9rem;flex:none}.v654-er .v654-grow{flex:1;min-width:0}.v654-er .seg{flex:1}.v654-er .seg button{white-space:nowrap;font-size:.8rem!important;padding:8px 6px!important}.v654-er>span:first-child{white-space:nowrap}.v654-er select{flex:none}.v654-er #voteDelay{flex:1 1 auto;min-width:0;width:0}
+.v654-er{display:flex;align-items:center;gap:8px;padding:4px 0}.v654-er>span:first-child{flex:1}.v654-er>span{font-weight:600;font-size:.92rem}
+.v654-er .vote-sel{width:auto;min-width:72px;margin:0;text-align:center;padding:8px 6px}.v654-er input.vote-sel{width:5.5em;min-width:0}.v654-er .seg{margin:0;flex:0 1 auto}.v654-er .seg button{padding:8px 10px;font-size:.85rem}
+.v654-ea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.v654-ea .mvp-replay{margin:0;width:100%;justify-content:center;padding:8px 4px;font-size:.84rem;white-space:nowrap}
+.v654-ea .v654-go{border-color:#ff8a3d;color:#ff8a3d}
+.v654-ed{margin-top:8px}.v654-ed summary{cursor:pointer;font-size:.82rem;color:var(--muted);list-style:none}.v654-ed summary::before{content:"ⓘ ";}.v654-ed summary::-webkit-details-marker{display:none}.v654-ed p{margin:6px 0 0;font-size:.84rem;color:var(--muted);line-height:1.45}
 .ev:first-child{border-top:0;padding-top:0}
 .ev h4{margin:0 0 4px;font:800 1.15rem 'Barlow Condensed',sans-serif}
 .ev-lab{margin:8px 0 6px;font-size:.85rem;font-weight:600}
@@ -1565,6 +1605,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .sz-h{display:flex;align-items:center;gap:8px;font:800 1.1rem 'Barlow Condensed',sans-serif}
 .sz-h small{margin-left:auto;font:600 .78rem 'Barlow',sans-serif;color:var(--muted)}
 .sz-d{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.v654-szd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;margin:8px 0}
+.v654-szc{background:var(--bg);border:1px solid var(--tile-line);border-radius:12px;padding:7px 9px}.v654-szc .k{display:block;font-size:.72rem;color:var(--muted);font-weight:700;margin-bottom:3px}
+.v654-szc .v{display:flex;align-items:center;gap:5px;font-size:.85rem;color:var(--muted);flex-wrap:nowrap}
+.v654-szc input{width:62px;padding:6px 4px;border-radius:9px;border:1px solid var(--tile-line);background:var(--tile);color:var(--ink);font:700 .95rem 'Barlow',sans-serif;text-align:center}.v654-szc input.h{width:42px}
+.v654-sza{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.v654-sza button{padding:8px 2px!important;font-size:.8rem!important;min-width:0;white-space:nowrap}
+.sz-h small.v654-soon{color:var(--muted)}
 .sz-d input.h{width:46px}
 .sz-d input{width:74px;padding:7px 8px;border-radius:9px;border:1px solid var(--tile-line);background:var(--bg);color:var(--ink);font:700 .95rem 'Barlow',sans-serif;text-align:center}
 .sz-a{display:flex;flex-wrap:wrap;gap:6px}
@@ -1718,6 +1764,17 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .nm-card .nm-big{margin:6px 0 2px;font:900 italic 1.5rem 'Barlow Condensed',sans-serif}.nm-card .nm-big b.up,.nm-mini b.up{color:#3fd27a}.nm-card .nm-big b.dn,.nm-mini b.dn{color:#ff7b63}
 .nm-card .nm-q{margin:6px 0 2px;font-style:italic;font-size:.92rem;line-height:1.4}.nm-card .nm-sig{margin:0 0 10px;font-size:.78rem;color:var(--muted)}
 .nm-card .nm-ok{width:100%;padding:11px;border-radius:12px;border:0;background:var(--gold);color:#0c1a3d;font:800 1rem 'Barlow',sans-serif;cursor:pointer}
+.v654-bv{margin:0 0 10px}
+.v654-bsum .rd-coll-t b{white-space:nowrap}
+.v654-bsum p{margin:6px 0 0;font-size:.85rem;color:var(--muted)}.v654-bsum p b{color:var(--ink)}
+.v654-bl{display:grid;gap:8px;margin:6px 0 14px}.v654-br{background:var(--tile);border:1px solid var(--tile-line);border-radius:14px;padding:8px 10px}.v654-br.off{opacity:.55}
+.v654-bm{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;padding:0;text-align:left;cursor:pointer}.v654-bm .rd-med{flex:none;transform:scale(.78);margin:-6px}
+.v654-bm .t b{display:block;font:800 1rem 'Barlow',sans-serif}.v654-bm .t small{color:var(--muted);font-size:.78rem}
+.v654-who{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.v654-who button{border:1px solid var(--tile-line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:600 .82rem 'Barlow',sans-serif;cursor:pointer}
+.v654-who button.lead{border-color:var(--gold);color:var(--gold)}.v654-who button.me{background:rgba(233,199,106,.15)}.v654-who i{font-style:normal;font-weight:800;opacity:.85}
+.v654-ch{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:4px}.v654-ch li{display:flex;align-items:center;gap:8px;font:700 1.02rem 'Barlow',sans-serif}.v654-ch li svg{width:16px;height:16px;flex:none}
+.v654-ch .k{min-width:44px;font:800 .82rem 'Barlow',sans-serif;letter-spacing:.06em;color:var(--muted)}.v654-ch li.ov{margin-top:4px;padding-top:6px;border-top:1px solid var(--tile-line)}.v654-ch li.ov .k{min-width:0;margin-right:4px;letter-spacing:0;text-transform:none}
+.v654-ch b.up{color:#3fd27a}.v654-ch b.dn{color:#ff7b63}
 .nm-mini{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;border:1px solid rgba(233,199,106,.5);padding:10px 12px;background:var(--tile);color:inherit;font:600 .88rem 'Barlow',sans-serif;cursor:pointer}
 .nm-mini span:last-child{color:var(--gold);font-weight:800;white-space:nowrap}
 .adj-cmp-t td.l b.adj-pl{cursor:pointer;text-decoration:underline dotted rgba(233,199,106,.7);text-underline-offset:3px}
@@ -1919,6 +1976,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         <div class="v65-tm"><svg class="jsy" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4l-7 4 3 7 3-1v14h12V14l3 1 3-7-7-4c-1 2.4-2.8 3.5-5 3.5S12 6.4 11 4z" fill="#d6322b" stroke="#ff8a82" stroke-width="1.2"/></svg><b>COULEURS</b></div>
         <button type="button" class="v65-arr" id="v65Nxt" aria-label="Match suivant" hidden>›</button>
       </div>
+      <div class="v654-dots" id="v654Dots" hidden aria-hidden="true"></div>
       <p class="v65-me" id="nextMe" hidden></p>
       <p class="info" id="nextInfo" hidden></p>
       <div class="v65-pronos" id="v65Pronos"></div>
@@ -2215,7 +2273,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   </section>
   <section id="admin" hidden>
     <div class="bar"><button type="button" class="back" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Admin</h2></div>
-    <div class="v65-adm" id="v65AdmBody"><button type="button" class="act v65-at" data-go="carte"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v24c0 3-4 5-10 8-6-3-10-5-10-8z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.6"/><circle cx="20" cy="15" r="4" fill="#6b4e12"/><path d="M13.5 26q6.5-7 13 0z" fill="#6b4e12"/><circle cx="31" cy="31" r="7" fill="#4d74ff" stroke="#0c1a3d" stroke-width="1.6"/><path d="M28 34l1-3 5-5 2 2-5 5z" fill="#fff"/></svg><span class="t">Créer ou modifier une carte<span class="d">Nouveau joueur ou joueur existant : notes, photo, fond</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="ajust"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M12 34h16" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M7 11h26" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M3 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#4d74ff"/><path d="M29 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#e9c76a"/></svg><span class="t">Ajustements suggérés<span class="d">Notes à revoir d'après les derniers matchs</span></span><span class="v65-cnt" id="v65AdjN" hidden></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-pond"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h24M8 20h24M8 30h24" stroke="#9fb0d6" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="10" r="4" fill="#e9c76a"/><circle cx="26" cy="20" r="4" fill="#4d74ff"/><circle cx="18" cy="30" r="4" fill="#1ed760"/></svg><span class="t">Pondération des stats<span class="d">Poids de chaque stat dans la note et l'équilibrage</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-evt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 35l7-20 13 13z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 10l2-5M28 14l6-3M26 20l7 1" stroke="#4d74ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="6" r="2" fill="#ff6a60"/><circle cx="35" cy="26" r="2" fill="#1ed760"/></svg><span class="t">Événements<span class="d">Hall of Fame, MVP, Team of the Season, rédac</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-themes"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a16 16 0 1 0 0 32c3 0 3-3 1-5s0-5 3-5h5a7 7 0 0 0 7-7C36 11 29 4 20 4z" fill="#f5f7fc" stroke="#9fb0d6" stroke-width="1.4"/><circle cx="12" cy="18" r="3" fill="#d6322b"/><circle cx="18" cy="11" r="3" fill="#e9c76a"/><circle cx="27" cy="12" r="3" fill="#1ed760"/><circle cx="12" cy="27" r="3" fill="#4d74ff"/></svg><span class="t">Thèmes de saison<span class="d">Dates de Noël, Halloween…</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-id"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="#9fb0d6"/><path d="M4 35c1-8 6-12 13-12s12 4 13 12z" fill="#4d74ff"/><circle cx="31" cy="27" r="7.5" fill="#1ed760" stroke="#0c1a3d" stroke-width="1.6"/><path d="M27.5 27.2l2.4 2.4 4.6-4.8" fill="none" stroke="#0c1a3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Joueurs identifiés<span class="d">Qui a touché « C'est moi », qui reçoit les notifs</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="carnet"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a4 4 0 0 1 4 4v26H12a4 4 0 0 1-4-4z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4"/><path d="M8 32a4 4 0 0 1 4-4h20" fill="none" stroke="#8a6a1f" stroke-width="1.4"/><path d="M14 13h12M14 18h9" stroke="#6b4e12" stroke-width="2" stroke-linecap="round"/></svg><span class="t">Le carnet du coach<span class="d">Toutes les règles et les calculs de l'appli</span></span><span class="v65-chev" aria-hidden="true">›</span></button></div>
+    <div class="v65-adm" id="v65AdmBody"><button type="button" class="act v65-at" data-go="carte"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v24c0 3-4 5-10 8-6-3-10-5-10-8z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.6"/><circle cx="20" cy="15" r="4" fill="#6b4e12"/><path d="M13.5 26q6.5-7 13 0z" fill="#6b4e12"/><circle cx="31" cy="31" r="7" fill="#4d74ff" stroke="#0c1a3d" stroke-width="1.6"/><path d="M28 34l1-3 5-5 2 2-5 5z" fill="#fff"/></svg><span class="t">Créer ou modifier une carte<span class="d">Nouveau joueur ou joueur existant : notes, photo, fond</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="ajust"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M12 34h16" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M7 11h26" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M3 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#4d74ff"/><path d="M29 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#e9c76a"/></svg><span class="t">Ajustements suggérés<span class="d">Notes à revoir d'après les derniers matchs</span></span><span class="v65-cnt" id="v65AdjN" hidden></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-formes"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c2 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 2 3 2 5 4 6 1-5-1-9 1-13z" fill="#ff8a3d" stroke="#8a3a12" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 22c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-5 1 1 1 2 2 2z" fill="#e9c76a"/><path d="M4 34l6-6 5 3 7-8" fill="none" stroke="#1ed760" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Formes du moment<span class="d">Qui est chaud ? Les notes de la rédac en classement</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-pond"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h24M8 20h24M8 30h24" stroke="#9fb0d6" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="10" r="4" fill="#e9c76a"/><circle cx="26" cy="20" r="4" fill="#4d74ff"/><circle cx="18" cy="30" r="4" fill="#1ed760"/></svg><span class="t">Pondération des stats<span class="d">Poids de chaque stat dans la note et l'équilibrage</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-evt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 35l7-20 13 13z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 10l2-5M28 14l6-3M26 20l7 1" stroke="#4d74ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="6" r="2" fill="#ff6a60"/><circle cx="35" cy="26" r="2" fill="#1ed760"/></svg><span class="t">Événements<span class="d">Hall of Fame, MVP, Team of the Season, rédac</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-themes"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a16 16 0 1 0 0 32c3 0 3-3 1-5s0-5 3-5h5a7 7 0 0 0 7-7C36 11 29 4 20 4z" fill="#f5f7fc" stroke="#9fb0d6" stroke-width="1.4"/><circle cx="12" cy="18" r="3" fill="#d6322b"/><circle cx="18" cy="11" r="3" fill="#e9c76a"/><circle cx="27" cy="12" r="3" fill="#1ed760"/><circle cx="12" cy="27" r="3" fill="#4d74ff"/></svg><span class="t">Thèmes de saison<span class="d">Dates de Noël, Halloween…</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-id"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="#9fb0d6"/><path d="M4 35c1-8 6-12 13-12s12 4 13 12z" fill="#4d74ff"/><circle cx="31" cy="27" r="7.5" fill="#1ed760" stroke="#0c1a3d" stroke-width="1.6"/><path d="M27.5 27.2l2.4 2.4 4.6-4.8" fill="none" stroke="#0c1a3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Joueurs identifiés<span class="d">Qui a touché « C'est moi », qui reçoit les notifs</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="carnet"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a4 4 0 0 1 4 4v26H12a4 4 0 0 1-4-4z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4"/><path d="M8 32a4 4 0 0 1 4-4h20" fill="none" stroke="#8a6a1f" stroke-width="1.4"/><path d="M14 13h12M14 18h9" stroke="#6b4e12" stroke-width="2" stroke-linecap="round"/></svg><span class="t">Le carnet du coach<span class="d">Toutes les règles et les calculs de l'appli</span></span><span class="v65-chev" aria-hidden="true">›</span></button></div>
   </section>
   <section id="v65PrS" hidden>
     <div class="bar"><button type="button" class="back" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="v65PrST">Autres saisons</h2></div>
@@ -2235,60 +2293,53 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       <button type="button" class="notify-btn sz-save" id="balSave">💾 Enregistrer</button>
       <button type="button" class="bal-reset" id="balReset">↺ Revenir aux valeurs par défaut</button>
     </div>
-    <div class="pcardbox" id="evBox">
-      <h3>🎉 Événements</h3>
-      <div class="ev">
-        <h4>🏛️ Hall of Fame</h4>
-        <p class="rg-status">Tous les deux mois, les 3 titres du bimestre. La cérémonie s'ouvre pour tout le monde au moment choisi, en même temps que la notification.</p>
-        <div id="evHofCfg" hidden>
-          <p class="ev-lab">Moment de la cérémonie</p>
-          <div class="seg" role="group" aria-label="Moment de la cérémonie" id="evHofMoment"><button type="button" data-m="fin" aria-pressed="false">Dernier jour du bimestre</button><button type="button" data-m="debut" aria-pressed="false">1er du mois suivant</button></div>
-          <div class="rg-row"><span>Heure</span><select id="evHofHeure" class="vote-sel" style="width:auto;margin:0" aria-label="Heure de la cérémonie"></select></div>
+    <div class="pcardbox v654-evb" id="evBox">
+      <p class="rg-status v654-evi">👁 Les aperçus ne se jouent que sur ton téléphone et ne préviennent personne. ⓘ : comment ça marche.</p>
+      <section class="v654-e">
+        <div class="v654-eh"><span class="ic" aria-hidden="true">🏛️</span><div><b>Hall of Fame</b><small id="v654EvHof"></small></div><button type="button" class="v654-ei" aria-label="Comment ça marche" aria-expanded="false">i</button></div>
+        <div id="evHofCfg" hidden class="v654-es">
+          <div class="v654-er"><div class="seg" role="group" aria-label="Moment de la cérémonie" id="evHofMoment"><button type="button" data-m="fin" aria-pressed="false">Dernier jour</button><button type="button" data-m="debut" aria-pressed="false">Le 1er du mois</button></div><span class="a">à</span><select id="evHofHeure" class="vote-sel" aria-label="Heure de la cérémonie"></select></div>
           <button type="button" class="notify-btn sz-save" id="evSave" hidden>💾 Enregistrer</button>
         </div>
         <p class="rg-status" id="evHofOld">Le moment et l'heure se régleront ici dès que le script aura été mis à jour. En attendant, la cérémonie s'ouvre le 1er du mois qui suit le bimestre, dès minuit.</p>
-        <div class="ev-btns"><button type="button" class="mvp-replay" id="evHofSee">👁 Voir l'animation</button><button type="button" class="mvp-replay" id="evHofRes">⏩ Le résultat</button></div>
-      </div>
-      <div class="ev">
-        <h4>★ Révélation du MVP</h4>
-        <p class="rg-status">À l'ouverture du match, une fois le MVP désigné (vote ou choix de l'organisateur).</p>
-        <div id="voteBox" hidden>
-          <p class="rg-status">Vote : à la fin du match, les joueurs de la compo identifiés dans l'appli votent (pas pour eux-mêmes). Le MVP est désigné dès que tout le monde a voté, ou à la fin du délai avec les votes reçus. Égalité : buts + passes du match, puis victoire.</p>
-          <div class="rg-row"><span>Durée du vote</span><select id="voteDelay" class="vote-sel" style="width:auto;margin:0" aria-label="Durée maximale du vote">
+        <div class="v654-ea"><button type="button" class="mvp-replay" id="evHofSee">👁 Aperçu</button><button type="button" class="mvp-replay" id="evHofRes">⏩ Résultat</button></div>
+        <p class="v654-ex" hidden>Tous les deux mois, les 3 titres du bimestre (⚽ Serial Buteur, 🎯 Caviars, 🧱 Le Mur, 🏃 Fidèle au poste). La cérémonie s'ouvre pour tout le monde au moment choisi, en même temps que la notification : le dernier jour du bimestre (au soir, pour compter le match) ou le 1er du mois suivant.</p>
+      </section>
+      <section class="v654-e">
+        <div class="v654-eh"><span class="ic" aria-hidden="true">⭐</span><div><b>MVP du match</b><small id="v654EvMvp"></small></div><button type="button" class="v654-ei" aria-label="Comment ça marche" aria-expanded="false">i</button></div>
+        <div id="voteBox" hidden class="v654-es">
+          <div class="v654-er"><span>Durée du vote</span><select id="voteDelay" class="vote-sel" aria-label="Durée maximale du vote">
             <option value="0">Pas de vote : l'orga choisit</option><option value="10">10 min</option><option value="15">15 min</option>
             <option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option>
             <option value="120">2 h</option><option value="720">12 h</option><option value="1440">24 h</option></select></div>
         </div>
-        <div class="ev-btns"><button type="button" class="mvp-replay" id="evMvpSee">👁 Voir l'animation</button></div>
-      </div>
-      <div class="ev">
-        <h4>🏆 Team of the Season</h4>
-        <p class="rg-status">En fin de saison (juin) : les 10 meilleurs de la saison sur le terrain. Score : 3 par but, 2 par passe, 6 par titre de MVP, 1 par match ; un gardien garanti. L'animation se joue en démo avec le classement à ce jour, sur ton téléphone seulement (la notif pour tout le groupe viendra avec la 1re fin de saison).</p>
-        <div id="evTotsCfg" hidden>
-          <p class="ev-lab">Soirée de fin de saison (ferme la saison, notif pour tout le groupe)</p>
-          <div class="rg-row"><span>Date (JJ/MM)</span><input id="evTotsDate" class="vote-sel" style="width:6.5em;margin:0" inputmode="numeric" maxlength="5" aria-label="Date de la soirée (JJ/MM)"></div>
-          <div class="rg-row"><span>Heure</span><select id="evTotsHeure" class="vote-sel" style="width:auto;margin:0" aria-label="Heure de la soirée"></select></div>
+        <div class="v654-ea"><button type="button" class="mvp-replay" id="evMvpSee">👁 Aperçu</button></div>
+        <p class="v654-ex" hidden>À la fin du match, les joueurs de la compo identifiés dans l'appli votent pour le MVP puis pour le 🛡️ patron de la défense (pas pour eux-mêmes). Le MVP est désigné dès que tout le monde a voté, ou à la fin du délai avec les votes reçus (égalité : buts + passes du match, puis victoire). Sans vote, l'orga choisit. La révélation se joue à l'ouverture du match.</p>
+      </section>
+      <section class="v654-e">
+        <div class="v654-eh"><span class="ic" aria-hidden="true">🏆</span><div><b>Team of the Season</b><small id="v654EvTots"></small></div><button type="button" class="v654-ei" aria-label="Comment ça marche" aria-expanded="false">i</button></div>
+        <div id="evTotsCfg" hidden class="v654-es">
+          <div class="v654-er"><span>Soirée le</span><input id="evTotsDate" class="vote-sel" inputmode="numeric" maxlength="5" aria-label="Date de la soirée (JJ/MM)" placeholder="JJ/MM"><span class="a">à</span><select id="evTotsHeure" class="vote-sel" aria-label="Heure de la soirée"></select></div>
           <button type="button" class="notify-btn sz-save" id="evTotsSave" hidden>💾 Enregistrer</button>
-          <p class="rg-status" id="evTotsState"></p>
+          <p class="rg-status" id="evTotsState" hidden></p>
         </div>
-        <div class="ev-btns"><button type="button" class="mvp-replay" id="evTotsPlay">👁 Voir l'animation</button><button type="button" class="mvp-replay" id="evTotsSee">⏩ Le résultat</button><button type="button" class="mvp-replay" id="evTotsGo" hidden>🚀 Lancer maintenant</button></div>
-      </div>
-      <div class="ev">
-        <h4>📰 La rédac du match</h4>
-        <p class="rg-status">Après chaque match : une note sur 10, des badges et une vanne pour chaque joueur, écrites par l'appli. Notif perso pour les 10, générale pour les autres.</p>
-        <div id="evRedacCfg" hidden>
-          <div class="rg-row"><span>Quand</span><select id="evRedacJour" class="vote-sel" style="width:auto;margin:0" aria-label="Jour de la rédac"></select></div>
-          <div class="rg-row"><span>Heure</span><select id="evRedacHeure" class="vote-sel" style="width:auto;margin:0" aria-label="Heure de la rédac"></select></div>
+        <div class="v654-ea"><button type="button" class="mvp-replay" id="evTotsPlay">👁 Aperçu</button><button type="button" class="mvp-replay" id="evTotsSee">⏩ Résultat</button><button type="button" class="mvp-replay v654-go" id="evTotsGo" hidden>🚀 Lancer</button></div>
+        <p class="v654-ex" hidden>La soirée de fin de saison ferme la saison : les 10 meilleurs sur le terrain, notif pour tout le groupe. Score : 3 par but, 2 par passe, 6 par titre de MVP, 1 par match ; un gardien garanti. L'aperçu se joue avec le classement à ce jour, sur ton téléphone seulement. « Lancer » la lance pour de bon (une fois par saison).</p>
+      </section>
+      <section class="v654-e">
+        <div class="v654-eh"><span class="ic" aria-hidden="true">📰</span><div><b>La rédac du match</b><small id="v654EvRedac"></small></div><button type="button" class="v654-ei" aria-label="Comment ça marche" aria-expanded="false">i</button></div>
+        <div id="evRedacCfg" hidden class="v654-es">
+          <div class="v654-er"><select id="evRedacJour" class="vote-sel v654-grow" aria-label="Jour de la rédac"></select><span class="a">à</span><select id="evRedacHeure" class="vote-sel" aria-label="Heure de la rédac"></select></div>
           <button type="button" class="notify-btn sz-save" id="evRedacSave" hidden>💾 Enregistrer</button>
-          <p class="rg-status" id="evRedacState"></p>
+          <p class="rg-status" id="evRedacState" hidden></p>
         </div>
-        <div class="ev-btns"><button type="button" class="mvp-replay" id="evRedacSee">👁 Voir le dévoilement</button><button type="button" class="mvp-replay" id="evRedacGo" hidden>🚀 Publier maintenant</button></div>
-      </div>
-      <p class="rg-status ev-note">Les aperçus ne se jouent que sur ton téléphone et ne préviennent personne.</p>
+        <div class="v654-ea"><button type="button" class="mvp-replay" id="evRedacSee">👁 Aperçu</button><button type="button" class="mvp-replay v654-go" id="evRedacGo" hidden>🚀 Publier</button></div>
+        <p class="v654-ex" hidden>Après chaque match : une note sur 10, des badges et une vanne pour chaque joueur, écrites par l'appli. Notif perso pour les 10, générale pour les autres. Elle attend la fin du vote du MVP. « Publier » la publie tout de suite.</p>
+      </section>
     </div>
     <div class="pcardbox" id="seasonBox">
       <h3>🎨 Thèmes de saison</h3>
-      <p class="rg-status">Chaque thème s'active tout seul pour tout le monde à sa date de début, à 10 h, en même temps que la notif (format JJ/MM) et disparaît à sa date de fin. Les joueurs peuvent le couper dans leurs réglages, seulement pour l'événement en cours. « Aperçu » ne change que ton téléphone.</p>
+      <p class="rg-status">Chaque thème s'active tout seul pour tout le monde à sa date de début, à l'heure choisie, en même temps que la notif (format JJ/MM), et disparaît à la fin de sa date de fin. Les joueurs peuvent le couper dans leurs réglages, seulement pour l'événement en cours. « Aperçu » ne change que ton téléphone.</p>
       <div id="seasonList"></div>
       <button type="button" class="notify-btn sz-save" id="seasonSave" hidden>💾 Enregistrer les dates</button>
     </div>
@@ -3542,7 +3593,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function renderPitch(){
     SLOTS.forEach(s=>{const el=slotEls[s.id]; el.innerHTML=""; const p=M.layout[s.id]&&byId(M.layout[s.id]);
       el.classList.toggle("empty",!p); el.classList.toggle("filled",!!p); if(p){ el.appendChild(cardEl(p,.55));
-        try{ const f=v65Form(p.id,parseDate(M.date)); if(f.n){ const n=document.createElement("span"); n.className="v65-rn"; n.style.background=v65Col(f.avg); n.textContent=v65F1(f.avg); n.title="Moyenne à la rédac avant ce match"; el.appendChild(n); } }catch(e){} }});
+        try{ const f=v65Form(p.id,parseDate(M.date)); if(f.n){ const n=document.createElement("span"); n.className="v65-rn"; n.style.background=v65Col(f.avg); n.textContent=v65F1(f.avg); n.title=f.avg!=null?"Forme du moment : ses 3 derniers matchs":"Pas assez de matchs récents pour une forme"; el.appendChild(n); } }catch(e){} }});
     [["rouge","#benchR"],["blanc","#benchB"]].forEach(([side,sel])=>{
       const b=$(sel); b.innerHTML=""; const list=inTeam(side).filter(p=>!slotOf(p.id));
       if(!list.length){const e=document.createElement("span");e.className="none";e.textContent="Aucun remplaçant";b.appendChild(e);}
@@ -4133,7 +4184,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       if(notes&&notes[p.id]!=null)v65PinCv(c,cx,cy,cw,ch,notes[p.id]);
     });
     y+=PH;
-    if(notes){ const tm=side=>v65Avg(inTeam(side).map(p=>notes[p.id])); v65PinLegend(c,Wd,y+20,"📰 Notes moyennes à la rédac","Moyenne de chacun sur ses matchs de la saison · équipe : BLANC "+v65F1(tm("blanc"))+" · COULEURS "+v65F1(tm("rouge"))); y+=legH; }
+    if(notes){ const tm=side=>v65Avg(inTeam(side).map(p=>notes[p.id])); v65PinLegend(c,Wd,y+20,"📰 Forme du moment à la rédac","Moyenne de ses 3 derniers matchs · équipe : BLANC "+v65F1(tm("blanc"))+" · COULEURS "+v65F1(tm("rouge"))); y+=legH; }
     if(benchH){ c.textAlign="left"; c.font="600 30px 'Barlow',sans-serif"; let yy=y+50;
       if(benchB.length){c.fillStyle="#f5f7fc";c.fillText("Remplaçants BLANC : "+benchB.map(p=>p.name).join(", "),60,yy);yy+=46;}
       if(benchR.length){c.fillStyle="#ff9b93";c.fillText("Remplaçants COULEURS : "+benchR.map(p=>p.name).join(", "),60,yy);} }
@@ -4144,7 +4195,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       const a=document.createElement("button"); a.type="button"; a.className="notify-btn"; a.textContent="📰 Avec les notes"; a.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>go(true)); });
       const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent="Sans les notes"; b.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>go(false)); });
       body.appendChild(a); body.appendChild(b); }); }
-  function v65FormNotes(){ const o={}; let n=0; inTeam("blanc").concat(inTeam("rouge")).forEach(p=>{ const f=v65Form(p.id,parseDate(M.date)); if(f.n){ o[p.id]=f.avg; n++; } }); return n?o:null; }
+  function v65FormNotes(){ const o={}; let n=0; inTeam("blanc").concat(inTeam("rouge")).forEach(p=>{ const f=v65Form(p.id,parseDate(M.date)); if(f.avg!=null){ o[p.id]=f.avg; n++; } }); return n?o:null; }
   async function v65ShareCompo(withNotes){
     const msg=$("#compoMsg"); msg.textContent="Création de l'image…";
     const blob=await buildCompoImage({notes:withNotes});
@@ -4174,6 +4225,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       $("#nextWhen").textContent=v65Day(d);
       $("#nextCount").textContent=L.length>1&&i>=0?(i+1)+" sur "+L.length:"";
       $("#v65Prev").hidden=$("#v65Nxt").hidden=L.length<2; $("#v65Prev").disabled=i<=0; $("#v65Nxt").disabled=i<0||i>=L.length-1;
+      $("#v65Prev").classList.toggle("hot",i>0); $("#v65Nxt").classList.toggle("hot",i>=0&&i<L.length-1);
+      { const D=$("#v654Dots"); if(D){ D.hidden=L.length<2; D.innerHTML=L.map((p,k)=>'<i class="'+(k===i?"on":"")+'"></i>').join(""); } }
       v65Bell(); $("#nextInfo").hidden=!M.start; v65MeMark(card.querySelectorAll(".v65-aff .v65-tm"));
       v65Pronos($("#v65Pronos"),v65Cur(),{closed:!!M.start,hide:!!M.start}); v65Ia($("#v65Ia"),M.start?null:v65Cur()); }
     const a=teamAgg(inTeam("blanc")), b=teamAgg(inTeam("rouge"));
@@ -6060,15 +6113,17 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     seasonCfg().forEach(x=>{
       const d=document.createElement("div"); d.className="sz"; d.dataset.k=x.k;
       const f=md=>{ const [m,dd]=String(md).split("-"); return dd+"/"+m; };
-      d.innerHTML='<div class="sz-h"><span></span><small></small></div><div class="sz-d">Du <input class="a" inputmode="numeric" maxlength="5"> à <input class="h" inputmode="numeric" maxlength="2"> h au <input class="b" inputmode="numeric" maxlength="5"></div>'+
-        '<div class="sz-a"><button type="button" class="pv">👁️ Aperçu</button><button type="button" class="an">▶ Animation MVP</button><button type="button" class="nt">📲 Notif test</button><button type="button" class="go">🚀 Lancer maintenant</button></div>';
+      d.innerHTML='<div class="sz-h"><span></span><small></small></div><div class="v654-szd"><div class="v654-szc"><span class="k">📅 Dates</span><span class="v">du <input class="a" inputmode="numeric" maxlength="5"> au <input class="b" inputmode="numeric" maxlength="5"></span></div><div class="v654-szc"><span class="k">⏰ Démarre</span><span class="v">à <input class="h" inputmode="numeric" maxlength="2"> h</span></div></div>'+
+        '<div class="sz-a v654-sza"><button type="button" class="pv">👁️ Aperçu</button><button type="button" class="an">▶ MVP</button><button type="button" class="nt">📲 Notif</button><button type="button" class="go">🚀 Lancer</button></div>';
       d.querySelector(".sz-h span").textContent=x.ic+" "+x.name; d.querySelector(".sz-h small").textContent=now&&now.k===x.k?"● en cours":"";
       const ia=d.querySelector("input.a"), ib=d.querySelector("input.b"), ih=d.querySelector("input.h"); ia.value=f(x.start); ib.value=f(x.end); ih.value=String(x.heure>=0?x.heure:SEASON_HOUR); ih.setAttribute("aria-label",x.name+" : heure du changement le 1er jour (0 à 23)"); ih.title="Le thème et sa notif arrivent à cette heure-là le 1er jour";
       ia.setAttribute("aria-label",x.name+" : début (JJ/MM)"); ib.setAttribute("aria-label",x.name+" : fin (JJ/MM)");
       [ia,ib,ih].forEach(i=>i.addEventListener("input",()=>{ $("#seasonSave").hidden=!(SETTINGS&&SETTINGS.seasons); }));
       const bp=d.querySelector(".pv"); if(pv===x.k){ bp.classList.add("on"); bp.textContent="👁️ Aperçu en cours"; }
       bp.addEventListener("click",()=>{ lsSet(SEASON_PREV,pv===x.k?null:x.k); seasonChanged(); });
-      if(x.k==="poisson")d.querySelector(".an").textContent="▶ La farce";
+      if(x.k==="poisson")d.querySelector(".an").textContent="▶ Farce";
+      { const st=d.querySelector(".sz-h small"); if(!st.textContent){ const t=seasonNow(), y=t.getFullYear(), [sm,sd]=String(x.start).split("-").map(Number); let st0=new Date(y,sm-1,sd); const [em,ed]=String(x.end).split("-").map(Number); let en=new Date(y,em-1,ed,23,59); if(en<st0)en=new Date(y+1,em-1,ed,23,59); if(en<t){ st0=new Date(y+1,sm-1,sd); }
+        const j=Math.ceil((st0-t)/864e5); st.textContent=j>0?"dans "+j+" jour"+(j>1?"s":""):""; st.classList.add("v654-soon"); } }
       d.querySelector(".an").addEventListener("click",()=>{ if(lsGet(SEASON_PREV)!==x.k){ lsSet(SEASON_PREV,x.k); seasonChanged(); }
         if(x.k==="poisson"){ playPrank(); return; }
         const rec=matches.find(m=>m.mvp); if(!rec){ toast("Il faut un match avec un MVP pour tester l'animation."); return; }
@@ -6516,7 +6571,32 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 
   /* ---------- Trophées › Badges ---------- */
   let RD_WHO=null;
+  const V654_BV="fut5v5:badges-vue";
+  function v654BadgesAll(B){
+    const me=myId(), H={}; roster.forEach(p=>{ const C=rdColl(p.id); RD_KEYS.forEach(k=>{ const n=(C[k]||[]).length; if(n)(H[k]=H[k]||[]).push([p,n]); }); });
+    Object.values(H).forEach(L=>L.sort((a,b)=>b[1]-a[1]||a[0].name.localeCompare(b[0].name,"fr")));
+    const tot={}; Object.values(H).forEach(L=>L.forEach(([p,n])=>{ tot[p.id]=(tot[p.id]||0)+n; })); const top=Object.entries(tot).sort((a,b)=>b[1]-a[1])[0];
+    const given=Object.values(H).reduce((a,L)=>a+L.reduce((x,y)=>x+y[1],0),0), opened=Object.keys(H).length;
+    let h='<div class="rd-coll v654-bsum"><div class="rd-coll-t"><small>Badges sortis</small><b>'+opened+'<span> / '+RD_KEYS.length+'</span></b></div>'+
+      '<p>'+given+' badge'+(given>1?'s':'')+' distribué'+(given>1?'s':'')+(top?' · le plus décoré : <b>'+rdEsc(rdName(top[0]))+'</b> (×'+top[1]+')':'')+'. Touche un badge pour son détail, un nom pour sa collection.</p></div>';
+    ["leg","up","dn"].forEach(f=>{ const L=RD_KEYS.filter(k=>RD_B[k][2]===f); if(!L.length)return;
+      L.sort((a,b)=>((H[b]||[]).reduce((x,y)=>x+y[1],0)-(H[a]||[]).reduce((x,y)=>x+y[1],0)));
+      h+='<div class="rd-fam">'+RD_FAM[f]+'<small>'+L.filter(k=>H[k]).length+' / '+L.length+' sortis</small></div><div class="v654-bl">';
+      L.forEach(k=>{ const W=H[k]||[], sum=W.reduce((x,y)=>x+y[1],0);
+        h+='<div class="v654-br'+(W.length?'':' off')+'"><button type="button" class="v654-bm" data-bk="'+k+'"><span class="rd-med '+(W.length?f:"off")+'"><span class="em">'+RD_B[k][0]+'</span></span><span class="t"><b></b><small>'+(sum?'×'+sum+' · '+W.length+' joueur'+(W.length>1?'s':''):'Personne pour l\'instant')+'</small></span></button>'+
+          (W.length?'<div class="v654-who">'+W.map(([p,n],i)=>{ const ld=i===0&&(W.length===1||W[1][1]<n); return '<button type="button" data-bp="'+rdEsc(p.id)+'" class="'+(p.id===me?"me":"")+(ld?" lead":"")+'">'+(ld?"👑 ":"")+rdEsc(rdName(p.id))+(n>1?' <i>×'+n+'</i>':'')+'</button>'; }).join("")+'</div>':'')+'</div>'; });
+      h+='</div>'; });
+    B.insertAdjacentHTML("beforeend",h);
+    B.querySelectorAll(".v654-bm").forEach(b=>{ b.querySelector("b").textContent=RD_B[b.dataset.bk][1]; b.addEventListener("click",()=>{ const W=H[b.dataset.bk]; openBadge(b.dataset.bk,(W&&W.length?W[0][0].id:null)||me||roster[0].id); }); });
+    B.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{ RD_WHO=b.dataset.bp; try{ localStorage.setItem(V654_BV,"joueur"); }catch(e){} renderTrophees(); window.scrollTo({top:0}); }));
+  }
   function renderBadgesTab(B){
+    { let v="joueur"; try{ v=localStorage.getItem(V654_BV)||"joueur"; }catch(e){}
+      const seg='<div class="seg v654-bv" role="group" aria-label="Affichage des badges" style="grid-template-columns:1fr 1fr"><button type="button" data-bv="joueur" aria-pressed="'+(v==="joueur")+'">🎒 Par joueur</button><button type="button" data-bv="tous" aria-pressed="'+(v==="tous")+'">🏅 Tous les badges</button></div>';
+      const bind=()=>B.querySelectorAll("[data-bv]").forEach(b=>b.addEventListener("click",()=>{ try{ localStorage.setItem(V654_BV,b.dataset.bv); }catch(e){} renderTrophees(); }));
+      if(v==="tous"){ B.innerHTML=seg; bind(); v654BadgesAll(B); return; }
+      renderBadgesTab0(B); B.insertAdjacentHTML("afterbegin",seg); bind(); return; } }
+  function renderBadgesTab0(B){
     const me=myId(), who=RD_WHO||me||(roster[0]&&roster[0].id); if(!who){ B.innerHTML='<p class="rg-status">Pas encore de joueur.</p>'; return; }
     const C=rdColl(who), have=RD_KEYS.filter(k=>C[k]).length, mine=who===me, NEW=mine?rdUnseen(me):[];
     const lastK=RD_KEYS.filter(k=>C[k]).sort((a,b)=>{ const da=rdMatch(C[a][0]), db=rdMatch(C[b][0]); return (db?+new Date(db.date):0)-(da?+new Date(da.date):0); })[0];
@@ -7178,8 +7258,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       info:"Passes décisives par match sur la saison, matchs joués dans le champ."},
     {k:"GAR",key:"gar",lab:"Buts évités / match",u:["but évité","buts évités"],mode:"gk",val:(m,id)=>keeperMatch(m).by[id].sv,prop:true,
       info:"Buts évités par match, sur les matchs avec au moins 15 min au goal."},
-    {k:"DEF",key:"phy",lab:"Buts pris en moins / match",u:["but","buts"],mode:"field",val:(m,id)=>{ const s=m.team[id]==="rouge"?"rouge":"blanc", op=sc(m,s==="rouge"?"blanc":"rouge"); return (sc(m,"blanc")+sc(m,"rouge"))/2-op; },prop:true,team:true,
-      info:"Indicateur d'équipe : buts encaissés par son équipe comparés à la moyenne du match (au-dessus de 0 = son équipe en a pris moins). À lire avec du recul."},
+    /* v65.4 : indice défense = buts pris en moins par son équipe (vs la moyenne du match) + 2 points par titre de 🛡️ patron de la défense */
+    {k:"DEF",key:"phy",lab:"Indice défense / match",u:["point","points"],mode:"field",val:(m,id)=>{ const s=m.team[id]==="rouge"?"rouge":"blanc", op=sc(m,s==="rouge"?"blanc":"rouge"); return (sc(m,"blanc")+sc(m,"rouge"))/2-op+((Array.isArray(m.patron)&&m.patron.indexOf(id)>=0)?2:0); },prop:true,team:true,
+      info:"Indice défense : buts encaissés par son équipe comparés à la moyenne du match (au-dessus de 0 = son équipe en a pris moins), + 2 points à chaque fois qu'il est élu 🛡️ patron de la défense. Propositions prudentes : à partir de 5 points d'écart, ±2 au plus."},
     {k:"TEC",key:"dri",lab:"Buts sans passe / match",u:["but","buts"],mode:"field",val:(m,id)=>m.goals.filter(g=>g.pid===id&&!g.own&&!g.ast).length,prop:false,
       info:"À titre indicatif : buts marqués sans passeur (action perso, mais aussi frappe de loin ou rebond)."},
     {k:"Global",key:null,lab:"+/− par match",u:["but","buts"],mode:"all",val:(m,id)=>{ const s=m.team[id]==="rouge"?"rouge":"blanc"; return sc(m,s)-sc(m,s==="rouge"?"blanc":"rouge"); },prop:false,
@@ -7198,7 +7279,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     rows.forEach(r=>r.r=(r.sum+CMP_K*mean)/(r.n+CMP_K));
     const mx=rows.reduce((s,r)=>s+r.r,0)/rows.length, my=rows.reduce((s,r)=>s+r.card,0)/rows.length;
     const sxx=rows.reduce((s,r)=>s+(r.r-mx)*(r.r-mx),0), sxy=rows.reduce((s,r)=>s+(r.r-mx)*(r.card-my),0);
-    const b=sxx>1e-9?sxy/sxx:0, flat=b<=0;   /* pas de lien note ↔ ratio dans le groupe : on n'invente pas de note attendue */
+    const syy=rows.reduce((s,r)=>s+(r.card-my)*(r.card-my),0), corr=sxx>1e-9&&syy>1e-9?sxy/Math.sqrt(sxx*syy):0;
+    const b=sxx>1e-9?sxy/sxx:0, flat=b<=0||(S.team&&corr<.3);   /* v65.4 : indicateur d'équipe (DEF) : il faut un vrai lien (corrélation ≥ 0,3), sinon la « note attendue » ne serait que la moyenne du groupe */   /* pas de lien note ↔ ratio dans le groupe : on n'invente pas de note attendue */
     rows.forEach(r=>{ r.e=flat?null:Math.max(40,Math.min(99,Math.round(my+b*(r.r-mx)))); r.d=flat?0:r.card-r.e; });
     rows.sort((x,y)=>y.raw-x.raw||y.card-x.card);
     const byCard=rows.slice().sort((x,y)=>y.card-x.card); rows.forEach((r,i)=>{ r.rk=i+1; r.ck=byCard.indexOf(r)+1; });
@@ -7235,6 +7317,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         '<td><span class="rt" style="background:'+badgeCol(r.card)+'">'+r.card+'</span></td><td class="ex">'+(R.flat?"–":r.e)+'</td><td><span class="ch '+f+'">'+(R.flat?"–":r.d===0?"±0":(r.d>0?"+":"−")+Math.abs(r.d))+'</span></td></tr>'; });
     h+='</tbody></table><p class="adj-cmp-leg">« Attendue » = la note '+cardLab+' que donnerait son ratio d\'après la grille du groupe (ratios lissés vers la moyenne quand il y a peu de matchs). Surligné à '+fl+' points d\'écart ou plus : vert = sous-noté, rouge = sur-noté.</p>'+
       (R.flat?'<p class="adj-cmp-leg"><b>Pas de note attendue pour l\'instant</b> : dans le groupe, les meilleurs ratios n\'ont pas les meilleures '+(S.key?'notes '+cardLab:'notes générales')+' (aucun lien clair). Le classement reste lisible, mais l\'appli ne propose rien.</p>':'');
+    if(R.flat&&S.prop){ const w=document.createElement("p"); w.className="v654-cmpw"; w.innerHTML='ⓘ <b>Pas de proposition '+S.k+' pour l\'instant</b> : dans le groupe, les meilleurs '+(S.team?"indices":"ratios")+' ne vont pas encore avec les meilleures notes '+S.k+'. L\'appli n\'invente pas de « note attendue » : le classement est à titre indicatif.'+(S.k==="DEF"?" Ça viendra avec les votes du 🛡️ patron de la défense (depuis le 26 novembre).":""); list.appendChild(w); }
     const tb=document.createElement("div"); tb.innerHTML=h; list.appendChild(tb);
     tb.querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>openAdjPlayer(b.dataset.pl)));
     if(!S.prop||R.flat)return;
@@ -7298,7 +7381,32 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   }
   /* accueil du joueur : « 📈 Ta carte a bougé » avec le mot des orgas, une semaine ou jusqu'au match suivant (le premier des deux) */
   const NM_SEEN="fut5v5:mot-orgas-vus";
-  function renderNoteMsg(id){
+  /* v65.4 : un seul encart « Ta carte a bougé » (remplace aussi l'ancien « Tes notes ont évolué ») :
+     toujours le détail de TOUT ce qui a bougé depuis la dernière fois (et la note générale si elle change), le mot des orgas s'il y en a un.
+     « J'ai vu » le replie en une ligne qu'on peut rouvrir ; il disparaît une semaine après, ou au match suivant. */
+  const V654_CB="fut5v5:carte-bougee";
+  function v654Carte(id){
+    const box=$("#meNoteMsg"), old=$("#meNews"); if(old){ old.hidden=true; old.innerHTML=""; } if(!box)return; box.hidden=true; box.innerHTML="";
+    const p=id&&byId(id); if(!p)return; const n=newsFor(p); if(!n||!n.changes.length){ try{ localStorage.removeItem(V654_CB); }catch(e){} return; }
+    const sig=JSON.stringify([p.id,n.changes,n.ovB]); let st=v65Get(V654_CB,null);
+    if(!st||st.sig!==sig){ st={sig,at:Date.now(),seen:false}; try{ localStorage.setItem(V654_CB,JSON.stringify(st)); }catch(e){} }
+    if(Date.now()-st.at>7*864e5||matches.some(m=>+m.date>st.at)){ saveSeen(p); try{ localStorage.removeItem(V654_CB); }catch(e){} return; }
+    let msg=null; if(p.hist) for(let k=p.hist.length-1;k>=0;k--){ const h=p.hist[k]; if(h.msg&&Date.now()-new Date(h.date)<=7*864e5&&!matches.some(m=>m.date>new Date(h.date))){ msg=h; break; } }
+    const up=n.changes.some(c=>c.b>c.a), dn=n.changes.some(c=>c.b<c.a), ic=up&&!dn?"📈":dn&&!up?"📉":"🔄";
+    const save=v=>{ st.seen=v; try{ localStorage.setItem(V654_CB,JSON.stringify(st)); }catch(e){} v654Carte(id); };
+    const ln=c=>c.code+" "+c.a+' → <b class="'+(c.b>c.a?"up":"dn")+'">'+c.b+'</b>';
+    if(st.seen){ box.innerHTML='<button type="button" class="nm-mini"><span>'+ic+' Ta carte a bougé · '+n.changes.map(ln).join(" · ")+'</span><span>Revoir ›</span></button>';
+      box.querySelector("button").addEventListener("click",()=>save(false)); box.hidden=false; return; }
+    const when=new Date(msg?msg.date:st.at);
+    box.innerHTML='<div class="nm-card"><div class="nm-k"><span>'+ic+' Ta carte a bougé</span><span>'+when.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+'</span></div>'+
+      '<ul class="v654-ch">'+n.changes.map(c=>'<li>'+arrowSVG(c.b>c.a?1:-1)+'<span class="k">'+c.code+'</span><span>'+c.a+' → <b class="'+(c.b>c.a?"up":"dn")+'">'+c.b+'</b></span></li>').join("")+
+      (n.ovA!==n.ovB?'<li class="ov">'+arrowSVG(n.ovB>n.ovA?1:-1)+'<span class="k">Note générale</span><span>'+n.ovA+' → <b class="'+(n.ovB>n.ovA?"up":"dn")+'">'+n.ovB+'</b></span></li>':'<li class="ov"><span class="k">Note générale</span><span>'+n.ovB+' (ne bouge pas)</span></li>')+'</ul>'+
+      (msg?'<p class="nm-q"></p><p class="nm-sig"></p>':'')+'<button type="button" class="nm-ok">👍 J\'ai vu</button></div>';
+    if(msg){ box.querySelector(".nm-q").textContent="« "+msg.msg+" »"; box.querySelector(".nm-sig").textContent="— "+(!msg.by||msg.by==="toi"?"Les orgas":/orga/i.test(msg.by)?msg.by:msg.by+", organisateur"); }
+    box.querySelector(".nm-ok").addEventListener("click",()=>save(true)); box.hidden=false;
+  }
+  function renderNoteMsg(id){ return v654Carte(id); }
+  function v654OldNoteMsg(id){
     const box=$("#meNoteMsg"); if(!box)return; const p=id&&byId(id); box.hidden=true; box.innerHTML=""; if(!p||!p.hist)return;
     let i=-1; for(let k=p.hist.length-1;k>=0;k--) if(p.hist[k].msg){ i=k; break; } if(i<0)return;
     const h=p.hist[i], at=new Date(h.date); if(Date.now()-at>7*86400000||matches.some(m=>m.date>at))return;
@@ -7503,7 +7611,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     /* compteur MVP : seulement les MVP déjà révélés sur ce téléphone (pas de spoil avant l'animation) */
     const mvpShown=s.mvp-matches.filter(m=>m.mvp===id&&inSeason(CUR_SEASON)(m)&&!mvpRevealed(m.id)).length;
     $("#meStats").innerHTML='<span><b>'+s.mp+'</b>match'+(s.mp>1?"s":"")+'</span><span>'+IC_BALL+'<b>'+s.g+'</b></span><span>'+IC_BOOT+'<b>'+s.a+'</b></span><span>'+IC_STAR+'<b>'+mvpShown+'</b></span>';
-    const n=newsFor(p), nb=$("#meNews");
+    const n=null, nb=$("#meNews");   /* v65.4 : remplacé par l'encart unique « Ta carte a bougé » (v654Carte) */
     if(!n){nb.hidden=true;return;}
     const esc=t=>String(t).replace(/</g,"&lt;");
     let h="";
@@ -7626,7 +7734,10 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(!busy){
       let local=null; try{local=JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch(e){}
       /* v59 : plusieurs matchs prévus. On garde le match qu'on avait ouvert s'il existe encore, sinon le dernier modifié */
-      PLANNED=plannedOf(data); const pick=PLANNED.find(x=>x.id===M.id)||data.planned||null;
+      PLANNED=plannedOf(data);
+      /* v65.4 : à l'ouverture de l'appli, la carte montre le match en cours, sinon le plus proche (avant : le dernier modifié) ; ensuite on garde celui qu'on a choisi avec les flèches */
+      const first=PLANNED.find(x=>x.start&&x.statut!=="termine")||PLANNED.slice().sort((a,b)=>new Date(a.date)-new Date(b.date))[0]||null;
+      const pick=(started?PLANNED.find(x=>x.id===M.id):null)||first||data.planned||null;
       const keepLocal=local&&(local.pending||local.draft)&&(!pick||PLANNED.some(x=>x.id===local.id)||(local.pending&&!matches.some(x=>x.id===local.id)));
       const src=keepLocal?local:(pick?plannedSrc(pick):null);
       if(src){
@@ -7737,11 +7848,26 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const L=v65Planned(), i=L.findIndex(p=>p.id===M.id), p=L[i+dir]; if(!p)return;
     if(M.pending||syncBusy){ toast("Enregistrement du match en cours… réessaie dans un instant."); return; }
     if(M.start){ toast("Un match est en cours : termine-le d'abord."); return; }
-    loadPlanned(p);
+    /* v65.4 : la carte glisse vers la gauche ou la droite */
+    const card=$("#nextCard"), parts=card?[...card.querySelectorAll(".v65-aff,#v654Dots,#nextMe,#v65Pronos,#v65Ia")]:[];
+    if(!parts.length||matchMedia("(prefers-reduced-motion: reduce)").matches){ loadPlanned(p); return; }
+    if(v65Go.busy)return; v65Go.busy=true;
+    parts.forEach(e=>{ e.style.transition="transform .17s ease-in,opacity .17s ease-in"; e.style.transform="translateX("+(-dir*46)+"px)"; e.style.opacity="0"; });
+    setTimeout(()=>{ loadPlanned(p);
+      const P=[...card.querySelectorAll(".v65-aff,#v654Dots,#nextMe,#v65Pronos,#v65Ia")];
+      P.forEach(e=>{ e.style.transition="none"; e.style.transform="translateX("+(dir*46)+"px)"; e.style.opacity="0"; });
+      void card.offsetWidth;
+      P.forEach(e=>{ e.style.transition="transform .24s cubic-bezier(.2,.8,.2,1),opacity .24s"; e.style.transform=""; e.style.opacity=""; });
+      setTimeout(()=>{ P.forEach(e=>{ e.style.transition=""; }); v65Go.busy=false; },260); },175);
   }
+  /* v65.4 : glisser le doigt sur la carte pour changer de match */
+  { const c=$("#nextCard"); let x0=null,y0=0;
+    c.addEventListener("touchstart",e=>{ if(e.touches.length!==1||v65Planned().length<2){ x0=null; return; } x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+    c.addEventListener("touchend",e=>{ if(x0==null)return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+      if(Math.abs(dx)>55&&Math.abs(dy)<40){ v65Go.swiped=Date.now(); v65Go(dx<0?1:-1); } },{passive:true}); }
   $("#v65Prev").addEventListener("click",e=>{ e.stopPropagation(); v65Go(-1); });
   $("#v65Nxt").addEventListener("click",e=>{ e.stopPropagation(); v65Go(1); });
-  $("#nextCard").addEventListener("click",e=>{ if(e.target.closest("button,.v65-pronos,.nlive,.v65-tip"))return; location.hash="match"; });
+  $("#nextCard").addEventListener("click",e=>{ if(e.target.closest("button,.v65-pronos,.nlive,.v65-tip"))return; if(v65Go.swiped&&Date.now()-v65Go.swiped<500)return; location.hash="match"; });
   /* --- cloche : « Score en direct » pour ce match (exception gardée par match) ou pour tous --- */
   const V65_BELL="fut5v5:v65-cloche";
   const v65BellOn=id=>{ const o=v65Get(V65_BELL,{}); return o[id]!=null?!!o[id]:!!pushPrefs().live; };
@@ -7786,9 +7912,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   }
   function v65Refresh(){ try{ renderNext(); }catch(e){} try{ if(location.hash==="#match")v65MatchPage(); }catch(e){} try{ if(location.hash==="#pronos")v65RenderPronos(); }catch(e){} try{ v65Nav(); }catch(e){} }
 
-  /* --- forme à la rédac : moyenne des notes avant le match --- */
-  function v65Form(pid,before){ const v=[]; rdList().forEach(r=>{ const x=r.pl&&r.pl[pid]; if(!x)return; const mm=matches.find(z=>z.id===r.id); if(before&&mm&&mm.date>=before)return; v.push(+x.n); });
-    return {n:v.length,avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}; }
+  /* --- v65.4 : LA forme du moment (une seule règle partout : compo, moyenne d'équipe, Stat IA, joueurs vedettes, Admin › Formes du moment)
+     = moyenne des notes de la rédac de ses 3 derniers matchs, pris parmi les 6 derniers matchs joués de la saison (avant la date) ; sinon pas de forme. --- */
+  function v654Rd(before){ before=before||new Date(); const ss=seasonStart(before);
+    return rdList().map(r=>({r,m:matches.find(z=>z.id===r.id)})).filter(x=>x.m&&!x.m.essai&&x.m.date<before&&seasonStart(x.m.date)===ss).sort((a,b)=>a.m.date-b.m.date); }
+  const v654N=(L,pid)=>L.filter(x=>x.r.pl&&x.r.pl[pid]&&x.r.pl[pid].n!=null).map(x=>+x.r.pl[pid].n);
+  const v654Mean=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+  function v65Form(pid,before){ const v=v654N(v654Rd(before).slice(-6),pid).slice(-3); return {n:v.length,avg:v.length>=3?v654Mean(v):null,last:v}; }
   const v65Side=(m,s)=>roster.filter(p=>m.present.includes(p.id)&&m.team[p.id]===s);
   const v65Avg=a=>{ const v=a.filter(x=>x!=null); return v.length?v.reduce((x,y)=>x+y,0)/v.length:null; };
   /* --- Stat IA : calcul de l'appli (note des cartes, forme à la rédac, gardiens) --- */
@@ -7813,7 +7943,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const lead=(v,a)=>Math.abs(v)<.05?"égalité":(v>0?"BLANC":"COULEURS")+" +"+v65F1(Math.abs(v))+(a||"");
     const mx=Math.max(o.b,o.n,o.r), op=(ic,v)=>'<span class="v65-op done'+(v===mx?" top":"")+'"><i style="width:'+v+'%"></i>'+ic+'<span>'+v+' %</span></span>';
     box.innerHTML='<span class="k">🤖 Stat IA<button type="button" class="v65-inf" aria-label="Comment c\'est calculé">i</button></span><div class="v65-ops" style="--n:3">'+op(JSY_W,o.b)+op(V65_X,o.n)+op(JSY_R,o.r)+'</div>'+
-      (v65Ia.tip?v65IaTip(o):'');
+      (v654Before(m)?'<p class="v654-prov">Provisoire : la forme des joueurs bougera après le match du '+v65E(v654Low(v65Day(parseDate(v654Before(m).date))))+'</p>':'')+(v65Ia.tip?v65IaTip(o):'');
     box.querySelector(".v65-inf").addEventListener("click",e=>{ e.stopPropagation(); v65Ia.tip=!v65Ia.tip; v65Refresh(); });
   }
 
@@ -7842,9 +7972,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     v65Pronos($("#v65MPronos"),made?m:null,{closed:!!M.start}); v65Ia($("#v65MIa"),made&&!M.start?m:null);
     v65Stars($("#v65Stars"),made?m:null);
     if(made){ const th=s=>{ const L=v65Side(m,s), f=v65Avg(L.map(p=>v65Form(p.id,m.date).avg)), open=!!(v65MatchPage.tip||{})[s];
-        return (s==="rouge"?JSY_R:JSY_W)+'<span class="nm">'+(s==="rouge"?"COULEURS":"BLANC")+'</span><span class="nt"><i style="background:'+v65Col(f)+'"></i>'+v65F1(f)+'<small>/10</small></span><button type="button" class="v65-inf" data-th="'+s+'" aria-label="Explication de la note">i</button>'; };
+        return (s==="rouge"?JSY_R:JSY_W)+'<span class="nm">'+(s==="rouge"?"COULEURS":"BLANC")+(v654Before(m)?' <small class="v654-pv">provisoire</small>':'')+'</span><span class="nt"><i style="background:'+v65Col(f)+'"></i>'+v65F1(f)+'<small>/10</small></span><button type="button" class="v65-inf" data-th="'+s+'" aria-label="Explication de la note">i</button>'; };
       ["rouge","blanc"].forEach(s=>{ const el=$(s==="rouge"?"#v65THr":"#v65THb"); el.innerHTML=th(s);
-        const tip=(v65MatchPage.tip||{})[s]?'<p class="v65-th-tip">Moyenne des notes de la rédac des joueurs de l\'équipe, avant ce match (ceux qui ont déjà eu au moins une rédac). Vert : 7 et plus (encensé) · orange : 5 à 6,9 (mi-figue) · rouge : moins de 5 (chambré).</p>':'';
+        const tip=(v65MatchPage.tip||{})[s]?'<p class="v65-th-tip">Moyenne de la forme du moment des joueurs de l\'équipe : pour chacun, ses notes de la rédac sur ses 3 derniers matchs (pris dans les 6 derniers matchs joués de la saison). « – » : pas assez de matchs récents. Vert : 7 et plus (encensé) · orange : 5 à 6,9 (mi-figue) · rouge : moins de 5 (chambré).</p>':'';
         el.insertAdjacentHTML(s==="rouge"?"afterend":"beforebegin",""); const old=el.parentNode.querySelector('.v65-th-tip[data-s="'+s+'"]'); if(old)old.remove();
         if(tip){ el.insertAdjacentHTML("afterend",tip.replace('<p class="v65-th-tip"','<p class="v65-th-tip" data-s="'+s+'"')); }
         el.querySelector("[data-th]").addEventListener("click",()=>{ const T=v65MatchPage.tip||(v65MatchPage.tip={}); T[s]=!T[s]; v65MatchPage(); }); }); }
@@ -7860,18 +7990,24 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       '<small>Moyennes de chaque équipe · GAR : le meilleur gardien de l\'équipe</small>'; }
   /* joueurs vedettes (v66) : le duel du match = le plus en forme de chaque équipe, GARDIEN COMPRIS.
      Forme = moyenne de la rédac sur ses 3 derniers matchs de la saison (avant ce match) ; moins de 3 → note de la carte. */
-  function v65Form3(pid,before){ const ss=seasonStart(before||new Date()), v=[];
-    rdList().forEach(r=>{ const x=r.pl&&r.pl[pid]; if(!x||x.n==null)return; const mm=matches.find(z=>z.id===r.id); if(!mm||mm.date>=before||seasonStart(mm.date)!==ss)return; v.push([mm.date,+x.n]); });
-    v.sort((a,b)=>a[0]-b[0]); const l=v.slice(-3).map(x=>x[1]); return {n:l.length,avg:l.length>=3?l.reduce((a,b)=>a+b,0)/3:null,last:l}; }
+  const v65Form3=(pid,before)=>v65Form(pid,before);
+  /* v65.4 : seul le prochain match a ses joueurs vedettes ; les suivants attendent le match d'avant */
+  const v654Low=t=>String(t).charAt(0).toLowerCase()+String(t).slice(1);
+  function v654Before(m){ const L=v65Planned().filter(p=>!p.essai); const i=L.findIndex(p=>p.id===m.id); return i>0?L[i-1]:null; }
+  const V654_WAIT=[["🔒","Les vedettes sont encore au vestiaire.","La rédac attend le match du {d} pour savoir qui est chaud. Reviens après !"],
+    ["🌡️","Thermomètre en panne.","Impossible de prendre la température avant le match du {d} : patience, ça chauffe."],
+    ["🔮","Même la boule de cristal refuse.","Les formes changent au match du {d} : on te dit tout juste après."]];
   function v65Stars(box,m){
     if(!box)return; if(!m){ box.innerHTML=""; return; }
+    { const pv=v654Before(m); if(pv){ const d=v654Low(v65Day(parseDate(pv.date))), w=V654_WAIT[(String(m.id).charCodeAt(String(m.id).length-1)||0)%V654_WAIT.length];
+      box.innerHTML='<p class="v65-sec">⭐ Joueurs vedettes</p><div class="v654-wait"><span class="v654-ic" aria-hidden="true">'+w[0]+'</span><b>'+w[1]+'</b><p>'+w[2].replace("{d}",v65E(d))+'</p><div class="v654-ghost" aria-hidden="true"><i></i><span>?</span><i></i></div></div>'; return; } }
     const gkOf=s=>(m.layout||{})[(s==="rouge"?"r":"b")+"-gk"];
     const pick=s=>{ const g=gkOf(s), L=v65Side(m,s).map(p=>({p,f:v65Form3(p.id,m.date),gk:p.id===g})); if(!L.length)return null;
       const ok=L.filter(x=>x.f.n>=3).sort((a,b)=>b.f.avg-a.f.avg||avgStats(b.p)-avgStats(a.p)); return (ok[0]||L.sort((a,b)=>avgStats(b.p)-avgStats(a.p))[0]); };
     const a=pick("blanc"), b=pick("rouge"); if(!a||!b){ box.innerHTML=""; return; }
     const kind=a.gk&&b.gk?"Duel de gardiens":(a.gk||b.gk)?"Le joueur face au gardien":"Le duel du match";
     box.innerHTML='<p class="v65-sec">⭐ Joueurs vedettes</p><div class="v65-stars"><p class="v66-kind">'+kind+'</p><div class="v65-fp"><div><div class="v66-cw"><canvas></canvas></div><b></b><small></small></div><span class="v65-vs">Vs</span><div><div class="v66-cw"><canvas></canvas></div><b></b><small></small></div></div><div class="v65-rad"></div>'+
-      '<p class="v66-how">Le plus en forme de chaque équipe, gardien compris : moyenne de la rédac sur ses 3 derniers matchs de la saison (sinon, la meilleure carte).</p></div>';
+      '<p class="v66-how">Le plus en forme de chaque équipe, gardien compris : moyenne de la rédac sur ses 3 derniers matchs, pris dans les 6 derniers joués (sinon, la meilleure carte).</p></div>';
     const cols=box.querySelectorAll(".v65-fp>div");
     [a,b].forEach((x,i)=>{ drawCard(cols[i].querySelector("canvas"),x.p,.42); cols[i].querySelector("b").textContent=(x.gk?"🧤 ":"")+x.p.name;
       if(x.gk)cols[i].querySelector(".v66-cw").insertAdjacentHTML("beforeend",'<span class="v66-gl" title="Au goal">🧤</span>');
@@ -8069,10 +8205,57 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const aff=document.querySelector("#rgAff .rg-body")||document.querySelector("#rgAff"); if(aff)aff.appendChild(row);
     const sw=row.querySelector("input"); sw.checked=v65FxOn(); sw.addEventListener("change",()=>{ try{ localStorage.setItem(V65_FX,sw.checked?"1":"0"); }catch(e){} if(sw.checked)v65Ctx(); }); }
   /* ================= v65 (3) : pages Admin dédiées (avec retour), chargement ================= */
-  const V65_AP={ajust:"Ajustements","adm-pond":"Pondération des stats","adm-evt":"Événements","adm-themes":"Thèmes de saison","adm-id":"Joueurs identifiés"};
+  const V65_AP={ajust:"Ajustements","adm-pond":"Pondération des stats","adm-evt":"Événements","adm-themes":"Thèmes de saison","adm-formes":"Formes du moment","adm-id":"Joueurs identifiés"};
   const V65_APBOX={"adm-pond":"balBox","adm-evt":"evBox","adm-themes":"seasonBox","adm-id":"idBox"};
-  function v65AdminPage(r){ const B=$("#apBody"), park=$("#v65Park"); $("#apTitle").textContent=V65_AP[r]||""; v65TitleIcon("adminPage",{ajust:"scale","adm-pond":"sliders","adm-evt":"star","adm-themes":"palette","adm-essai":"flask","adm-id":"user"}[r]||"gear");
+  /* v65.4 : Admin › Formes du moment : classement des formes à la rédac (forme officielle, 6 derniers, bimestre, saison) */
+  let V654_SORT="f";
+  function v654Formes(B){
+    const now=new Date(), all=v654Rd(new Date(now.getTime()+864e5)), last6=all.slice(-6), bk=hofKey(now), bim=all.filter(x=>hofKey(x.m.date)===bk);
+    const ids=new Set(); all.forEach(x=>Object.keys(x.r.pl||{}).forEach(k=>ids.add(k)));
+    const col=(v,k)=>({v:v654Mean(v),n:v.length,ok:v.length>=k});
+    const rows=[...ids].map(id=>{ const p=byId(id); if(!p)return null; const f=v65Form(id,new Date(now.getTime()+864e5));
+      return {p,f:{v:f.avg,n:f.n,ok:f.avg!=null},s6:col(v654N(last6,id),3),bi:col(v654N(bim,id),3),sa:col(v654N(all,id),3)}; }).filter(Boolean);
+    const key=V654_SORT; rows.sort((a,b)=>(b[key].ok-a[key].ok)||((b[key].v==null?-1:b[key].v)-(a[key].v==null?-1:a[key].v))||((b.f.v||0)-(a.f.v||0)));
+    const okN=rows.filter(r=>r.f.ok).length;
+    const cell=(c,r,k)=>'<td class="'+(c.ok?"":"lo")+'"><button type="button" class="pil" data-fp="'+v65E(r.p.id)+'" data-fk="'+k+'" style="background:'+(c.ok?v65Col(c.v):"transparent")+'"'+(c.n?'':' disabled')+'>'+v65F1(c.v)+'</button><small>'+c.n+'</small></td>';
+    const trend=r=>{ if(!r.f.ok||!r.sa.ok)return ""; const d=r.f.v-r.sa.v; return d>=.75?'<em class="up" title="Bien au-dessus de sa saison">▲</em>':d<=-.75?'<em class="dn" title="En dessous de sa saison">▼</em>':""; };
+    let rank=0,prev=null,i=0;
+    const body=rows.map(r=>{ i++; const v=r[key].ok?r[key].v:null; if(v==null){ rank="–"; } else if(v!==prev){ rank=i; prev=v; }
+      const fire=key==="f"&&r.f.ok&&typeof rank==="number"&&rank<=3?" 🔥":key==="f"&&r.f.ok&&okN>5&&rows.filter(x=>x.f.ok).indexOf(r)>=okN-2?" 🧊":"";
+      return '<tr><td class="rk">'+rank+'</td><td class="nm"><button type="button" data-go="p-'+v65E(r.p.id)+'">'+v65E(r.p.name)+'</button>'+fire+trend(r)+'</td>'+cell(r.f,r,"f")+cell(r.s6,r,"s6")+cell(r.bi,r,"bi")+cell(r.sa,r,"sa")+'</tr>'; }).join("");
+    const th=(k,l,t)=>'<th><button type="button" data-fs="'+k+'" class="'+(key===k?"on":"")+'" title="'+t+'">'+l+'</button></th>';
+    B.innerHTML='<p class="rg-status v65-apsub">Les notes de la rédac, saison en cours ('+all.length+' match'+(all.length>1?"s":"")+'). Touche un titre pour trier, une note pour voir ses matchs, un nom pour ouvrir sa fiche.</p>'+
+      '<div class="v654-fm"><table><thead><tr><th>#</th><th class="nm">Joueur</th>'+th("f","Forme","Ses 3 derniers matchs (dans les 6 derniers)")+th("s6","6 der.","Ses matchs parmi les 6 derniers joués")+th("bi",hofLabel(bk).replace(/ \d{4}$/,""),"Ses matchs du bimestre en cours")+th("sa","Saison","Tous ses matchs de la saison")+'</tr></thead><tbody>'+(body||'<tr><td colspan="6" class="lo">Pas encore de rédac cette saison.</td></tr>')+'</tbody></table>'+
+      '<p class="v654-leg"><b>Forme</b> : moyenne de ses <b>3 derniers matchs</b>, pris dans les 6 derniers matchs joués. C\'est elle qui compte pour les joueurs vedettes, les notes sur la compo et la Stat IA. <b>6 der.</b> : ses matchs parmi les 6 derniers joués. <b>'+v65E(hofLabel(bk))+'</b> : ses matchs du bimestre en cours, comme le Hall of Fame. <b>Saison</b> : tous ses matchs depuis septembre. Petit chiffre : nombre de matchs. Grisé : moins de 3 matchs. ▲ / ▼ : forme bien au-dessus / en dessous de sa saison (0,75 point ou plus). 🔥 : le top 3 de la forme, 🧊 : les 2 derniers.</p></div>';
+    B.querySelectorAll("[data-fs]").forEach(b=>b.addEventListener("click",()=>{ V654_SORT=b.dataset.fs; v654Formes(B); }));
+    B.querySelectorAll("[data-fp]").forEach(b=>b.addEventListener("click",()=>v654FormeSheet(b.dataset.fp,b.dataset.fk))); }
+  /* la fenêtre d'une note des Formes du moment : ses matchs (du plus récent au plus ancien), sa note de la rédac, ses badges, ses stats */
+  function v654FormeSheet(pid,k){
+    const p=byId(pid); if(!p)return; const now=new Date(), all=v654Rd(new Date(now.getTime()+864e5)), bk=hofKey(now);
+    let L=k==="f"?all.slice(-6):k==="s6"?all.slice(-6):k==="bi"?all.filter(x=>hofKey(x.m.date)===bk):all;
+    L=L.filter(x=>x.r.pl&&x.r.pl[pid]&&x.r.pl[pid].n!=null); if(k==="f")L=L.slice(-3); L=L.slice().reverse();
+    const lab={f:"Forme du moment · ses 3 derniers matchs",s6:"Ses matchs parmi les 6 derniers joués",bi:"Bimestre "+hofLabel(bk),sa:"Saison "+seasonLabel(seasonStart(now))}[k];
+    const avg=v654Mean(L.map(x=>+x.r.pl[pid].n));
+    let G=0,A=0,W=0,D=0,Lo=0;
+    const rows=L.map(x=>{ const m=x.m, rd=x.r.pl[pid], sd=m.team[pid]==="rouge"?"rouge":"blanc", me=sc(m,sd), op=sc(m,sd==="rouge"?"blanc":"rouge");
+      const g=m.goals.filter(z=>z.pid===pid&&!z.own).length, a=m.goals.filter(z=>z.ast===pid).length, csc=m.goals.filter(z=>z.pid===pid&&z.own).length;
+      G+=g; A+=a; if(me>op)W++; else if(me===op)D++; else Lo++;
+      let gk=""; try{ const K=keeperMatch(m), o=K&&K.by[pid]; if(o&&o.min>=5)gk='<span>🧤 '+Math.round(o.min)+' min'+(o.sv!=null?' · '+(o.sv>0?"+":"")+(Math.round(o.sv*10)/10).toString().replace(".",",")+' évité'+(Math.abs(o.sv)>=2?"s":""):"")+'</span>'; }catch(e){}
+      const res=me>op?"V":me===op?"N":"D";
+      return '<button type="button" class="v654-fmr" data-rd="'+v65E(m.id)+'"><div class="t"><span class="d">'+v65E((t=>t.charAt(0).toUpperCase()+t.slice(1))(m.date.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})))+'</span>'+
+        '<span class="r '+res+'">'+res+' '+me+'–'+op+'</span>'+(sd==="rouge"?JSY_R:JSY_W)+'<span class="n" style="background:'+v65Col(+rd.n)+'">'+rdFmt(+rd.n)+'</span></div>'+
+        '<div class="s">'+(g?'<span>⚽ '+g+'</span>':'')+(a?'<span>🅰️ '+a+'</span>':'')+(csc?'<span>🙈 CSC</span>':'')+gk+(m.mvp===pid?'<span>⭐ MVP</span>':'')+((Array.isArray(m.patron)&&m.patron.indexOf(pid)>=0)?'<span>🛡️ Patron</span>':'')+(!g&&!a&&!csc&&!gk&&m.mvp!==pid?'<span class="z">Pas de but ni de passe</span>':'')+'</div>'+
+        ((rd.b||[]).filter(b=>RD_B[b]).length?'<div class="b">'+(rd.b||[]).filter(b=>RD_B[b]).map(b=>'<span>'+RD_B[b][0]+' '+v65E(RD_B[b][1])+'</span>').join("")+'</div>':'')+
+        (rd.v?'<p class="v"></p>':'')+'</button>'; });
+    openSheet("📰 "+p.name,lab,body=>{ const w=document.createElement("div"); w.className="v654-fms"; body.appendChild(w);
+      w.innerHTML='<div class="v654-fmh"><div><b style="color:'+v65Col(avg)+'">'+v65F1(avg)+'</b><small>moyenne · '+L.length+' match'+(L.length>1?"s":"")+'</small></div><div><b>'+W+'-'+D+'-'+Lo+'</b><small>V-N-D</small></div><div><b>'+G+'</b><small>buts</small></div><div><b>'+A+'</b><small>passes</small></div></div>'+
+        (L.length?rows.join(""):'<p class="rg-status">Pas de match pour cette colonne.</p>')+'<p class="rg-status" style="margin-top:8px">Du plus récent au plus ancien. Touche un match pour lire sa rédac.</p>';
+      w.querySelectorAll(".v654-fmr").forEach((b,i)=>{ const v=b.querySelector(".v"); if(v)v.textContent="« "+L[i].r.pl[pid].v+" »";
+        b.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>{ location.hash="redac-"+b.dataset.rd; }); }); }); },{nav:true});
+  }
+  function v65AdminPage(r){ const B=$("#apBody"), park=$("#v65Park"); $("#apTitle").textContent=V65_AP[r]||""; v65TitleIcon("adminPage",{ajust:"scale","adm-pond":"sliders","adm-evt":"star","adm-themes":"palette","adm-essai":"flask","adm-formes":"star","adm-id":"user"}[r]||"gear");
     [...B.children].forEach(c=>{ if(c.classList.contains("pcardbox"))park.appendChild(c); }); B.innerHTML="";
+    if(r==="adm-formes"){ v654Formes(B); return; }
     if(r==="ajust"){ const p=document.createElement("p"); p.className="rg-status v65-apsub"; p.textContent="D'après les 3 derniers matchs de chaque joueur. Rien ne change sans votre accord."; B.appendChild(p);
       if(!V65_ADJ){ openAdjust(); return; } V65_ADJ(B); return; }
     const box=document.getElementById(V65_APBOX[r]); if(box){ B.appendChild(box); try{ renderReglages(); }catch(e){} } }
@@ -8302,6 +8485,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v65.4","7 déc. 2026","🔥","Une seule « forme du moment » partout (compo, moyenne d'équipe, Stat IA, joueurs vedettes) : ses 3 derniers matchs parmi les 6 derniers joués. Nouvelle page Admin › 🔥 Formes du moment (forme, 6 derniers, bimestre, saison). Joueurs vedettes seulement pour le prochain match. Flèches entre les matchs bien visibles, avec la carte qui glisse (et on peut glisser au doigt). Un seul encart « Ta carte a bougé » avec tout le détail. Trophées › Badges : « Tous les badges » (qui les a, et combien). Formes du moment : toucher une note montre les matchs (rédac, stats, badges). Admin › Événements et Thèmes refaits, plus compacts. Ajustements : indice DEF avec les titres de 🛡️ patron."],
     ["v65.3","7 déc. 2026","📱","iPhone : les cartes sont de nouveau bien placées sur le terrain de la compo (elles étaient décalées vers la droite et vers le bas)."],
     ["v65.2","7 déc. 2026","🧹","Le match d'essai est retiré de l'appli (plus de tuile dans Admin). L'encart de la compo envoyée passe sur 2 lignes : « ✅ Compo envoyée aux joueurs », puis le jour, l'heure et l'orga."],
     ["v65.1","4 déc. 2026","⭐","Joueurs vedettes : le plus en forme de chaque équipe sur ses 3 derniers matchs de la saison, gardien compris (🧤, duel de gardiens possible). iPhone : la barre d'onglets reste bien en bas sur les pages courtes (Trophées, Pronos). Montre v1.8 : pause en double toucher sur le chrono, et vibration toutes les 5 s tant que le match est en pause."],
@@ -8376,14 +8560,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       ["role","🧢","Le brassard d'orga","Ce que tu peux faire de plus qu'un joueur",
         '<p class="cn-rd">« Le brassard ne fait pas le capitaine, mais il donne accès aux boutons. » La rédac</p>'+
         '<ul><li>Créer et modifier les cartes, valider les photos proposées par les joueurs.</li><li>Organiser un match, saisir le Live, désigner le MVP.</li><li>Régler la pondération, la durée du vote, les dates et heures des thèmes.</li><li>Voir qui a fait « C\'est moi » et relancer les retardataires sur WhatsApp.</li></ul>'+
-        "<p><b>Depuis la v65</b>, tout ça est dans l'onglet <b>Admin</b> de la barre du bas (visible des orgas seulement, avec le nombre d'ajustements à revoir) : une tuile par sujet, chacune sa page (Créer ou modifier une carte, Ajustements suggérés, Pondération, Événements, Thèmes de saison, Joueurs identifiés, ce carnet). Les Réglages ne gardent que l'Affichage et les Notifications, pour tout le monde.</p>"+
+        "<p><b>Depuis la v65</b>, tout ça est dans l'onglet <b>Admin</b> de la barre du bas (visible des orgas seulement, avec le nombre d'ajustements à revoir) : une tuile par sujet, chacune sa page (Créer ou modifier une carte, Ajustements suggérés, 🔥 Formes du moment, Pondération, Événements, Thèmes de saison, Joueurs identifiés, ce carnet). Les Réglages ne gardent que l'Affichage et les Notifications, pour tout le monde.</p>"+
         "<p>Ton code d'orga est dans l'onglet Admins du Google Sheet. Il se tape une seule fois (bouton « Organisateur » de l'accueil).</p>"],
       ["match","📋","Monter un match","Convocation, brouillon, rappels",
         "<p>Touche la carte « Prochain match » : la page du match a un onglet <b>🛠️ Préparation</b> réservé aux orgas (le match, l'équilibrage, la compo, prévenir l'équipe), puis Détail et Compo comme les joueurs.</p>"+
         "<ol><li>Date, heure, joueurs présents.</li><li>« Faire les équipes » : l'appli équilibre toute seule. <b>Nouvelle proposition</b> pour en tirer une autre, <b>Permuter</b> (⇄) pour échanger les maillots.</li><li>Appui long pour glisser une carte, simple toucher pour ouvrir la fiche.</li><li>« Prévenir les joueurs » : chacun reçoit son équipe (et « les pronos sont ouverts »).</li><li>Après envoi, tout changement reste en <b>brouillon</b> sur ton téléphone : un avertissement orange s'affiche sous les boutons, les joueurs voient encore l'ancienne compo. « Prévenir à nouveau les joueurs » montre le récap des changements puis envoie.</li></ol>"+
         "<p><b>↺ Réinitialiser</b> : compo déjà envoyée → retour à la compo envoyée (même après une Nouvelle proposition) ; pas encore envoyée → retour à la dernière proposition générée. Les déplacements et Permuter ne changent pas ce point de départ.</p>"+
         "<p>À la validation, seuls les concernés sont prévenus : transfert, ajout, retrait, ou « Mercato dans ton vestiaire ». L'encart « ✅ Compo envoyée aux joueurs » donne en dessous le jour, l'heure et l'orga du dernier envoi.</p>"+
-        "<p><b>⭐ Joueurs vedettes</b> (onglet Détail de la page du match) : le duel du match = le joueur <b>le plus en forme de chaque équipe, gardien compris</b>. La forme = la moyenne de ses notes de la rédac sur ses <b>3 derniers matchs de la saison</b> (avant ce match). Moins de 3 matchs dans la saison : on prend la note de sa carte. Égalité : la meilleure carte. Ça donne « Le duel du match », « Le joueur face au gardien » ou « Duel de gardiens » ; le gardien a un 🧤 sur sa carte et devant son nom, et le radar ajoute alors la stat GAR.</p>"+
+        "<p><b>📰 La forme du moment</b> (v65.4, une seule règle partout) : la moyenne des notes de la rédac de ses <b>3 derniers matchs</b>, pris parmi les <b>6 derniers matchs joués de la saison</b>. Pas 3 matchs dans ces 6 : pas de forme (« – »). Elle sert aux pastilles sur la compo, à la moyenne de chaque équipe, à la Stat IA et aux joueurs vedettes. Le classement complet est dans Admin › 🔥 Formes du moment (avec aussi les 6 derniers, le bimestre et la saison).</p>"+
+        "<p><b>⭐ Joueurs vedettes</b> (onglet Détail de la page du match) : le joueur <b>le plus en forme de chaque équipe, gardien compris</b> (égalité : la meilleure carte ; personne avec une forme : la meilleure carte). Ça donne « Le duel du match », « Le joueur face au gardien » ou « Duel de gardiens » ; le gardien a un 🧤 et le radar ajoute la stat GAR. <b>Seulement pour le prochain match</b> : pour les suivants, un encart d'attente, puisque le match d'avant va changer les formes. Leurs notes de compo et leur Stat IA sont marquées « provisoire ».</p>"+
         "<p><b>📲 Compo sur WhatsApp</b> : si des joueurs ont déjà des notes de la rédac, l'appli demande « avec ou sans les notes ». Avec : la moyenne de chacun à la rédac sur sa carte, et un encart qui l'explique (avec la moyenne de chaque équipe).</p>"+
         '<div class="cn-k"><span>⏰ Rappel <b>J-1</b></span><span>🔥 Rappel <b>H-2</b></span><span>⚠️ Alerte orga si personne n\'est convoqué la veille</span></div>'],
       ["note","🧮","La note générale","Comment on passe de 7 stats à un chiffre",
@@ -8482,7 +8667,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<li>Le barème GAR est provisoire : il sera recalé quand on aura assez de vrais matchs avec la pastille 🧤.</li></ul>"+
         "<p><b>🔍 Le comparatif saison</b> (2e onglet des Ajustements suggérés) regarde toute la saison et compare les joueurs <b>entre eux</b>.</p><ul>"+
         "<li><b>Qui</b> : tous les joueurs avec au moins 3 matchs dans la saison (pas de top 10).</li>"+
-        "<li><b>Quelles stats</b> : TIR (buts / match), PAS (passes déc. / match), GAR (buts évités / match, 15 min au goal ou plus), DEF (buts encaissés par son équipe comparés à la moyenne du match : indicateur d'équipe, à lire avec du recul ; c'est en fait la moitié du +/− de son équipe, donc il mesure surtout le résultat, pas la défense du joueur). À titre indicatif, sans proposition : TEC (buts sans passeur / match) et Global (+/− de son équipe / match comparé à la note générale). PHY et CAR : pas de mesure possible.</li>"+
+        "<li><b>Quelles stats</b> : TIR (buts / match), PAS (passes déc. / match), GAR (buts évités / match, 15 min au goal ou plus), DEF (v65.4 : indice défense = buts encaissés par son équipe comparés à la moyenne du match, + 2 points par titre de 🛡️ patron de la défense ; à lire avec du recul, propositions à partir de 5 points d'écart et ±2 au plus ; tant que l'indice ne va pas avec les notes DEF du groupe, pas de proposition, un encadré l'explique). À titre indicatif, sans proposition : TEC (buts sans passeur / match) et Global (+/− de son équipe / match comparé à la note générale). PHY et CAR : pas de mesure possible.</li>"+
         "<li><b>Note attendue</b> : la note que donnerait le ratio du joueur d'après la grille du groupe (droite note ↔ ratio). Les ratios sont lissés vers la moyenne du groupe quand il y a peu de matchs, pour qu'un gros soir isolé ne fausse pas tout.</li>"+
         "<li><b>Surligné</b> à 3 points d'écart ou plus (5 pour DEF), vert = sous-noté, rouge = sur-noté, avec une <b>proposition argumentée</b> : vers la note attendue (±4 au maximum, ±2 pour DEF), 2 joueurs comparables cités, et une confiance (à confirmer : 3 matchs ; moyenne : 4 ; solide : 5 et plus).</li>"+
         "<li><b>Pas de lien clair</b> entre une note et son ratio dans le groupe (les meilleurs ratios n'ont pas les meilleures notes) : pas de note attendue, l'appli ne propose rien sur cette stat.</li><li><b>Rien ne change tout seul</b> : « Ajuster et prévenir » ouvre la fenêtre ci-dessous.</li></ul>"+
@@ -8490,7 +8675,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<li>chaque note changée a un sélecteur <b>− / +</b> : la proposition de l'appli n'est qu'une valeur par défaut ;</li>"+
         "<li>des <b>arguments tirés de ses stats</b> (ratio, rang dans le groupe, joueur comparable, note attendue, 3 derniers matchs) et deux phrases neutres, à cocher ;</li>"+
         "<li>le <b>message se rédige tout seul</b> et suit les chiffres ; vous pouvez le réécrire (si vous l'avez retouché, l'appli propose de le mettre à jour sans l'écraser) ;</li>"+
-        "<li><b>Valider et envoyer</b> : la carte change, le joueur reçoit la notif « Mes notes » avec le message, et un encart « Ta carte a bougé » sur son accueil (« J'ai vu » le replie, un toucher le rouvre) pendant une semaine ou jusqu'au match suivant, le premier des deux. <b>Sans message</b> : comme avant.</li></ul>"],
+        "<li><b>Valider et envoyer</b> : la carte change, le joueur reçoit la notif « Mes notes » avec le message, et un encart « Ta carte a bougé » sur son accueil (v65.4 : le seul encart, avec toujours le détail de chaque stat qui a bougé et la note générale, plus votre message ; « J'ai vu » le replie, un toucher le rouvre) pendant une semaine ou jusqu'au match suivant, le premier des deux. Il s'affiche aussi pour un changement sans message. <b>Sans message</b> : comme avant.</li></ul>"],
       ["redac","📰","La rédac du match","Notes sur 10, badges, vannes",
         '<p class="cn-rd">« Elle vous a vus jouer. Elle va tout balancer. » La rédac</p>'+
         "<p><b>Sur la compo</b> (v65) : avant un match, chaque carte porte la moyenne du joueur à la rédac ; une fois la rédac sortie, l'onglet Compo du match joué montre la note de la rédac de ce match sur chaque carte. Le compte rendu WhatsApp d'un match joué peut alors partir avec ou sans les notes. Une même phrase ne sort jamais pour deux joueurs du même match (v64.1).</p>"+
@@ -8531,7 +8716,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         table(["Question","Points si c'est juste"],[["Qui va gagner ? (BLANC ou COULEURS)","4 × (100 % − % de la Stat IA pour ce choix)"],["Qui va gagner ? (nul)","4 (2 points × 2 : c'est rare)"],["Plus ou moins de 25 buts ?","2"],["Qui marquera en premier ?","2"]])+
         '<p class="cn-f">Exemple : l\'IA donne BLANC à 60 % → choisir BLANC rapporte 4 × 40 % = 1,6 pt ; choisir COULEURS (31 %) rapporte 4 × 69 % = 2,76 pts ; 50 / 50 → 2 pts</p>'+
         "<p>Plus l'IA voyait ton équipe perdre, plus ton prono rapporte s'il passe. Mauvaise réponse : 0, jamais de points en moins. Un match rapporte au plus un peu moins de 8 points.</p>"+
-        "<p><b>La Stat IA</b> : on part de 50 / 50 avec 9 % de nul. Avantage = 0,35 × écart de note moyenne des cartes + 0,45 × écart de forme à la rédac (moyenne des notes avant le match, 5,5 si pas de rédac) + 0,04 × écart de note GAR des gardiens de la compo. L'avantage est transformé en pourcentage (courbe en S) : 0 → 45,5 % chacun, +2 → environ 80 %. Les pourcentages comptés pour les points sont ceux d'avant le match.</p>"+
+        "<p><b>La Stat IA</b> : on part de 50 / 50 avec 9 % de nul. Avantage = 0,35 × écart de note moyenne des cartes + 0,45 × écart de forme du moment (moyenne de la forme des joueurs de l'équipe : leurs 3 derniers matchs, 5,5 si personne n'a de forme) + 0,04 × écart de note GAR des gardiens de la compo. L'avantage est transformé en pourcentage (courbe en S) : 0 → 45,5 % chacun, +2 → environ 80 %. Les pourcentages comptés pour les points sont ceux d'avant le match.</p>"+
         "<p><b>Le classement</b> : seuls ceux qui ont voté au moins une fois. Total des points, moyenne par match pronostiqué, pire et meilleur match. Égalité de points = même place (ex æquo). Touche un joueur pour voir tous ses pronos, réponse par réponse.</p>"+
         "<p><b>Les votes</b> sont enregistrés dans l'onglet « Pronos » du Google Sheet, avec les % de la Stat IA au moment du vote (ils ne bougent plus ensuite, même si la compo change). Fermés au coup d'envoi par le serveur.</p>"+
         "<p><b>Les notifs</b> (interrupteur « 🔮 Pronos ») : ouverture avec la convocation, rappel environ 3 h avant le coup d'envoi si tu n'as pas tout voté, et tes points + ta place dans la notif de la rédac.</p>"+
@@ -8609,6 +8794,17 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     sel.disabled=false;
   });
   /* ---- Réglages › Événements (organisateurs) : moment du Hall of Fame (nouveau script) + aperçus des animations ---- */
+  /* v65.4 : la ligne d'état sous le titre de chaque événement */
+  function v654EvStatus(){ const set=(id,t,on)=>{ const e=document.getElementById(id); if(e){ e.textContent=t; e.classList.toggle("on",!!on); } };
+    const dt=d=>d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})+" à "+d.getHours()+" h";
+    try{ const now=new Date(); let k=hofKey(now), t=hofOpenAt(k); if(t<now){ k=hofKey(hofRange(k)[1]); t=hofOpenAt(k); }
+      set("v654EvHof","Prochaine cérémonie : "+dt(t)+" · "+hofLabel(k),true); }catch(e){ set("v654EvHof","",false); }
+    { const sel=$("#voteDelay"), on=sel&&!$("#voteBox").hidden; set("v654EvMvp",on?(sel.value==="0"?"Pas de vote : l'orga choisit":"Vote des joueurs pendant "+sel.options[sel.selectedIndex].text):"Révélation à l'ouverture du match",on&&sel.value!=="0"); }
+    { const st=$("#evTotsState"); set("v654EvTots",st&&st.textContent?st.textContent.replace(/ ?, avec le Hall of Fame.*$/,"").replace(/\.$/,""):"En fin de saison",!!(st&&/✅/.test(st.textContent))); }
+    { const j=$("#evRedacJour"), h=$("#evRedacHeure"), st=$("#evRedacState"), cfg=!$("#evRedacCfg").hidden;
+      set("v654EvRedac",(cfg&&j.options.length?j.options[j.selectedIndex].text+" à "+h.options[h.selectedIndex].text:"Le lendemain du match")+(st&&st.textContent?" · "+st.textContent.replace(/^✅ /,"").replace(/\.$/,"").toLowerCase():""),true); } }
+  $("#voteDelay").addEventListener("change",()=>setTimeout(()=>{ try{ v654EvStatus(); }catch(e){} },50));
+  document.querySelectorAll("#evBox .v654-ei").forEach(b=>b.addEventListener("click",()=>{ const x=b.closest(".v654-e").querySelector(".v654-ex"); x.hidden=!x.hidden; b.setAttribute("aria-expanded",String(!x.hidden)); b.classList.toggle("on",!x.hidden); }));
   let evDraft=null;
   const evHof=()=>{ const e=SETTINGS&&SETTINGS.events&&SETTINGS.events.hof; return e?{moment:e.moment==="fin"?"fin":"debut",heure:+e.heure||0}:null; };
   function renderEvents(){
@@ -8621,7 +8817,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       sel.value=String(d.heure); $("#evSave").hidden=!evDraft;
     }
     const nh=hofDone().length; $("#evHofSee").disabled=!nh; $("#evHofRes").disabled=!nh; $("#evMvpSee").disabled=!matches.some(m=>m.mvp);
-    try{ renderTotsEv(); }catch(e){} try{ renderRedacEv(); }catch(e){}
+    try{ renderTotsEv(); }catch(e){} try{ renderRedacEv(); }catch(e){} try{ v654EvStatus(); }catch(e){}
     rgSum("evBox",srv?(d.moment==="fin"?"Dernier jour":"Le 1er")+" à "+d.heure+" h":"Aperçus");
   }
   document.querySelectorAll("#evHofMoment button").forEach(b=>b.addEventListener("click",()=>{
@@ -8828,7 +9024,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 65.3 · 7 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 65.4 · 7 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
