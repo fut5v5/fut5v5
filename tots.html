@@ -99,6 +99,8 @@ button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 /* projecteur du n°1 */
 #spot{z-index:8;opacity:0;pointer-events:none;transition:opacity .9s;background:radial-gradient(42% 30% at 50% 40%,rgba(233,199,106,.3),rgba(2,8,22,.97) 72%)}
 #flash{position:absolute;inset:0;z-index:34;background:#fff;opacity:0;pointer-events:none}
+body.fpx #pz,body.fpx #bar,body.fpx #dtap{display:none!important}
+html,body{touch-action:manipulation}
 #pz{position:absolute;inset:0;z-index:38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(3,5,10,.55);text-align:center}
 #pz .pzc{width:112px;height:112px;border-radius:50%;background:rgba(248,246,239,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(233,199,106,.5)}
 #pz svg{width:56px;height:56px;fill:var(--night)}
@@ -350,6 +352,7 @@ function lineup(){
 const LINE=lineup();
 
 /* ---------- son : effets maison (réverbération, impacts en couches) + vrai roulement de tambour du Hall of Fame ---------- */
+const FPP=(()=>{ try{ return window.parent!==window&&window.parent.FUT5V5_PLAYER||null; }catch(e){ return null; } })();   /* v70 : lecteur commun */
 const SRCW=(()=>{ try{ return (window.parent&&window.parent!==window&&window.parent.FUT5V5_TOTS_SRC)||{}; }catch(e){ return {}; } })();
 const ROLL_SRC=SRCW.roll||"hall-of-fame-roulement.mp3";
 const MUS_SRC={a:SRCW.a||"tots-musique-a.mp3",b:SRCW.b||"tots-musique-b.mp3",c:SRCW.c||"tots-musique-c.mp3",r:SRCW.r||"sons/redac-musique.mp3"};
@@ -1441,11 +1444,16 @@ TRK.addEventListener("keydown",e=>{ if(e.key==="ArrowLeft")seekTo(VT-10000); if(
 let tapT=0, tapX=0, tapTimer=0;
 function dtapShow(right){ const d=$("#dtap"); d.className=right?"r":"l"; d.textContent=right?"10 s ⏩":"⏪ 10 s"; d.getAnimations().forEach(a=>a.cancel()); d.animate([{opacity:0,transform:"scale(.8)"},{opacity:1,transform:"none",offset:.25},{opacity:0}],{duration:700}); }
 $("#bMute").addEventListener("click",e=>e.stopPropagation());
-stage.addEventListener("click",e=>{ if(!running||done||DRY||e.target.closest("#intro,#end,.sheet,.cork"))return;
+stage.addEventListener("click",e=>{ if(FPP||!running||done||DRY||e.target.closest("#intro,#end,.sheet,.cork"))return;
   const r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, now=performance.now();
   if(now-tapT<300&&(x<.35||x>.65)&&Math.abs(x-tapX)<.25){ clearTimeout(tapTimer); tapT=0; const right=x>.5; dtapShow(right); seekTo(VT+(right?10000:-10000)); return; }
   tapT=now; tapX=x; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{ tapT=0; setPause(!PAUSED); },(x<.35||x>.65)?280:0); });
 $("#bMute").onclick=()=>{A.muted=!A.muted;$("#bMute").textContent=A.muted?"🔇 Muet":"🔊 Son";if(A.master)A.master.gain.value=A.muted?0:.9;};
+/* v70 : le lecteur commun de l'appli (façon YouTube) remplace la pause à chapitres et la barre du haut */
+if(FPP){ document.body.classList.add("fpx");
+  FPP(document,document.body,{dur:()=>TOTAL,time:()=>VT,seek:t=>{ const wp=PAUSED; seekTo(t); if(wp){ const w=()=>{ if(done)return; if(FAST||!running)return setTimeout(w,30); setPause(true); }; setTimeout(w,60); } },
+    paused:()=>PAUSED,setPaused:b=>setPause(b),muted:()=>!!A.muted,setMuted:b=>{ if(!!A.muted!==b)$("#bMute").onclick(); },
+    top:{txt:"Passer ⏭",fn:()=>$("#bSkip").click()},active:()=>running&&!done&&!DRY,ignore:"button,a,#intro,#end,.sheet,.cork"}); }
 addEventListener("resize",()=>{ layout(); if(done&&$("#end").classList.contains("fit")){ fitEnd(); return; } if(done){ const pt=$("#pitch");Object.assign(pt.style,{left:L.pr.x+"px",top:L.pr.y+"px",width:L.pr.w+"px",height:L.pr.h+"px"}); TOP.forEach(p=>setPos(p.el,pitchPos(p))); } });
 if(D){ const it=$("#intro"); it.querySelector(".who").hidden=true; it.querySelectorAll("p").forEach(e=>e.hidden=true);
   const tg=it.querySelector(".tag"); tg.textContent=D.demo?"Aperçu organisateur · classement à ce jour":"Saison "+SAISON;

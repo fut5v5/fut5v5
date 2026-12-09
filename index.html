@@ -1665,6 +1665,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 /* v68 : Événements et notifications */
 #v68EvTabs.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px;flex-wrap:nowrap}#v68EvTabs.seg button{white-space:nowrap;font-size:.82rem!important;padding:8px 2px!important}
 #evBox .v654-e[data-t].v68-off{display:none}
+/* v70 : Hall of Fame avec le lecteur commun : plus de barre à chapitres ni de boutons à lui ; avance rapide sans transitions ; mesure cachée */
+.hf.fpx .v66-bar,.hf.fpx .v66-bigp,.hf.fpx>.mx-btn{display:none!important}
+.mx.fpx>.mx-btn,.fpx .hf-pausetag,.fpx>.rv-btn,.fpx>.rv-pause{display:none!important}
+.hf.hf-fast *,.hf.hf-fast *:before,.hf.hf-fast *:after{transition:none!important}
+.hf.hf-meas .hf-scene,.hf.hf-meas .mx-fx{visibility:hidden}
+.hf .hf-ld{position:absolute;z-index:5}
 #evBox #evSave,#evBox #evTotsSave,#evBox #evRedacSave,#evBox #evGzSave{display:none!important}
 .v69-rows{margin-top:6px}.v69-rows:empty{display:none}.v69-rows .v68-nr:first-child{border-top:1px solid var(--tile-line)}
 .v68-nf h4{margin:0 0 2px;font:800 1.2rem/1.1 'Barlow Condensed',sans-serif;display:flex;align-items:center;gap:8px}.v68-nf h4 span{font-size:1.2rem}
@@ -5945,7 +5951,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   const soundOn=()=>{ try{return localStorage.getItem(MVP_SOUND_KEY)!=="0"}catch(e){return true} };
   function mvpAudio(){
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return null;
-    const ctx=new AC(), sr=ctx.sampleRate, out=ctx.createGain(), comp=ctx.createDynamicsCompressor();
+    const ctx=takeAC()||new AC(), sr=ctx.sampleRate, out=ctx.createGain(), comp=ctx.createDynamicsCompressor();
     comp.threshold.value=-18; comp.ratio.value=4; const lim=ctx.createDynamicsCompressor(); lim.threshold.value=-2; lim.ratio.value=20; lim.attack.value=0.002; lim.release.value=0.15;
     out.gain.value=soundOn()?0.66:0; comp.connect(out); out.connect(lim); lim.connect(ctx.destination);
     /* acoustique de stade : réverbération longue générée */
@@ -6135,7 +6141,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* sons du Hall of Fame : déclenchés au fil de l'animation */
   function hofAudio(){
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return null;
-    const ctx=new AC(), sr=ctx.sampleRate, out=ctx.createGain(), lim=ctx.createDynamicsCompressor();
+    const ctx=takeAC()||new AC(), sr=ctx.sampleRate, out=ctx.createGain(), lim=ctx.createDynamicsCompressor();
     lim.threshold.value=-6; lim.ratio.value=12; out.gain.value=soundOn()?1:0; out.connect(lim); lim.connect(ctx.destination);
     const ir=ctx.createBuffer(2,Math.floor(sr*2.6),sr); for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); let lp=0; for(let i=0;i<d.length;i++){ const t=i/sr; lp+=(Math.random()*2-1-lp)*.35; d[i]=lp*Math.pow(1-t/2.6,2.2); } }
     const rev=ctx.createConvolver(); rev.buffer=ir; const wet=ctx.createGain(); wet.gain.value=.45; rev.connect(wet); wet.connect(out);
@@ -6221,7 +6227,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     requestAnimationFrame(()=>ov.classList.add("on")); setTimeout(()=>ov.classList.add("p-lights"),200);
     const scene=ov.querySelector(".hf-scene");
     /* horloge de la cérémonie : s'arrête pendant la pause */
-    let paused=false, pauseT0=0, pauseSum=0; const clk=()=>(paused?pauseT0:performance.now())-pauseSum;
+    let paused=false, pauseT0=0, pauseSum=0, skew=0, FAST=null, T0=0, TOTAL=0, MEAS=true; const clk=()=>(paused?pauseT0:performance.now())-pauseSum+skew;   /* v70 : skew = avance rapide (barre de lecture, ±10 s) */
     const roll=new Audio(window.FUT5V5_HOF_ROLL||"hall-of-fame-roulement.mp3"); roll.preload="auto"; roll.muted=!soundOn(); try{roll.load()}catch(e){}
     let audio=null; try{ audio=hofAudio(); }catch(e){}
     const SW=window.FUT5V5_SONS_HOF||{}; const sons=audio?audio.load(Object.fromEntries(Object.entries(V66_SONS).map(([k,f])=>[k,SW[k]||("sons-hof/"+f+".mp3")]))):Promise.resolve();
@@ -6233,8 +6239,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const sb=ov.querySelector(".mx-sound"), paint=()=>{ sb.textContent=soundOn()?"🔊":"🔇"; }; paint();
     sb.addEventListener("click",()=>{ const on=!soundOn(); try{localStorage.setItem(MVP_SOUND_KEY,on?"1":"0")}catch(e){} paint(); mus.muted=!on; roll.muted=!on; if(on&&mus.paused)musStart();
       if(audio){ if(audio.ctx.state==="suspended"&&!paused)audio.ctx.resume().catch(()=>{}); audio.mute(!on); } });
-    if(audio){ try{ await audio.ctx.resume(); }catch(e){} }
-    const A=(fn,...x)=>{ try{ if(audio&&audio.ctx.state==="running")audio[fn](...x); }catch(e){} };
+    if(audio){ try{ await Promise.race([audio.ctx.resume(),new Promise(r=>setTimeout(r,350))]); }catch(e){} }   /* v70 : jamais bloqué par le son */
+    const A=(fn,...x)=>{ if(FAST!=null)return; try{ if(audio&&audio.ctx.state==="running")audio[fn](...x); }catch(e){} };
     const S=(k,vol,rate)=>A("snd",k,vol,rate);   /* un bruitage enregistré */
     const fxB=mvpFx(ov.querySelector(".mx-fxb")), fxF=mvpFx(ov.querySelector(".mx-fxf"));
     let done=false, raf=0, last=performance.now(), fw=0, conf=0, dust=null;
@@ -6254,7 +6260,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const onResize=()=>{ fxB.size(); fxF.size(); }; window.addEventListener("resize",onResize);
     /* les chapitres peuvent être relancés (barre de lecture) : chaque attente appartient à un « tour » ; un nouveau tour coupe l'ancien */
     let RUN=0; const ABORT={abort:1};
-    const sleep=ms=>{ const tok=RUN; return new Promise((res,rej)=>{ const end=clk()+ms, tick=()=>{ if(done||tok!==RUN)return rej(ABORT); const left=end-clk(); if(left<=0)res(); else setTimeout(tick,Math.min(left,50)); }; tick(); }); };
+    /* v70 : en avance rapide, les attentes ne durent plus (le temps de la cérémonie avance d'un coup) jusqu'au moment visé */
+    const fastEnd=()=>{ FAST=null; ov.getAnimations({subtree:true}).forEach(a=>{ try{ const it=a.effect&&a.effect.getTiming().iterations; if(it!==Infinity)a.finish(); }catch(e){} });
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(FAST==null)ov.classList.remove("hf-fast"); })); };
+    const sleep=ms=>{ const tok=RUN;
+      if(FAST!=null&&!done){ const c=clk(); if(c+ms<FAST){ skew+=ms; return tok===RUN?Promise.resolve():Promise.reject(ABORT); } skew+=FAST-c; ms=c+ms-FAST; fastEnd(); }
+      return new Promise((res,rej)=>{ const end=clk()+ms, tick=()=>{ if(done||tok!==RUN)return rej(ABORT); const left=end-clk(); if(left<=0)res(); else setTimeout(tick,Math.min(left,50)); }; tick(); }); };
     const later=(ms,fn)=>{ sleep(ms).then(fn,()=>{}); };
     const close=()=>{ if(done)return; done=true; RUN++; cancelAnimationFrame(raf); window.removeEventListener("resize",onResize); if(audio)audio.stop(); try{roll.pause()}catch(e){} ov.classList.add("out");
       fadeTo(0,300); setTimeout(()=>{ try{mus.pause()}catch(e){} ov.remove(); document.body.style.overflow=""; if(opt&&opt.real&&typeof onHofClosed==="function")onHofClosed(hof); },320); };
@@ -6269,7 +6280,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         pb.textContent="⏸"; pb.setAttribute("aria-label","Pause"); } };
     pb.addEventListener("click",()=>setPause(!paused));
     /* toucher l'animation = pause / reprise */
-    ov.addEventListener("click",e=>{ if(done||e.target.closest("button,a,select,input,[role=button],.v66-bar"))return; setPause(!paused); });
+    ov.addEventListener("click",e=>{ if(window.FUT5V5_PLAYER||done||e.target.closest("button,a,select,input,[role=button],.v66-bar"))return; setPause(!paused); });
     const duck=(v,ms)=>{ if(!paused)fadeTo(v,ms); };
     const el=(tag,cls,html)=>{ const e=document.createElement(tag); e.className=cls; if(html!=null)e.innerHTML=html; return e; };
     const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -6446,7 +6457,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         spot.appendChild(el("div","hf-mname",esc(nameOf(r.id))+'<small class="v66-sc">'+esc(r.txt)+'</small>')); await sleep(1200); }
       const r=L0[0], spot=steps["1"].querySelector(".hf-spot"), c=mkCard(r.id,Math.min(innerWidth*.3,140)); spot.appendChild(c);
       ov.classList.add("hf-dim"); duck(.04,500);
-      if(soundOn()){ try{ roll.currentTime=0; roll.volume=1; await roll.play().catch(()=>{ A("drumroll",5.3); }); }catch(e){ A("drumroll",5.3); } }
+      if(soundOn()&&FAST==null){ try{ roll.currentTime=0; roll.volume=1; await roll.play().catch(()=>{ A("drumroll",5.3); }); }catch(e){ A("drumroll",5.3); } }
       await sleep(2050); ov.classList.remove("hf-dim");
       await comet(c,true); await reveal(c,true); try{roll.pause()}catch(e){} A("crash"); musBase=.32; duck(musBase,700);
       fw=5; conf=4.5; for(let i=0;i<90;i++) fxF.confetti(Math.random()*fxF.W,-10-Math.random()*80); A("cheer",6,true);
@@ -6485,6 +6496,18 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     bar.querySelector(".pv").addEventListener("click",()=>goTo((clk()-chapT0)>2500?chap:chap-1));
     bar.querySelector(".nx").addEventListener("click",()=>goTo(chap+1));
     trk.addEventListener("keydown",e=>{ if(e.key==="ArrowLeft")goTo(chap-1); if(e.key==="ArrowRight")goTo(chap+1); });
+    /* v70 : lecteur commun. Durée réelle mesurée par un passage éclair et muet, caché, au lancement ; aller à un moment = rejouer le début en avance rapide */
+    const seekHof=ms=>{ if(!TOTAL)return; ms=Math.max(0,Math.min(TOTAL,ms)); const wp=paused; if(paused)setPause(false);
+      ov.classList.add("hf-fast"); skew=0; T0=clk(); FAST=ms>0?T0+ms:null; musBase=.24; const tok=RUN+1;
+      run(0).then(()=>{ if(FAST!=null&&!done&&RUN===tok){ skew+=Math.max(0,FAST-clk()); fastEnd(); } }); if(FAST==null)requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("hf-fast")));
+      if(wp){ const w=()=>{ if(done)return; if(FAST!=null)return setTimeout(w,30); setPause(true); }; setTimeout(w,30); } };
+    if(window.FUT5V5_PLAYER&&!(opt&&opt.direct)){ ov.classList.add("fpx","hf-meas");
+      FUT5V5_PLAYER(document,ov,{dur:()=>TOTAL,time:()=>Math.max(0,clk()-T0),seek:seekHof,paused:()=>paused,setPaused:setPause,
+        muted:()=>!soundOn(),setMuted:b=>{ if(b!==!soundOn())sb.click(); },top:{txt:"Passer ⏭",fn:()=>seekHof(TOTAL)},active:()=>!done&&!MEAS,ignore:"button,a,select,input"});
+      const hl=document.createElement("div"); hl.className="gz-load hf-ld"; hl.innerHTML='<b>HALL OF FAME</b><span></span><i></i><span class="t">Chargement des photos et des sons…</span>'; hl.querySelector("span").textContent=hof.label||""; ov.appendChild(hl);
+      T0=clk(); FAST=Infinity; await run(0).catch(()=>{}); TOTAL=Math.max(1000,clk()-T0); MEAS=false; FAST=null; musBase=.24; duck(musBase,300);
+      hl.remove();
+      ov.classList.remove("hf-meas"); ov.classList.add("hf-fast"); skew=0; T0=clk(); run(0); requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("hf-fast"))); return; }
     if(opt&&opt.direct){ musBase=.1; run(CH.length-1); } else run(0);
   }
   async function playHof(hof,opt){
@@ -6513,7 +6536,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const sb=ov.querySelector(".mx-sound"), paint=()=>{ sb.textContent=soundOn()?"🔊":"🔇"; }; paint();
     sb.addEventListener("click",()=>{ const on=!soundOn(); try{localStorage.setItem(MVP_SOUND_KEY,on?"1":"0")}catch(e){} paint(); mus.muted=!on; roll.muted=!on; if(on&&mus.paused)musStart();
       if(audio){ if(audio.ctx.state==="suspended")audio.ctx.resume().catch(()=>{}); audio.mute(!on); } });
-    if(audio){ try{ await audio.ctx.resume(); }catch(e){} }
+    if(audio){ try{ await Promise.race([audio.ctx.resume(),new Promise(r=>setTimeout(r,350))]); }catch(e){} }   /* v70 : jamais bloqué par le son */
     const A=(fn,...x)=>{ try{ if(audio&&audio.ctx.state==="running")audio[fn](...x); }catch(e){} };
     const fxB=mvpFx(ov.querySelector(".mx-fxb")), fxF=mvpFx(ov.querySelector(".mx-fxf"));
     let done=false, raf=0, last=performance.now(), fw=0, conf=0;
@@ -6918,7 +6941,87 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     return {id:m.id,jour:d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}),heure:pad2(d.getHours())+":"+pad2(d.getMinutes()),
       jw:JSY_W,jr:JSY_R,blanc:B,rouge:R,ia:o?{b:o.b,n:o.n,r:o.r}:null,votes:{b:q1[0],x:q1[1],r:q1[2]},duel,enjeux:enj,sig:gzSig};
   }
+  /* ===== v70 : LE LECTEUR VIDÉO COMMUN (façon YouTube) — Gazette, Hall of Fame, Team of the Season, MVP, rédac =====
+     Lecture : un trait fin de progression en bas, rien d'autre. 1er toucher : les commandes (son en haut à gauche, Passer / ✕ en haut à droite,
+     pause au centre, curseur en bas) ; elles se cachent seules après 3 s en lecture, ou au toucher suivant ; en pause elles restent jusqu'au toucher suivant.
+     Double toucher à gauche / à droite pendant la lecture : −10 s / +10 s. Version allégée (MVP, rédac) : trait non touchable, pas de curseur ni de ±10 s.
+     Chaque vidéo donne un « adaptateur » A : dur(), time() (ms), seek(ms) ou rien, paused(), setPaused(b), muted(), setMuted(b), top {txt, fn}, active(). */
+  /* v70 : écran de chargement commun à toutes les vidéos (un seul) : photos, stats et sons prêts avant de lancer */
+  /* v70 : le son est « déverrouillé » au moment du toucher (avant l'écran de chargement), sinon le téléphone le bloque si le chargement dure */
+  let AC_PRE=null; const preAC=()=>{ try{ const C=window.AudioContext||window.webkitAudioContext; if(C&&!AC_PRE){ AC_PRE=new C(); AC_PRE.resume().catch(()=>{}); } }catch(e){} };
+  const takeAC=()=>{ const c=AC_PRE; AC_PRE=null; return c&&c.state!=="closed"?c:null; };
+  function vidLoad(title,sub){ const ld=document.createElement("div"); ld.className="gz-load"; ld.innerHTML='<b></b><span></span><i></i><span class="t">Chargement…</span>';
+    ld.querySelector("b").textContent=title; ld.querySelector("span").textContent=sub||""; document.body.appendChild(ld); const t0=performance.now();
+    return {el:ld,t:x=>{ const e=ld.querySelector(".t"); if(e)e.textContent=x; },done:()=>new Promise(res=>setTimeout(()=>{ ld.remove(); res(); },Math.max(0,700-(performance.now()-t0))))}; }
+  window.FUT5V5_PLAYER=function(doc,root,A){
+    if(!doc.getElementById("fp-css")){ const st=doc.createElement("style"); st.id="fp-css"; st.textContent=
+      ".fp{position:absolute;inset:0;z-index:2147483000;pointer-events:none;font-family:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;-webkit-user-select:none;user-select:none}"+
+      "body>.fp,.fp.fx{position:fixed}"+
+      ".fp-line{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);transition:opacity .2s}.fp-line i{display:block;height:100%;width:0;background:#e8c46a}"+
+      ".fp-ui{position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none}.fp.on .fp-ui{opacity:1}.fp.on .fp-ui button,.fp.on .fp-tl{pointer-events:auto}"+
+      ".fp.on.sk .fp-line{opacity:0}"+
+      ".fp-sh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),transparent 18%,transparent 72%,rgba(0,0,0,.55))}"+
+      ".fp button{border:0;cursor:pointer;color:#fff;background:rgba(0,0,0,.42);-webkit-tap-highlight-color:transparent}"+
+      ".fp-snd{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}"+
+      ".fp-top{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));height:44px;min-width:44px;border-radius:22px;padding:0 16px;font:800 17px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase}"+
+      ".fp-top.x{padding:0;font-size:22px}"+
+      ".fp-pp{position:absolute;left:calc(50% - 36px);top:calc(50% - 36px);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;padding:0;background:rgba(0,0,0,.5)!important}"+
+      ".fp svg{width:24px;height:24px;fill:#fff}.fp-pp svg{width:34px;height:34px}"+
+      ".fp-tl{position:absolute;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));height:34px;touch-action:none;cursor:pointer}"+
+      ".fp-tm{position:absolute;left:0;bottom:24px;font:700 14px/1 'Barlow',system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);letter-spacing:.02em}"+
+      ".fp-rail{position:absolute;left:0;right:0;bottom:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}.fp-rail i{display:block;height:100%;width:0;border-radius:2px;background:#e8c46a}"+
+      ".fp-kn{position:absolute;bottom:4px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#e8c46a;box-shadow:0 0 0 3px rgba(232,196,106,.25)}"+
+      ".fp-dt{position:absolute;top:calc(50% - 30px);width:30%;height:60px;display:flex;align-items:center;justify-content:center;font:800 18px/1 'Barlow Condensed',sans-serif;color:#fff;opacity:0;text-shadow:0 1px 4px rgba(0,0,0,.8)}"+
+      ".fp-dt.l{left:4%}.fp-dt.r{right:4%}";
+      (doc.head||doc.documentElement).appendChild(st); }
+    const ICO={pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>',
+      on:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+      off:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+    const fp=doc.createElement("div"); fp.className="fp"+(root===doc.body?"":" fx");
+    const seekable=!!A.seek;
+    fp.innerHTML='<div class="fp-line"><i></i></div><div class="fp-ui"><div class="fp-sh"></div><button type="button" class="fp-snd" aria-label="Son"></button>'+
+      '<button type="button" class="fp-top"></button><button type="button" class="fp-pp" aria-label="Pause"></button>'+
+      (seekable?'<div class="fp-tl" role="slider" aria-label="Position"><span class="fp-tm"></span><div class="fp-rail"><i></i></div><div class="fp-kn"></div></div>':'')+'</div><div class="fp-dt"></div>';
+    if(seekable)fp.classList.add("sk");
+    root.appendChild(fp);
+    const q=s=>fp.querySelector(s), top=q(".fp-top"), pp=q(".fp-pp"), snd=q(".fp-snd"), line=q(".fp-line i"), tl=q(".fp-tl");
+    const T=A.top||{txt:"✕",fn:()=>{}}; top.textContent=T.txt; if(T.txt==="✕"){ top.classList.add("x"); top.setAttribute("aria-label","Fermer"); }
+    let vis=false, hideT=0, drag=null, tapT=0, tapX=0, tapTimer=0, dead=false;
+    const mmss=ms=>{ const s=Math.max(0,Math.round(ms/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+    const paint=()=>{ const p=A.paused(); pp.innerHTML=p?ICO.play:ICO.pause; pp.setAttribute("aria-label",p?"Lecture":"Pause"); snd.innerHTML=A.muted()?ICO.off:ICO.on; };
+    const arm=()=>{ clearTimeout(hideT); if(vis&&!A.paused()&&!drag)hideT=setTimeout(hide,3000); };
+    function show(){ vis=true; fp.classList.add("on"); paint(); arm(); }
+    function hide(){ vis=false; fp.classList.remove("on"); clearTimeout(hideT); }
+    const dbl=right=>{ const t=A.time(), d=Math.max(1,A.dur()); A.seek(Math.max(0,Math.min(d-300,t+(right?10000:-10000))));
+      const e=q(".fp-dt"); e.className="fp-dt "+(right?"r":"l"); e.textContent=right?"+10 s ⏩":"⏪ −10 s"; try{ e.getAnimations().forEach(a=>a.cancel()); e.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}); }catch(x){} };
+    /* toucher la vidéo (capture : la vidéo ne reçoit plus le toucher) ; les boutons de la vidéo (fin, menus…) restent touchables */
+    root.addEventListener("click",e=>{ if(dead||!A.active())return; if(e.target.closest(".fp-ui button,.fp-tl"))return;
+      if(e.target.closest(A.ignore||"button,a,input,select,textarea,label,[data-fp-ignore]"))return;
+      e.stopPropagation(); e.stopImmediatePropagation(); const r=root.getBoundingClientRect(), x=(e.clientX-r.left)/Math.max(1,r.width), n=performance.now(), side=x<.35||x>.65;
+      if(seekable&&!A.paused()&&side&&n-tapT<320&&(x>.5)===(tapX>.5)){ clearTimeout(tapTimer); tapT=0; dbl(x>.5); return; }
+      tapT=n; tapX=x; clearTimeout(tapTimer); const one=()=>{ tapT=0; vis?hide():show(); };
+      if(seekable&&!A.paused()&&side)tapTimer=setTimeout(one,260); else one(); },true);
+    pp.addEventListener("click",e=>{ e.stopPropagation(); A.setPaused(!A.paused()); setTimeout(()=>{ paint(); if(A.paused())clearTimeout(hideT); else arm(); },30); });
+    snd.addEventListener("click",e=>{ e.stopPropagation(); A.setMuted(!A.muted()); setTimeout(paint,30); arm(); });
+    top.addEventListener("click",e=>{ e.stopPropagation(); hide(); T.fn(); });
+    if(tl){ const pAt=e=>{ const r=tl.getBoundingClientRect(); return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); };
+      tl.addEventListener("pointerdown",e=>{ e.stopPropagation(); drag=pAt(e); clearTimeout(hideT); try{tl.setPointerCapture(e.pointerId)}catch(x){} });
+      tl.addEventListener("pointermove",e=>{ if(drag!=null)drag=pAt(e); });
+      const up=e=>{ if(drag==null)return; const p=pAt(e); drag=null; A.seek(Math.min(p*A.dur(),A.dur()-300)); arm(); };
+      tl.addEventListener("pointerup",up); tl.addEventListener("pointercancel",()=>{ drag=null; arm(); }); tl.addEventListener("click",e=>e.stopPropagation()); }
+    const loop=()=>{ if(dead)return; if(!fp.isConnected){ dead=true; return; }
+      const act=A.active(); fp.style.display=act?"":"none"; if(!act&&vis)hide();
+      const d=Math.max(1,A.dur()), t=drag!=null?drag*d:Math.min(d,A.time()), k=Math.max(0,Math.min(1,t/d));
+      line.style.width=(k*100).toFixed(2)+"%";
+      if(tl){ q(".fp-rail i").style.width=(k*100).toFixed(2)+"%"; q(".fp-kn").style.left=(k*100).toFixed(2)+"%"; q(".fp-tm").textContent=mmss(t)+" / "+mmss(d); }
+      (doc.defaultView||window).requestAnimationFrame(loop); };
+    (doc.defaultView||window).requestAnimationFrame(loop);
+    return {show,hide,paint,el:fp,destroy(){ dead=true; fp.remove(); }};
+  };
   window.FUT5V5_TEASER={data:teaserData};
+  /* maquette seulement : les démos des vidéos (simulation des notifs) */
+  if(window.FUT5V5_MOCK)window.FUT5V5_DEMO={tots:o=>playTots(o),last:()=>{ const m=matches.find(x=>x.mvp); return m&&m.id; },next:()=>{ const d=teaserData(); return d&&d.id; },
+    redac:id=>{ location.hash="redac-"+id; setTimeout(()=>{ if(document.querySelector(".rv"))return; const R=rdList().find(r=>r.id===id); if(!R||!R.pl)return; const me=myId(), pid=R.pl[me]?me:Object.keys(R.pl)[0]; playRedacReveal(id,pid); },1600); }};
   /* ===== v67 : La Gazette d'avant-match (teaser vidéo du prochain match, web/teaser.html) =====
      Sortie : Admin › Événements (jour : J, veille, 2, 3 ou 7 jours avant ; heure), notif « gazette » envoyée par le script.
      Ouverture (notif, bouton de la carte du prochain match, aperçu orgas) : données fraîches + photos chargées, puis la page se charge
@@ -7000,13 +7103,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   function gzFrame(ld){ try{
       const f=document.createElement("iframe"); f.className="gz-frame"; f.title="La Gazette d'avant-match"; f.setAttribute("allow","autoplay");
       if(window.FUT5V5_TEASER_HTML)f.srcdoc=window.FUT5V5_TEASER_HTML; else f.src="teaser.html?v="+encodeURIComponent(GZ_VER);
-      f.addEventListener("load",()=>{ setTimeout(()=>{ ld.remove(); },250); try{ f.focus(); }catch(e){} });
+      f.addEventListener("load",()=>{ try{ f.focus(); }catch(e){} });   /* v70 : le chargement reste affiché jusqu'au départ de la vidéo (message « seen ») */
       document.body.appendChild(f); document.body.style.overflow="hidden"; GZ_BUSY=false;
-      setTimeout(()=>{ if(ld.isConnected)ld.remove(); },12000);
+      setTimeout(()=>{ if(ld.isConnected)ld.remove(); },25000);
     }catch(e){ ld.remove(); GZ_BUSY=false; toast("La Gazette n'a pas pu se charger : réessaie dans un instant."); }
   }
   const GZ_VER="69"; let GZ_HOME=false;
   window.addEventListener("message",e=>{ const a=e.data&&e.data.fut5v5teaser; if(!a)return;
+    if(a==="seen"){ document.querySelectorAll(".gz-load").forEach(x=>x.remove()); }
+    if(typeof a==="string"&&a.indexOf("p:")===0){ const t=document.querySelector(".gz-load .t"); if(t)t.textContent="Chargement… "+a.slice(2)+" %"; return; }
     if(a==="close"){ document.querySelectorAll(".gz-frame,.gz-load").forEach(x=>x.remove()); document.body.style.overflow=""; GZ_BUSY=false;
       if(GZ_HOME){ if(location.hash)location.hash=""; else { try{ window.scrollTo(0,0); }catch(err){} } } GZ_HOME=false; } });   /* ouverte depuis la notif → retour à l'accueil ; sinon on reste où on était */
 
@@ -7103,8 +7208,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     try{ const r=await api("setEvents",ADMIN.code,{gazette:gzDraft}); SETTINGS=Object.assign({},SETTINGS,{events:r.events}); gzDraft=null; toast("Gazette : enregistré ✅"); }
     catch(err){ toast("Pas enregistré : "+errMsg(err)); } bt.disabled=false; renderGzEv(); try{ renderNext(); }catch(e){} });
   if($("#evGzSee"))$("#evGzSee").addEventListener("click",()=>playGazette(null,{preview:true}));
-  function playTots(opt){
-    if(document.querySelector(".tots-frame"))return;
+  async function playTots(opt){
+    if(document.querySelector(".tots-frame,.gz-load"))return;
+    { const L=vidLoad("TEAM OF THE SEASON","La soirée de fin de saison"); try{ L.t("Chargement des photos…"); await waitPhotos(roster.map(p=>p.id),8000); }catch(e){} await L.done(); }
     opt=opt||{}; const d=totsData(opt.demo,opt.season,opt.direct,opt.perso); if(!d){ toast("Pas encore de match cette saison pour la Team of the Season."); return; }
     window.FUT5V5_TOTS_DATA=d; TOTS_PLAY_Y=opt.season!=null?opt.season:null;
     const f=document.createElement("iframe"); f.className="tots-frame"; f.title="Team of the Season"; f.setAttribute("allow","autoplay"); if(window.FUT5V5_TOTS_HTML)f.srcdoc=window.FUT5V5_TOTS_HTML; else f.src="tots.html";   /* maquette : page embarquée */
@@ -7629,7 +7735,10 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   };
 
   /* ---------- dévoilement : la rédac → carte → note → tampon → badges un par un (toucher = pause) ---------- */
-  function playRedacReveal(mid,pid,only,onEnd){
+  async function playRedacReveal(mid,pid,only,onEnd){ if(document.querySelector(".rv,.gz-load"))return;
+    try{ rdCtx(); }catch(e){} const L=vidLoad("LA RÉDAC","Édition du lendemain"); try{ L.t("Chargement des photos…"); if(pid)await waitPhotos([pid],5000); }catch(e){} await L.done();
+    return playRedacReveal0(mid,pid,only,onEnd); }
+  function playRedacReveal0(mid,pid,only,onEnd){
     const R=rdOf(mid), x=R&&R.pl&&R.pl[pid], p=byId(pid); if(!x||document.querySelector(".rv"))return;
     const list=(only?[only]:(x.b||[])).filter(k=>RD_B[k]), C=rdColl(pid), rec=rdMatch(mid);
     const d=rec?new Date(rec.date):null, dl=d?d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"short"}):"";
@@ -7667,7 +7776,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       if(e.target.closest(".rv-go")){ close(); location.hash="redac-"+mid; return; }
       if(e.target.closest(".rv-again")){ close(); setTimeout(()=>playRedacReveal(mid,pid,only,onEnd),50); return; }
       if(e.target.closest(".rv-acts"))return;
-      if(!done){ paused=!paused; o.classList.toggle("paused",paused); if(RDS.ctx&&RDS.on)paused?RDS.ctx.suspend():RDS.ctx.resume(); } });
+      if(!done&&!window.FUT5V5_PLAYER){ paused=!paused; o.classList.toggle("paused",paused); if(RDS.ctx&&RDS.on)paused?RDS.ctx.suspend():RDS.ctx.resume(); } });
+    /* v70 : lecteur commun, version allégée (trait de progression approximatif, pause, son, Passer) */
+    if(window.FUT5V5_PLAYER){ o.classList.add("fpx"); let el=0, lt=performance.now(); const DU=4100+list.length*1700;
+      (function tk(){ if(dead)return; const n=performance.now(); if(!paused&&!done)el+=n-lt; lt=n; requestAnimationFrame(tk); })();
+      FUT5V5_PLAYER(document,o,{dur:()=>DU,time:()=>done?DU:Math.min(el,DU*.97),paused:()=>paused,
+        setPaused:b=>{ if(done||b===paused)return; paused=b; o.classList.toggle("paused",paused); if(RDS.ctx&&RDS.on)paused?RDS.ctx.suspend():RDS.ctx.resume(); },
+        muted:()=>!RDS.on,setMuted:b=>{ if(b===!RDS.on)return; const sb=$o(".rv-snd"); if(sb)sb.click(); },top:{txt:"Passer ⏭",fn:()=>finish()},active:()=>!dead&&!done}); }
     (async()=>{
       await sleep(1500); if(done||dead)return;
       if(!only){ const n=$o(".rv-note"); n.classList.add("on"); const f=n.querySelector(".fgc"); f.style.stroke=col; rdSfx.roll(); await sleep(60); f.style.strokeDashoffset=201*(1-x.n/10);
@@ -8187,7 +8302,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       :fetch(url).then(r=>{ if(!r.ok)throw new Error("son"); return r.arrayBuffer(); }));
     return raw.then(b=>new Promise((res,rej)=>ctx.decodeAudioData(b.slice(0),res,rej))).catch(()=>null);
   }
-  async function playMvpReveal(rec,opt){
+  let MVP_LD=false;
+  async function playMvpReveal(rec,opt){ if(MVP_LD||!rec||document.querySelector(".mx"))return; MVP_LD=true;
+    preAC(); const L=vidLoad("LE MVP","Homme du match"); try{ L.t("Chargement des photos…"); if(rec.mvp)await waitPhotos([rec.mvp],5000); }catch(e){} await L.done(); MVP_LD=false;
+    return playMvpReveal0(rec,opt); }
+  async function playMvpReveal0(rec,opt){
     const PRANK=!!(opt&&opt.prank);
     const p=rec&&rec.mvp&&byId(rec.mvp); if(!p)return;
     /* retour sur le même match juste après (ex. depuis une fiche joueur) : pas de nouvelle animation */
@@ -8251,9 +8370,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const startSound=()=>{ audio.play(SK&&SFX_AT[SK]?SK:null);
       if(sfxP)sfxP.then(buf=>{ if(buf&&!done)audio.sample(buf,audio.ctx.currentTime+Math.max(0,SFX_AT[SK]-(performance.now()-tStart)/1000),SK==="halloween"?1.1:0.9); }).catch(()=>{});
       if(SK==="halloween")loadSfx(audio.ctx,"chauvesouris").then(buf=>{ if(buf&&!done)audio.sample(buf,audio.ctx.currentTime+Math.max(0,5.2-(performance.now()-tStart)/1000),0.9); }).catch(()=>{}); };
-    if(audio){ try{ await audio.ctx.resume(); }catch(e){}
+    if(audio){ try{ await Promise.race([audio.ctx.resume(),new Promise(r=>setTimeout(r,350))]); }catch(e){}   /* v70 : l'image n'attend jamais le son */
       if(audio.ctx.state==="running")startSound();
-      else ov.addEventListener("pointerdown",()=>{ if(performance.now()-tStart<1200)audio.ctx.resume().then(startSound).catch(()=>{}); },{once:true}); }
+      else ov.addEventListener("pointerdown",()=>{ if(performance.now()-tStart<4000)audio.ctx.resume().then(startSound).catch(()=>{}); },{once:true}); }
 
     /* particules */
     const fxB=mvpFx(ov.querySelector(".mx-fxb")), fxF=mvpFx(ov.querySelector(".mx-fxf"));
@@ -8345,7 +8464,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         ptag=document.createElement("div"); ptag.className="hf-pausetag"; ptag.textContent="⏸ PAUSE · touche pour reprendre"; ov.appendChild(ptag); }
       else{ pauseSum+=performance.now()-pauseT0; ov.classList.remove("hf-paused"); ov.getAnimations({subtree:true}).forEach(a=>{ try{ if(a.playState==="paused")a.play(); }catch(e){} });
         if(audio&&soundOn())audio.ctx.resume().catch(()=>{}); if(ptag){ ptag.remove(); ptag=null; } } };
-    ov.addEventListener("click",e=>{ if(done||e.target.closest("button,a"))return; if(performance.now()-tStart<1200&&!paused)return; setPause(!paused); });
+    ov.addEventListener("click",e=>{ if(window.FUT5V5_PLAYER||done||e.target.closest("button,a"))return; if(performance.now()-tStart<1200&&!paused)return; setPause(!paused); });
+    /* v70 : lecteur commun, version allégée (trait de progression, pause, son, Passer ; pas de curseur ni de ±10 s) */
+    if(window.FUT5V5_PLAYER){ ov.classList.add("fpx"); const DU=PRANK?14000:12000;
+      FUT5V5_PLAYER(document,ov,{dur:()=>DU,time:()=>vt()-tStart,paused:()=>paused,setPaused:setPause,muted:()=>!soundOn(),setMuted:b=>{ if(b!==!soundOn())sb.click(); },
+        top:{txt:"Passer ⏭",fn:()=>ov.querySelector(".mx-skip").click()},active:()=>!done}); }
   }
 
   /* ================= AJUSTEMENT DES NOTES (v54, organisateurs) =================
@@ -10076,6 +10199,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v70","9 déc. 2026","▶️","Un seul lecteur pour toutes les vidéos (Gazette, Hall of Fame, Team of the Season, MVP, rédac), façon YouTube : trait fin de progression, 1 toucher = les commandes (son, Passer / ✕, pause, curseur), double toucher = ±10 s (MVP et rédac : sans curseur). Plein écran, et un écran de chargement avant chaque vidéo pour qu'elle soit propre."],
     ["v69","9 déc. 2026","🎥","Gazette : bouton « 🎥 Gazette » sur le match seulement une fois la notif vraiment partie (orgas compris : l'aperçu est dans Admin) ; chaque Gazette est figée et se revoit sur le match terminé. Admin › Événements et notifications rangé par sujet, un seul Enregistrer ; Hall of Fame et TOTS ont leur propre interrupteur de notif."],
     ["v68","9 déc. 2026","🔔","Admin › Événements et notifications : 3 onglets (avant le match, après, saison) ; toutes les notifs au même endroit avec qui les reçoit ; horaires réglables (rappel de la veille, rappel juste avant, rappel des pronos, alertes orgas, mentions TOTS) et un interrupteur pour couper une notif pour tout le monde."],
     ["v67.1","9 déc. 2026","🎬","Gazette : le bouton « ▶ Gazette du match » passe sous l'heure et la date du match ; pour les joueurs, seulement le match le plus proche et seulement une fois la notif partie (pas de spoil). Dans la vidéo : toucher l'écran = pause / reprise, et une barre pour reculer, avancer (−5 s / +5 s) ou glisser où on veut."],
@@ -10222,7 +10346,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>🧤 Meilleur gardien du match (automatique, en plus du MVP) : au moins "+GK_MINUTES+" min au goal, le plus de buts évités ; égalité : plus de minutes, puis victoire. <b>Buts évités</b> = buts qu'il aurait dû encaisser à la moyenne du match sur ses minutes au goal, moins ceux qu'il a vraiment encaissés (ex. match à 30 buts en 90 min = 1 but toutes les 6 min par gardien : 34 min au goal avec 1 but encaissé = +4,7 ; 11 min sans encaisser = +1,8). Ça récompense à la fois la qualité et le temps passé dans les cages. Les gardiens se saisissent avec la pastille 🧤 de la montre ou du Live Score ; au départ, c'est le gardien de la compo. Bimestres sans données (avant la v52) : Le Mur = GAR ≥ "+GK_MIN+", ½ des matchs et une victoire, meilleur % de victoires, sans le 1er match.</p>"+
         "<p>Bimestres : sept–oct, nov–déc, janv–févr, mars–avr, mai–juin (juil–août sauté s'il y a moins de 2 matchs). Les orgas suivent les classements en direct dans Admin › 🏆 Course aux trophées.</p>"+
         '<p class="cn-sec">🎬 2. Le déroulé de la cérémonie</p>'+
-        "<p>Intro « Hall of Fame » et les 5 trophées, puis titre par titre : le titre et son icône, une petite animation avec de vrais bruitages (mur de briques, épée et bouclier, fléchettes, cadenas et clé, tir dans la lucarne), puis le 1er et ses 2 dauphins avec leur score. Le Serial Buteur ferme la marche, sauf <b>photo-finish</b> : le titre le plus serré passe alors en final, avec un podium à suspense. Pause = gros ⏸ et barre de lecture pour revenir sur une étape ; le récap reste affiché jusqu'à « Fermer ».</p>"+
+        "<p>Intro « Hall of Fame » et les 5 trophées, puis titre par titre : le titre et son icône, une petite animation avec de vrais bruitages (mur de briques, épée et bouclier, fléchettes, cadenas et clé, tir dans la lucarne), puis le 1er et ses 2 dauphins avec leur score. Le Serial Buteur ferme la marche, sauf <b>photo-finish</b> : le titre le plus serré passe alors en final, avec un podium à suspense. Commandes : le lecteur commun (v70) : 1 toucher = son, ❚❚, « Passer » (= aller au récap) et curseur pour aller à n'importe quel moment (l'appli rejoue le début en accéléré, en silence : un effet sonore en cours peut être coupé) ; double toucher gauche / droite = −10 s / +10 s. Au lancement, l'écran « Hall of Fame · Chargement » attend les photos et les sons et calcule la durée de la cérémonie. Le récap reste affiché jusqu'à « Fermer ».</p>"+
         "<p>La cérémonie se lance à la 1re ouverture après son heure d'ouverture, réglée dans Réglages › Événements (dernier jour du bimestre ou 1er du mois suivant, à l'heure choisie). Sans le nouveau script : minuit le 1er du mois suivant. Notif au même moment : une pour tous (sans noms), une perso pour les lauréats.</p>"+
         "<p>Tout se revoit dans 🏆 Trophées (accueil) : cérémonie complète ou directement le résultat, et le palmarès de chaque joueur. Le temple 🏛️ ×N sur les cartes compte les titres gagnés. Les lauréats ont la carte Hall of Fame partout jusqu'au Hall of Fame suivant (ou leur carte or s'ils préfèrent, dans « 🎨 Personnaliser ma carte »). Démos (orgas) : les boutons 🎬 d'Admin › Course aux trophées et d'Admin › Événements lancent la même cérémonie, avec le bimestre en cours et les classements du moment.</p>"+
         '<p class="cn-sec">🤔 3. Les choix et pourquoi</p>'+
@@ -10313,7 +10437,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p><b>La note d'un enjeu</b> = poids de la stat × suspense (l'écart doit pouvoir se renverser en un seul match : une égalité, c'est le maximum ; 33 buts contre 21, ce n'est pas un enjeu) × pertinence (le haut du classement compte plus ; dans une course du Hall of Fame, il faut que l'un des deux soit devant) × type (face à face ×1,2, contre un absent ×1,15, même équipe ×1,1) × moment du bimestre (Hall of Fame ×1,3, ×1,5 au dernier match : « début de bimestre », « encore indécis », « dernière ligne droite ») × <b>nouveauté</b> (un enjeu déjà sorti dans la Gazette du match d'avant ×0,3, celle d'encore avant ×0,6 : les mêmes duels ne reviennent pas à chaque fois). Les 1 contre 1 (1 MVP partout) ne comptent pas.</p>"+
         "<p><b>Le choix</b> : le meilleur enjeu de chaque joueur, puis les 6 plus forts, avec des garde-fous : un joueur dans 2 enjeux au plus, pas 2 fois la même stat, les 2 équipes représentées. <b>Jamais de classement</b> : les courses en cours ne sont visibles que des orgas, la Gazette montre seulement les chiffres comparés. Tout est calculé par l'appli avec les mêmes données : tout le monde voit la même Gazette ; ses enjeux sont gardés par le script à la 1re ouverture (pour la nouveauté des suivantes).</p>"+
         "<p><b>Quand elle sort</b> : Admin › Événements › 🎬 La Gazette d'avant-match : le jour du match, la veille, 2 jours, 3 jours ou 1 semaine avant, à l'heure choisie (par défaut la veille à 18 h). Il faut que la compo soit faite : sinon elle part dès que la compo est enregistrée. Si l'heure tombe moins d'1 h avant le coup d'envoi, elle part 3 h avant. Une seule notif par match, à tous les abonnés (interrupteur « 🎬 La Gazette » dans Réglages › Notifications).</p>"+
-        "<p><b>Où la voir</b> : en touchant la notif (fermer = retour à l'accueil), ou avec le bouton <b>🎥 Gazette</b> sous l'heure et la date de l'affiche du match. <b>Ce bouton n'apparaît, pour tout le monde (orgas compris), qu'une fois la notif de la Gazette vraiment partie</b> (le script note l'envoi) et seulement pour le match le plus proche : avant, rien sur le match, pas de spoil. Les orgas ont l'aperçu dans Admin › Événements et notifications › 🎬 La Gazette (👁 Aperçu), toujours sur le match le plus proche avec les chiffres du moment. Pendant la vidéo : toucher l'écran = pause / reprise, barre −5 s / +5 s et curseur.</p>"+
+        "<p><b>Où la voir</b> : en touchant la notif (fermer = retour à l'accueil), ou avec le bouton <b>🎥 Gazette</b> sous l'heure et la date de l'affiche du match. <b>Ce bouton n'apparaît, pour tout le monde (orgas compris), qu'une fois la notif de la Gazette vraiment partie</b> (le script note l'envoi) et seulement pour le match le plus proche : avant, rien sur le match, pas de spoil. Les orgas ont l'aperçu dans Admin › Événements et notifications › 🎬 La Gazette (👁 Aperçu), toujours sur le match le plus proche avec les chiffres du moment. Pendant la vidéo : le <b>lecteur commun</b> (v70, le même pour toutes les vidéos) : pendant la lecture, juste un trait fin de progression en bas ; 1 toucher = les commandes (son en haut à gauche, « Passer » ou ✕ en haut à droite, ❚❚ au centre, curseur en bas pour aller où on veut), la vidéo continue ; elles se cachent seules après 3 s ou au toucher suivant ; en pause elles restent, un toucher les cache (écran figé) et un autre les fait revenir ; double toucher à gauche / à droite = −10 s / +10 s. Avant chaque vidéo, un écran de chargement attend les photos, les stats et les sons.</p>"+
         "<p><b>Figée pour chaque match (v69)</b> : jusqu'au coup d'envoi, la Gazette suit les changements (compo, forme, votes). Chaque fois que quelqu'un la regarde après sa sortie, la version vue est enregistrée dans l'onglet « Gazettes » du Google Sheet (la dernière vue avant le match gagne : chiffres et textes, les cartes sont redessinées avec leurs notes de l'époque). Une fois le match commencé puis terminé, le bouton 🎥 Gazette reste sous le titre du match (onglet Détail) et rejoue exactement celle-là. Les matchs d'avant la v69 n'en ont pas.</p>"+
         "<p><b>Au lancement</b> : un écran « Chargement… » le temps que l'appli recharge les données, attende les photos et que la vidéo charge tous ses sons, puis <b>la vidéo part toute seule</b> (pas de bouton à toucher, contrairement à la soirée de la Team of the Season, plus longue). Ouverte par la notif sans toucher l'écran, il arrive que le téléphone bloque le son : l'image part quand même et un bandeau « 🔊 Touche pour le son » branche le son au bon moment. Le ✕ en haut ferme à tout moment ; à la fin : « ↺ Revoir » ou « Fermer ».</p>"],
       ["tots","🏆","La Team of the Season","Les 10 meilleurs de la saison",
@@ -10332,7 +10456,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<li>🤪 <b>Le match de fou</b> : le match avec le plus de buts.</li>"+
         "<li>🔥 <b>La remontada de l'année</b> : le plus gros retard remonté (au moins 3 buts) par l'équipe qui gagne, ou pour arracher le nul (« démontada » pour l'autre) ; à égalité, le match avec le plus de buts. Seulement pour les matchs dont les minutes des buts sont saisies dans l'ordre (les matchs rentrés après coup ne comptent pas).</li>"+
         "<li>💥 <b>La plus grosse volée</b>, s'il n'y a pas de remontada : le plus gros écart (à égalité, le plus de buts). Jamais le même match que le match de fou.</li></ul>"+        '<p class="cn-sec">🎬 2. Le déroulé de la soirée</p>'+
-        "<p><b>La soirée</b> : à la date réglée dans Admin › Événements (par défaut le 1er juillet à 11 h), ou tout de suite avec « 🚀 Lancer maintenant », le dix est figé (onglet Palmarès du Sheet) et tout le groupe reçoit la notif (une perso pour les 10).</p>"+        "<p><b>La page du rideau</b> (v67) : en touchant la notif, ou à la 1re ouverture de l'appli (après le Hall of Fame de mai–juin s'il tombe en même temps), un rideau rouge de théâtre et 3 boutons : <b>Lancer la cérémonie complète</b> (le rideau s'ouvre sur le noir, les projecteurs s'allument, puis le titre), <b>Voir directement le résultat</b> (le terrain final, sans musique) et <b>Fermer · voir plus tard</b>. La soirée n'est marquée « vue » que si on lance la cérémonie ou le résultat : « voir plus tard » la repropose à la prochaine ouverture.</p>"+        "<p><b>Le déroulé</b> (≈ 1 min 45) : rideau → projecteurs et titre → <b>le bilan</b> → <b>les mentions spéciales</b> → tableau en liège → « Et maintenant… les 10 meilleurs de la saison » → cartes du 10e au 2e → Joueur de la saison → le terrain. Une seule musique, celle du début, jusqu'à l'arrivée des 10.</p>"+        "<p><b>Pendant la vidéo</b> : Pause (une barre 0:00 / durée totale apparaît, on fait glisser le rond pour aller à un moment), double toucher à gauche / à droite = −10 s / +10 s, « Passer » pendant les mentions = directement aux 10.</p>"+        "<p><b>À la fin</b> : le terrain le plus grand possible ; toucher une carte = sa carte en grand et le calcul de ses points (avec les logos). Boutons : 🏆 Classement (complet, égalités expliquées), Partager (image du terrain avec le bilan), Les mentions (le tableau en liège : toucher une carte = la mention ; « Partager sur WhatsApp » = l'image des mentions), Revoir, Fermer.</p>"+        "<p><b>Après la soirée</b>, 🏆 Trophées › TOTS : un encart par saison (carte du Joueur de la saison, les 9 autres à côté, les mentions en une ligne de logos, ▶ Revoir et ⏩ Le résultat) ; Palmarès : colonne 🏆 (et colonne des mentions quand elles seront officielles) ; la fiche du joueur reprend sa sélection et ses mentions.</p>"+        '<p class="cn-sec">🤔 3. Les choix et pourquoi</p>'+
+        "<p><b>La soirée</b> : à la date réglée dans Admin › Événements (par défaut le 1er juillet à 11 h), ou tout de suite avec « 🚀 Lancer maintenant », le dix est figé (onglet Palmarès du Sheet) et tout le groupe reçoit la notif (une perso pour les 10).</p>"+        "<p><b>La page du rideau</b> (v67) : en touchant la notif, ou à la 1re ouverture de l'appli (après le Hall of Fame de mai–juin s'il tombe en même temps), un rideau rouge de théâtre et 3 boutons : <b>Lancer la cérémonie complète</b> (le rideau s'ouvre sur le noir, les projecteurs s'allument, puis le titre), <b>Voir directement le résultat</b> (le terrain final, sans musique) et <b>Fermer · voir plus tard</b>. La soirée n'est marquée « vue » que si on lance la cérémonie ou le résultat : « voir plus tard » la repropose à la prochaine ouverture.</p>"+        "<p><b>Le déroulé</b> (≈ 1 min 45) : rideau → projecteurs et titre → <b>le bilan</b> → <b>les mentions spéciales</b> → tableau en liège → « Et maintenant… les 10 meilleurs de la saison » → cartes du 10e au 2e → Joueur de la saison → le terrain. Une seule musique, celle du début, jusqu'à l'arrivée des 10.</p>"+        "<p><b>Pendant la vidéo</b> (v70, lecteur commun) : 1 toucher = son, ❚❚, « Passer » et curseur pour aller à un moment ; double toucher à gauche / à droite = −10 s / +10 s ; « Passer » pendant les mentions = directement aux 10. Avant le rideau, un écran de chargement attend les photos.</p>"+        "<p><b>À la fin</b> : le terrain le plus grand possible ; toucher une carte = sa carte en grand et le calcul de ses points (avec les logos). Boutons : 🏆 Classement (complet, égalités expliquées), Partager (image du terrain avec le bilan), Les mentions (le tableau en liège : toucher une carte = la mention ; « Partager sur WhatsApp » = l'image des mentions), Revoir, Fermer.</p>"+        "<p><b>Après la soirée</b>, 🏆 Trophées › TOTS : un encart par saison (carte du Joueur de la saison, les 9 autres à côté, les mentions en une ligne de logos, ▶ Revoir et ⏩ Le résultat) ; Palmarès : colonne 🏆 (et colonne des mentions quand elles seront officielles) ; la fiche du joueur reprend sa sélection et ses mentions.</p>"+        '<p class="cn-sec">🤔 3. Les choix et pourquoi</p>'+
         "<ul><li><b>Le barème</b> mélange attaque (buts, passes, points décisifs), défense (podium 🛡️ voté par les joueurs), gardien (buts évités) et MVP. Il fait encore débat (le meilleur buteur finit souvent n°1) : les orgas testent d'autres réglages dans Admin › Course aux trophées › Team of the Season › 🧮 <b>Simuler l'algo</b> (cocher les stats, les pondérer, minimum de matchs, malus de présence, comparaison avec l'algo officiel, puis l'algo à copier pour le mettre en place).</li>"+
         "<li><b>¼ des matchs</b> minimum : assez pour être juste avec ceux qui ne viennent pas toutes les semaines.</li>"+
         "<li><b>Un gardien garanti</b> : sans lui, les 10 seraient presque toujours 10 joueurs de champ.</li>"+
@@ -10670,7 +10794,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 69 · 9 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 70 · 9 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 

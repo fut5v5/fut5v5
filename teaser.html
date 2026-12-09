@@ -4,19 +4,21 @@
 <title>La Gazette · avant-match</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#03061a;overflow:hidden;-webkit-tap-highlight-color:transparent}
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#st{position:relative;width:1080px;height:1920px;flex:none;overflow:hidden;transform-origin:50% 50%;color:#fff;font-family:Barlow,system-ui,sans-serif;
- background:radial-gradient(120% 60% at 50% 0%,#1d3a8a 0%,#0c1a45 45%,#050a20 100%)}
-#st:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 2px,transparent 2px 64px)}
+html,body{margin:0;height:100%;background:#03061a;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#1d3a8a 0%,#0c1a45 45%,#050a20 100%)}
+/* v70 : plein écran : la scène 1080 × 1920 n'est plus découpée, le décor déborde dans les marges de l'écran (rien n'est rogné) */
+#wrap:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 2px,transparent 2px 64px)}
+#st{position:relative;width:1080px;height:1920px;flex:none;overflow:visible;transform-origin:50% 50%;color:#fff;font-family:Barlow,system-ui,sans-serif;
+ background:transparent}
+
 .a{position:absolute;will-change:transform,opacity;opacity:0}
 .c{left:0;right:0;text-align:center}
 .bc{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
 .gold{color:#e8c46a}
 .big{font:900 italic 150px/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-2px;text-transform:uppercase;text-shadow:0 10px 0 rgba(0,0,0,.35)}
 .kick{display:inline-block;font:900 italic 42px 'Barlow Condensed',sans-serif;letter-spacing:4px;color:#081232;background:#e8c46a;padding:10px 30px 8px;transform:skew(-10deg)}
-#black{position:absolute;inset:0;background:#000;opacity:1}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#black{position:absolute;inset:-1600px;background:#000;opacity:1}
+#flash{position:absolute;inset:-1600px;background:#fff;opacity:0;pointer-events:none}
 .beam{position:absolute;top:-200px;width:520px;height:2400px;background:linear-gradient(rgba(255,240,200,.55),rgba(255,240,200,0) 75%);filter:blur(18px);transform-origin:50% 0;mix-blend-mode:screen}
 /* gazette */
 .mast{font:900 italic 170px/.9 'Barlow Condensed',sans-serif;letter-spacing:-3px}
@@ -84,6 +86,7 @@ svg.pitch{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #sndChip{position:fixed;left:calc(50% - 120px);width:240px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:11;border:0;border-radius:30px;padding:12px 0;background:#e8c46a;color:#081232;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 #ctl{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(3,6,26,.85) 40%);transition:opacity .25s;opacity:0;pointer-events:none}
 #ctl.on{opacity:1;pointer-events:auto}
+body.fpx #ctl,body.fpx #bar,body.fpx #xClose,body.fpx #go{display:none!important}
 #ctl input{display:block;width:100%;margin:0 0 10px;accent-color:#e8c46a;height:22px}
 #ctl .row{display:flex;align-items:center;justify-content:center;gap:22px}
 #ctl button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font:800 15px 'Barlow Condensed',sans-serif;flex-direction:column;line-height:1}
@@ -257,11 +260,11 @@ let OUT0=69.2;
   const tc=s=>s==="rouge"?"#d6322b":s==="blanc"?"#f5f7fc":"#5a6890";
   const nb=v=>typeof v==="number"?v:String(v);
   EJ.forEach((e,i)=>{ const tb=t0+1.3+i*per, two=e.ps.length>1;
-    const g=document.createElement("div"); g.className="a"; g.style.cssText="left:0;top:0;width:1080px;height:1920px;overflow:hidden"; ST.appendChild(g);
+    const g=document.createElement("div"); g.className="a"; g.style.cssText="left:0;top:0;width:1080px;height:1920px;overflow:visible"; ST.appendChild(g);
     const add=(h,css,cls)=>{ const d=document.createElement("div"); d.className="a "+(cls||""); d.style.cssText=css; d.innerHTML=h; g.appendChild(d); return d; };
     /* fond : deux couleurs en diagonale (duel), sinon la couleur de son équipe */
     const c1=tc(e.ps[0].team), c2=two?tc(e.ps[1].out?null:e.ps[1].team):c1;
-    add('<div style="position:absolute;inset:-200px;background:linear-gradient(115deg,'+c1+' 0 49.6%,#e8c46a 49.6% 50.4%,'+c2+' 50.4% 100%);opacity:.2"></div><div style="position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 45%,rgba(232,196,106,.18),rgba(0,0,0,0) 70%)"></div>',"left:0;top:0;width:1080px;height:1920px;opacity:1");
+    add('<div style="position:absolute;inset:-1600px;background:linear-gradient(115deg,'+c1+' 0 49.6%,#e8c46a 49.6% 50.4%,'+c2+' 50.4% 100%);opacity:.2"></div><div style="position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 45%,rgba(232,196,106,.18),rgba(0,0,0,0) 70%)"></div>',"left:0;top:0;width:1080px;height:1920px;opacity:1");
     /* demi-maillots en filigrane, collés aux bords de l'écran (gauche : équipe du 1er joueur ; droite : celle du 2e, ou du même joueur) */
     const jOf=p=>p&&!p.out?(p.team==="rouge"?D.jr:p.team==="blanc"?D.jw:null):null, jL=jOf(e.ps[0]), jR=two?jOf(e.ps[1]):jL;
     if(jL)add('<div style="width:100%;height:100%">'+jL+'</div>',"left:-520px;top:120px;width:1040px;height:1040px;opacity:.2");   /* gauche : en haut */
@@ -299,6 +302,8 @@ window.TEASER_BOOM=BOOM; window.TEASER_SFX=SFX; window.TEASER_BLING=BLING; windo
 function fit(){ const k=Math.min(innerWidth/1080,innerHeight/1920); ST.style.transform="scale("+k+")"; } addEventListener("resize",fit); fit();
 window.seek=t=>render(t); render(0);
 if(!window.TEASER_CAPTURE){
+  const FPP=(()=>{ try{ return window.parent!==window&&window.parent.FUT5V5_PLAYER||null; }catch(e){ return null; } })();
+  if(FPP)document.body.classList.add("fpx");   /* v70 : dans l'appli, un seul écran de chargement (celui de l'appli, avec le %) */
   /* ===== le son : tout est préchargé et décodé AVANT d'afficher « Lancer » (musique, voix, effets) ; lecture WebAudio calée à l'échantillon près ===== */
   const SRCW=(()=>{ try{ return (window.parent&&window.parent!==window&&window.parent.FUT5V5_TEASER_SRC)||window.FUT5V5_TEASER_SRC||{}; }catch(e){ return window.FUT5V5_TEASER_SRC||{}; } })();
   const FILE={card:"carte",whoosh:"whoosh",swoosh:"swoosh",stamp:"tampon",thump:"impact",clang:"clang",zap:"eclair",boom:"boom",thunder:"tonnerre",pop:"pop",ticks:"compteur",msg:"message",fire:"flammes-serie",bellK:"cloche",fireK:"flammes-note"};
@@ -315,7 +320,7 @@ if(!window.TEASER_CAPTURE){
   const go=document.createElement("div"); go.id="go"; go.innerHTML='<div class="mast" style="font-size:46px;letter-spacing:0;white-space:nowrap">LA GAZETTE</div><div style="opacity:.8">Édition d\'avant-match</div><b>…</b><span id="goTxt">Chargement… 0 %</span>'; document.body.appendChild(go);
   const x=document.createElement("button"); x.id="xClose"; x.type="button"; x.setAttribute("aria-label","Fermer"); x.textContent="✕"; document.body.appendChild(x);
   x.addEventListener("click",e=>{ e.stopPropagation(); stopAll(); toApp("close"); });
-  let done=0; const step=()=>{ done++; const t=document.getElementById("goTxt"); if(t)t.textContent="Chargement… "+Math.round(done/(need.length+2)*100)+" %"; };
+  let done=0; const step=()=>{ done++; const pc=Math.round(done/(need.length+2)*100), t=document.getElementById("goTxt"); if(t)t.textContent="Chargement… "+pc+" %"; toApp("p:"+pc); };
   const imgs=[...ST.querySelectorAll("img")].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve());
   const ready=Promise.all([
     Promise.all(imgs).then(step),
@@ -364,7 +369,13 @@ if(!window.TEASER_CAPTURE){
     pos=Math.min(scr.value/1000*DUR,DUR-.05); render(pos); ui(); show(true); });
   scr.addEventListener("change",()=>{ drag=false; if(wasPlaying)playFrom(pos); else { ui(); show(true); } });
   /* toucher l'écran (hors boutons) = pause / reprise */
-  document.addEventListener("click",e=>{ if(!started||chip||e.target.closest("#ctl,#xClose,#end,#sndChip,#go"))return; toggle(); });
+  document.addEventListener("click",e=>{ if(FPP||!started||chip||e.target.closest("#ctl,#xClose,#end,#sndChip,#go"))return; toggle(); });
+  /* v70 : le lecteur commun de l'appli (façon YouTube) remplace la barre de contrôle de la Gazette */
+  if(FPP){ document.body.classList.add("fpx");
+    FPP(document,document.body,{dur:()=>DUR*1000,time:()=>now()*1000,seek:ms=>seekTo(ms/1000),paused:()=>paused||ended,
+      setPaused:b=>{ if(b)pause(); else if(ended)playFrom(0); else if(paused)playFrom(pos); },
+      muted:()=>!!(M&&M.gain.value<.01), setMuted:b=>{ if(M)M.gain.value=b?0:.62; },
+      top:{txt:"✕",fn:()=>{ stopAll(); toApp("close"); }}, active:()=>started&&!document.getElementById("go"), ignore:"button,#end,#sndChip"}); }
   /* v67 : la vidéo part toute seule dès que tout est chargé. Si le téléphone bloque le son (ouverture par la notif sans toucher l'écran),
      l'image démarre quand même et un petit bandeau « 🔊 Touche pour le son » branche le son au bon endroit */
   async function start(){ stopAll(); if(chip){ chip.remove(); chip=null; }
