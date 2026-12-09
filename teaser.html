@@ -82,7 +82,16 @@ svg.pitch{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #go b{transition:transform .2s}#go.ok b{animation:gzp 1.2s ease-in-out infinite}@keyframes gzp{50%{transform:scale(1.08)}}
 #xClose{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:10;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:700 20px/40px system-ui,sans-serif;cursor:pointer}
 #sndChip{position:fixed;left:calc(50% - 120px);width:240px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:11;border:0;border-radius:30px;padding:12px 0;background:#e8c46a;color:#081232;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
-#end{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;z-index:9}
+#ctl{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(3,6,26,.85) 40%);transition:opacity .25s;opacity:0;pointer-events:none}
+#ctl.on{opacity:1;pointer-events:auto}
+#ctl input{display:block;width:100%;margin:0 0 10px;accent-color:#e8c46a;height:22px}
+#ctl .row{display:flex;align-items:center;justify-content:center;gap:22px}
+#ctl button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font:800 15px 'Barlow Condensed',sans-serif;flex-direction:column;line-height:1}
+#ctl button[data-c="p"]{width:62px;height:62px;background:#e8c46a;color:#081232}
+#ctl button svg{width:22px;height:22px;fill:currentColor}#ctl button[data-c="p"] svg{width:28px;height:28px}
+#ctl .tm{position:absolute;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));color:#c9d3ee;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+#ctl.on~#bar,body.cOn #bar{opacity:0}
+#end{position:fixed;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;z-index:9}
 #end button{border:0;border-radius:30px;padding:12px 22px;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer;background:#e8c46a;color:#081232;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 #end button[data-a="x"]{background:rgba(255,255,255,.14);color:#fff}
 </style></head>
@@ -315,36 +324,65 @@ if(!window.TEASER_CAPTURE){
   let a0=null, t0p=null, live=[], ended=false, raf=0;
   const M=AC?AC.createGain():null, CMP=AC&&AC.createDynamicsCompressor?AC.createDynamicsCompressor():null;
   if(AC){ M.gain.value=.62; if(CMP){ CMP.threshold.value=-10; CMP.ratio.value=4; M.connect(CMP); CMP.connect(AC.destination); } else M.connect(AC.destination); }
-  const play=(n,at,gain,o)=>{ const b=BUF[n]; if(!b||!AC)return null; const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=gain; s.connect(g); g.connect(M);
+  const play=(n,at,gain,o)=>{ const b=BUF[n]; if(!b||!AC)return null; const now=AC.currentTime; if(now-at>b.duration/((o&&o.rate)||1)||(o&&o.stop&&at+o.stop<=now))return null; const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=gain; s.connect(g); g.connect(M);
     if(o&&o.rate)s.playbackRate.value=o.rate; s.start(Math.max(AC.currentTime,at),Math.max(0,AC.currentTime-at)); if(o&&o.stop)s.stop(at+o.stop); live.push(s); return {s,g}; };
   function stopAll(){ live.forEach(s=>{ try{ s.stop(); }catch(e){} }); live=[]; cancelAnimationFrame(raf); }
   /* tout le son est programmé d'un coup, calé sur a0 (début de la vidéo dans le temps du contexte audio) */
   function schedule(){ if(!AC||a0==null)return;
-    const mu=play("musique",a0,1); if(mu){ const g=mu.g.gain; g.setValueAtTime(.36,a0); g.setValueAtTime(.36,a0+9.9); g.linearRampToValueAtTime(.72,a0+10.15); g.setValueAtTime(.72,a0+DUR-3); g.linearRampToValueAtTime(0,a0+DUR); }
+    const mu=play("musique",a0,1); if(mu){ /* v67.1 : volume de la musique repris au bon niveau quand on avance / recule (jamais d'horaire dans le passé) */
+      const g=mu.g.gain, n0=AC.currentTime, r=Math.max(0,n0-a0), vol=x=>x<9.9?.36:x<10.15?.36+.36*(x-9.9)/.25:x<DUR-3?.72:Math.max(0,.72*(DUR-x)/3);
+      g.setValueAtTime(vol(r),Math.max(n0,a0)); if(r<10.15){ if(r<9.9)g.setValueAtTime(.36,a0+9.9); g.linearRampToValueAtTime(.72,a0+10.15); } if(r<DUR-3)g.setValueAtTime(.72,a0+DUR-3); g.linearRampToValueAtTime(0,a0+DUR); }
     play("buffer",a0+1.6,1.15);
     SFX.forEach(e=>{ const n=fileOf(e); if(!n)return; const gain=.9*(e.g||1)*(e.v||1);
       const o={}; if(e.k==="riser"){ const L=n==="riser"?2.4:1.1; o.rate=L/(e.d||L); } if(e.k==="ticks")o.stop=e.d||1.1; if(e.k==="pop")o.rate=1+(e.i||0)*.06;
       play(n,a0+e.t,gain,o); });
     BLING.forEach(b=>{ if(b>=0)play("ding",a0+b,.9); }); }
-  let chip=null;
+  let chip=null, snd=false, paused=false, pos=0, started=false, hideT=0;
+  /* v67.1 : pause / avancer / reculer. Toucher l'écran = pause ou reprise ; barre de contrôle (−5 s, pause, +5 s, curseur) */
+  const P='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>', L='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+  const ctl=document.createElement("div"); ctl.id="ctl";
+  ctl.innerHTML='<input type="range" min="0" max="1000" value="0" aria-label="Position"><div class="row"><button type="button" data-c="b" aria-label="Reculer de 5 secondes"><svg viewBox="0 0 24 24"><path d="M11 6V2L5 8l6 6V10a6 6 0 1 1-6 6H3a8 8 0 1 0 8-10z"/></svg></button><button type="button" data-c="p" aria-label="Pause">'+P+'</button><button type="button" data-c="f" aria-label="Avancer de 5 secondes"><svg viewBox="0 0 24 24"><path d="M13 6V2l6 6-6 6V10a6 6 0 1 0 6 6h2a8 8 0 1 1-8-10z"/></svg></button></div><span class="tm"></span>';
+  document.body.insertBefore(ctl,document.getElementById("bar"));
+  const scr=ctl.querySelector("input"), pb=ctl.querySelector('[data-c="p"]'), tm=ctl.querySelector(".tm");
+  const mmss=t=>{ t=Math.max(0,Math.round(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+  let drag=false;
+  const now=()=>paused||ended?pos:Math.min(clock(),DUR);
+  function ui(){ const t=now(); if(!drag)scr.value=Math.round(t/DUR*1000); tm.textContent=mmss(t)+" / "+mmss(DUR); document.getElementById("bar").style.width=Math.min(100,t/DUR*100)+"%";
+    pb.innerHTML=paused||ended?L:P; pb.setAttribute("aria-label",paused||ended?"Lecture":"Pause"); }
+  function show(keep){ ctl.classList.add("on"); clearTimeout(hideT); if(!keep&&!paused&&!ended)hideT=setTimeout(()=>{ if(!paused&&!ended&&!drag)ctl.classList.remove("on"); },2600); }
+  function playFrom(t){ stopAll(); t=Math.max(0,Math.min(t,DUR-.05)); ended=false; paused=false; const E2=document.getElementById("end"); if(E2)E2.remove();
+    if(snd&&AC){ try{ AC.resume(); }catch(e){} a0=AC.currentTime+.05-t; try{ schedule(); }catch(e){ console.warn("son",e); } } else a0=null;
+    t0p=performance.now()-t*1000; pos=t; loop(); show(); }
+  function pause(){ if(paused||ended||!started)return; pos=Math.min(clock(),DUR); stopAll(); paused=true; render(pos); ui(); show(true); }
+  function seekTo(t){ t=Math.max(0,Math.min(t,DUR)); if(paused){ pos=Math.min(t,DUR-.05); render(pos); ui(); show(true); } else playFrom(t); }
+  const toggle=()=>{ if(!started)return; if(ended)playFrom(0); else if(paused)playFrom(pos); else pause(); };
+  ctl.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("button"); if(!b)return; const c=b.dataset.c;
+    if(c==="p")toggle(); else seekTo(now()+(c==="f"?5:-5)); if(!paused&&!ended)show(); });
+  let wasPlaying=false;
+  scr.addEventListener("pointerdown",e=>e.stopPropagation(),true);
+  scr.addEventListener("input",()=>{ if(!started)return; if(!drag){ drag=true; wasPlaying=!paused&&!ended; stopAll(); paused=true; const E2=document.getElementById("end"); if(E2)E2.remove(); ended=false; }
+    pos=Math.min(scr.value/1000*DUR,DUR-.05); render(pos); ui(); show(true); });
+  scr.addEventListener("change",()=>{ drag=false; if(wasPlaying)playFrom(pos); else { ui(); show(true); } });
+  /* toucher l'écran (hors boutons) = pause / reprise */
+  document.addEventListener("click",e=>{ if(!started||chip||e.target.closest("#ctl,#xClose,#end,#sndChip,#go"))return; toggle(); });
   /* v67 : la vidéo part toute seule dès que tout est chargé. Si le téléphone bloque le son (ouverture par la notif sans toucher l'écran),
      l'image démarre quand même et un petit bandeau « 🔊 Touche pour le son » branche le son au bon endroit */
-  async function start(){ stopAll(); ended=false; const E2=document.getElementById("end"); if(E2)E2.remove(); if(chip){ chip.remove(); chip=null; }
+  async function start(){ stopAll(); if(chip){ chip.remove(); chip=null; }
     let ok=false; if(AC){ try{ await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,350))]); }catch(e){} ok=AC.state==="running"; }
-    t0p=performance.now();
-    if(ok){ a0=AC.currentTime+.12; schedule(); }
-    else { a0=null; if(AC){ chip=document.createElement("button"); chip.type="button"; chip.id="sndChip"; chip.textContent="🔊 Touche pour le son"; document.body.appendChild(chip);
-      const on=()=>{ document.removeEventListener("pointerdown",on,true); AC.resume().then(()=>{ if(ended)return; const t=clock(); a0=AC.currentTime-t; schedule(); if(chip){ chip.remove(); chip=null; } }).catch(()=>{}); };
-      document.addEventListener("pointerdown",on,true); } }
-    toApp("seen"); loop(); }
+    snd=ok; started=true;
+    if(!ok&&AC){ chip=document.createElement("button"); chip.type="button"; chip.id="sndChip"; chip.textContent="🔊 Touche pour le son"; document.body.appendChild(chip);
+      const on=e=>{ document.removeEventListener("pointerdown",on,true); if(e&&e.target&&e.target.closest&&e.target.closest("#ctl,#xClose"))return document.addEventListener("pointerdown",on,true);
+        AC.resume().then(()=>{ snd=true; setTimeout(()=>{ if(chip){ chip.remove(); chip=null; } },0); if(!paused&&!ended&&!drag)playFrom(clock()); }).catch(()=>{}); };
+      document.addEventListener("pointerdown",on,true); }
+    toApp("seen"); playFrom(0); }
   const clock=()=>a0!=null&&AC&&AC.state!=="closed"?Math.max(0,AC.currentTime-a0):(performance.now()-t0p)/1000;
-  function loop(){ const t=clock(); render(Math.min(t,DUR)); document.getElementById("bar").style.width=Math.min(100,t/DUR*100)+"%";
+  function loop(){ const t=clock(); render(Math.min(t,DUR)); ui();
     if(t<DUR+.2)raf=requestAnimationFrame(loop); else finish(); }
-  function finish(){ if(ended)return; ended=true; const e=document.createElement("div"); e.id="end";
+  function finish(){ if(ended)return; ended=true; pos=DUR; stopAll(); ui(); show(true); const e=document.createElement("div"); e.id="end";
     e.innerHTML='<button type="button" data-a="re">↺ Revoir</button><button type="button" data-a="x">Fermer</button>'; document.body.appendChild(e);
-    e.querySelector('[data-a="re"]').addEventListener("click",start); e.querySelector('[data-a="x"]').addEventListener("click",()=>{ stopAll(); toApp("close"); }); }
-  /* appli en arrière-plan : on met tout en pause (son et image restent synchros) */
-  document.addEventListener("visibilitychange",()=>{ if(!AC)return; if(document.hidden)AC.suspend(); else if(a0!=null&&!ended)AC.resume(); });
+    e.querySelector('[data-a="re"]').addEventListener("click",ev=>{ ev.stopPropagation(); playFrom(0); }); e.querySelector('[data-a="x"]').addEventListener("click",ev=>{ ev.stopPropagation(); stopAll(); toApp("close"); }); }
+  /* appli en arrière-plan : la vidéo se met en pause (reprise d'un toucher) */
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden)pause(); });
   ready.then(()=>{ const t=document.getElementById("goTxt"); if(t)t.textContent="C'est parti !"; go.classList.add("ok"); setTimeout(()=>{ go.remove(); start(); },250); });
 }
 </script>
