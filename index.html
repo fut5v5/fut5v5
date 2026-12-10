@@ -7108,7 +7108,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       setTimeout(()=>{ if(ld.isConnected)ld.remove(); },25000);
     }catch(e){ ld.remove(); GZ_BUSY=false; toast("La Gazette n'a pas pu se charger : réessaie dans un instant."); }
   }
-  const GZ_VER="70.1"; let GZ_HOME=false;
+  const GZ_VER="70.2"; let GZ_HOME=false;
   window.addEventListener("message",e=>{ const a=e.data&&e.data.fut5v5teaser; if(!a)return;
     if(a==="seen"){ document.querySelectorAll(".gz-load").forEach(x=>x.remove()); }
     if(typeof a==="string"&&a.indexOf("p:")===0){ const t=document.querySelector(".gz-load .t"); if(t)t.textContent="Chargement… "+a.slice(2)+" %"; return; }
@@ -10199,6 +10199,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v70.2","10 déc. 2026","📱","iPhone : la Gazette pouvait encore se couper au hasard et ramener sur la page du match (l'iPhone recharge l'appli quand la vidéo prend trop de mémoire). La vidéo est maintenant dessinée directement à la taille de l'écran : 2 à 4 fois moins de mémoire graphique."],
     ["v70.1","9 déc. 2026","📱","iPhone : la Gazette se fermait toute seule après quelques secondes (le téléphone manquait de mémoire à cause des fonds agrandis pour le plein écran). Le plein écran est gardé, sans calques géants."],
     ["v70","9 déc. 2026","▶️","Un seul lecteur pour toutes les vidéos (Gazette, Hall of Fame, Team of the Season, MVP, rédac), façon YouTube : trait fin de progression, 1 toucher = les commandes (son, Passer / ✕, pause, curseur), double toucher = ±10 s (MVP et rédac : sans curseur). Plein écran, et un écran de chargement avant chaque vidéo pour qu'elle soit propre."],
     ["v69","9 déc. 2026","🎥","Gazette : bouton « 🎥 Gazette » sur le match seulement une fois la notif vraiment partie (orgas compris : l'aperçu est dans Admin) ; chaque Gazette est figée et se revoit sur le match terminé. Admin › Événements et notifications rangé par sujet, un seul Enregistrer ; Hall of Fame et TOTS ont leur propre interrupteur de notif."],
@@ -10795,7 +10796,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 70.1 · 9 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 70.2 · 10 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 

@@ -12,7 +12,8 @@ html,body{margin:0;height:100%;background:#03061a;overflow:hidden;-webkit-tap-hi
 #st{position:relative;width:1080px;height:1920px;flex:none;overflow:hidden;transform-origin:50% 50%;color:#fff;font-family:Barlow,system-ui,sans-serif;
  background:transparent}
 
-.a{position:absolute;will-change:transform,opacity;opacity:0}
+.a{position:absolute;opacity:0}
+.a.on{will-change:transform,opacity}   /* v70.2 : calque graphique seulement pour ce qui est à l'écran (mémoire iPhone) */
 .c{left:0;right:0;text-align:center}
 .bc{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
 .gold{color:#e8c46a}
@@ -121,7 +122,7 @@ function render(t){
     for(const q in k.p){ const [a,b]=k.p[q]; if(t<k.t0){ if(!(q in st))st[q]={v:a,t0:-1e9,pre:true}; continue; }
       const u=k.dur>0?Math.min(1,(t-k.t0)/k.dur):1, v=a+(b-a)*k.ez(u); if(!st[q]||st[q].pre||k.t0>=st[q].t0)st[q]={v,t0:k.t0}; } }
   S.forEach((st,el)=>{ const g=q=>st[q]?st[q].v:null;
-    const o=g("o"); if(o!=null){ const ov=Math.round(o*1000)/1000; if(el._o!==ov){ el._o=ov; el.style.opacity=ov; el.style.visibility=ov<=0?"hidden":""; } }
+    const o=g("o"); if(o!=null){ const ov=Math.round(o*1000)/1000; if(el._o!==ov){ el._o=ov; el.style.opacity=ov; el.style.visibility=ov<=0?"hidden":""; if(el.classList)el.classList.toggle("on",ov>0); } }
     const x=g("x")||0,y=g("y")||0,s=g("s"),r=g("r")||0,rx=g("rx")||0,sx=g("sx");
     const tf="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)"+(rx?" rotateX("+rx.toFixed(2)+"deg)":"")+(r?" rotate("+r.toFixed(2)+"deg)":"")+(s!=null?" scale("+s.toFixed(4)+")":"")+(sx!=null?" scaleX("+sx.toFixed(4)+")":"");
     if(el._tf!==tf){ el._tf=tf; el.style.transform=tf; } });   /* on n'écrit que ce qui change (fluidité sur téléphone) */
@@ -303,7 +304,7 @@ window.TEASER_BOOM=BOOM; window.TEASER_SFX=SFX; window.TEASER_BLING=BLING; windo
 /* v70.1 : les fonds qui débordent ne vont que jusqu'au bord de l'écran (--ex, --ey) : sur iPhone, des calques géants faisaient planter la vidéo */
 function fit(){ const k=Math.min(innerWidth/1080,innerHeight/1920), ex=Math.ceil(Math.max(0,(innerWidth/k-1080)/2)), ey=Math.ceil(Math.max(0,(innerHeight/k-1920)/2));
   /* la scène fait exactement la taille de l'écran et coupe tout ce qui dépasse ; le contenu 1080 × 1920 est centré dedans */
-  STO.style.width=(1080+2*ex)+"px"; STO.style.height=(1920+2*ey)+"px"; STO.style.transform="scale("+k+")"; STO.style.setProperty("--ex",ex+"px"); STO.style.setProperty("--ey",ey+"px"); } addEventListener("resize",fit); fit();
+  STO.style.width=(1080+2*ex)+"px"; STO.style.height=(1920+2*ey)+"px"; STO.style.zoom=k;   /* v70.2 : « zoom » au lieu de « scale » : sur iPhone, chaque calque est dessiné à la taille de l'écran et non à la taille de la scène (1080 × 1920) ×3 */ STO.style.setProperty("--ex",ex+"px"); STO.style.setProperty("--ey",ey+"px"); } addEventListener("resize",fit); fit();
 window.seek=t=>render(t); render(0);
 if(!window.TEASER_CAPTURE){
   const FPP=(()=>{ try{ return window.parent!==window&&window.parent.FUT5V5_PLAYER||null; }catch(e){ return null; } })();
