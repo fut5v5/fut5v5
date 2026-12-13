@@ -96,8 +96,9 @@ body.fpx #ctl,body.fpx #bar,body.fpx #xClose,body.fpx #go{display:none!important
 #ctl button svg{width:22px;height:22px;fill:currentColor}#ctl button[data-c="p"] svg{width:28px;height:28px}
 #ctl .tm{position:absolute;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));color:#c9d3ee;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:1px}
 #ctl.on~#bar,body.cOn #bar{opacity:0}
-#end{position:fixed;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;z-index:9}
-#end button{border:0;border-radius:30px;padding:12px 22px;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer;background:#e8c46a;color:#081232;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+/* v72 : Revoir / Fermer dans une barre à part, tout en bas, sur fond sombre : plus jamais à cheval sur un texte */
+#end{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;justify-content:center;align-items:center;z-index:9;padding:46px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(4,8,24,0),rgba(4,8,24,.94) 42%,#040818)}
+#end button{border:0;border-radius:30px;padding:13px 26px;min-width:130px;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer;background:#e8c46a;color:#081232;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 #end button[data-a="x"]{background:rgba(255,255,255,.14);color:#fff}
 </style></head>
 <body>
@@ -296,7 +297,7 @@ let OUT0=69.2;
 /* ---------- 9 : fin ---------- */
 { const t0=OUT0, a=E('<div class="kick"><span style="display:inline-block;transform:skew(10deg)">RENDEZ-VOUS</span></div><div class="big" style="font-size:110px;margin-top:40px">'+esc(D.jour)+'</div><div class="big gold" style="font-size:260px">'+esc(D.heure)+'</div>',"c","top:520px");
   const b=E('<div class="quip">🔮 Tes pronos, c\'est maintenant.<br>Après, c\'est trop tard.</div>',"c","top:1200px");
-  const w=E('<div class="mast" style="font-size:96px">LA GAZETTE</div><div class="bc" style="font:900 italic 60px/.9 Barlow Condensed;color:#e8c46a">FUT 5V5</div>',"c","top:1560px");
+  const w=E('<div class="mast" style="font-size:96px">LA GAZETTE</div><div class="bc" style="font:900 italic 60px/.9 Barlow Condensed;color:#e8c46a">FUT 5V5</div>',"c","top:1560px"); w.id="gzSig";
   T(a,t0,.5,{o:[0,1],s:[1.3,1]},"back"); BOOM.push(t0+.1); S(t0+.05,"boom"); T(b,t0+1,.4,{o:[0,1],y:[40,0]}); T(w,t0+1.6,.5,{o:[0,1]});
   T(black,t0+4.8,1.4,{o:[0,1]},"lin"); DUR=t0+6.3; }
 window.TEASER_BOOM=BOOM; window.TEASER_SFX=SFX; window.TEASER_BLING=BLING; window.TEASER_DUR=DUR;
@@ -360,7 +361,7 @@ if(!window.TEASER_CAPTURE){
   function ui(){ const t=now(); if(!drag)scr.value=Math.round(t/DUR*1000); tm.textContent=mmss(t)+" / "+mmss(DUR); document.getElementById("bar").style.width=Math.min(100,t/DUR*100)+"%";
     pb.innerHTML=paused||ended?L:P; pb.setAttribute("aria-label",paused||ended?"Lecture":"Pause"); }
   function show(keep){ ctl.classList.add("on"); clearTimeout(hideT); if(!keep&&!paused&&!ended)hideT=setTimeout(()=>{ if(!paused&&!ended&&!drag)ctl.classList.remove("on"); },2600); }
-  function playFrom(t){ stopAll(); t=Math.max(0,Math.min(t,DUR-.05)); ended=false; paused=false; const E2=document.getElementById("end"); if(E2)E2.remove();
+  function playFrom(t){ stopAll(); t=Math.max(0,Math.min(t,DUR-.05)); ended=false; paused=false; const E2=document.getElementById("end"); if(E2)E2.remove(); { const g=document.getElementById("gzSig"); if(g)g.style.top="1560px"; }
     if(snd&&AC){ try{ AC.resume(); }catch(e){} a0=AC.currentTime+.05-t; try{ schedule(); }catch(e){ console.warn("son",e); } } else a0=null;
     t0p=performance.now()-t*1000; pos=t; loop(); show(); }
   function pause(){ if(paused||ended||!started)return; pos=Math.min(clock(),DUR); stopAll(); paused=true; render(pos); ui(); show(true); }
@@ -394,7 +395,7 @@ if(!window.TEASER_CAPTURE){
   const clock=()=>a0!=null&&AC&&AC.state!=="closed"?Math.max(0,AC.currentTime-a0):(performance.now()-t0p)/1000;
   function loop(){ const t=clock(); render(Math.min(t,DUR)); ui();
     if(t<DUR+.2)raf=requestAnimationFrame(loop); else finish(); }
-  function finish(){ if(ended)return; ended=true; pos=DUR; stopAll(); ui(); show(true); const e=document.createElement("div"); e.id="end";
+  function finish(){ if(ended)return; ended=true; pos=DUR; stopAll(); ui(); show(true); { const g=document.getElementById("gzSig"); if(g)g.style.top="1400px"; }   /* v71.03 : la signature remonte au-dessus de la barre Revoir / Fermer */ const e=document.createElement("div"); e.id="end";
     e.innerHTML='<button type="button" data-a="re">↺ Revoir</button><button type="button" data-a="x">Fermer</button>'; document.body.appendChild(e);
     e.querySelector('[data-a="re"]').addEventListener("click",ev=>{ ev.stopPropagation(); playFrom(0); }); e.querySelector('[data-a="x"]').addEventListener("click",ev=>{ ev.stopPropagation(); stopAll(); toApp("close"); }); }
   /* appli en arrière-plan : la vidéo se met en pause (reprise d'un toucher) */

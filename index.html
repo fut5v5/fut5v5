@@ -581,6 +581,9 @@ body.viewer .bench.v65-nob,body.viewer .btitle.v65-nob{display:none}
 .v65-duo .v67-kn b{display:block;font:800 1.25rem/1.05 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .v65-duo .v67-kn small{display:block;margin-top:3px;font-size:.74rem;line-height:1.25;color:var(--muted)}.v65-duo .v67-kn small.v67-hide{display:none}
 .v65-duo .v67-kc .v67-chg{position:absolute;right:10px;bottom:5px;margin:0}
+.v65-duo .v67-kc .v71-det{right:auto;left:10px}
+.v67-kc .v71-det{margin-right:10px}
+.v71-vl{list-style:none;margin:0 0 10px;padding:0}.v71-vl li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.95rem}.v71-vl .m{width:26px;text-align:center}.v71-vl .n{flex:1;min-width:0;font-weight:700}.v71-vl b{color:var(--gold);white-space:nowrap}
 .v67-chg{display:inline-block;margin-top:6px;border:0;background:none;color:var(--muted);font:600 .74rem 'Barlow',sans-serif;text-decoration:underline;padding:2px 4px;cursor:pointer}
 .dmvp .v67-mvt{flex:1;min-width:0}.dmvp .v67-mvt .lab{display:block;color:var(--gold)!important;font:900 italic 1.7rem/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:.04em;margin-bottom:2px}.dmvp .v67-bic{flex:none;align-self:flex-start;font-size:2.8rem;line-height:1}
 .dmvp.v67-mv{position:relative}.dmvp.v67-mv .v67-bic{position:absolute;right:12px;top:10px}.dmvp.v67-mv .v67-mvt{padding-right:34px}.dmvp.v67-mv .v67-mvt b{color:var(--ink)}
@@ -738,6 +741,31 @@ body.v65-hasnav .app{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))
 #deleteMatch,#dDelete{display:block!important;width:auto!important;margin:16px auto 4px!important;padding:8px 18px!important;border-radius:999px!important;font-size:.9rem!important}
 /* v66 : boutons de suppression réservés aux orgas (le display:block!important ci-dessus passait par-dessus [hidden] et .admin-only) */
 #deleteMatch[hidden],#dDelete[hidden],body.viewer #deleteMatch,body.viewer #dDelete{display:none!important}
+/* v72 (démo) : onglet 🎬 Média */
+.v72-hled{margin:10px 0 0;border-top:1px solid var(--tile-line);padding-top:10px}.v72-hled h4{margin:12px 0 6px;font:800 15px/1.2 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold,#e8c46a)}
+.v72-vr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}.v72-vr>div{flex:1;min-width:0}.v72-vr b{display:block;font-size:13px}.v72-vr small{display:block;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v72-vr select{max-width:100%;width:100%;margin-top:4px}.v72-vr .pl{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--gold,#e8c46a);color:#081232;font-weight:900;font-size:15px}.v72-vr .pl.on{background:#4d74ff;color:#fff}
+.v72-vr .orga{color:var(--gold,#e8c46a);font-weight:800}.v72-hlbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.v72-hlbar label{display:flex;align-items:center;gap:6px;font-size:13px}
+.hl-card{background:var(--tile);border:1px solid var(--tile-line);border-radius:18px;overflow:hidden;margin:0 0 14px}.hl-card.off{opacity:.65}
+.hl-pv{position:relative;height:200px;padding-top:26px;box-sizing:border-box;background:radial-gradient(120% 90% at 50% 0%,#1d3a8a,#060c28 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.hl-pv:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 40px)}
+.hl-sc{position:relative;display:flex;align-items:center;gap:10px}.hl-sc .jsy{width:30px;height:30px;margin:0}.hl-sc b{font:900 italic 2.6rem/1 'Barlow Condensed',sans-serif;color:#fff}.hl-sc b span{color:#9fb0d6;margin:0 6px}
+.hl-cv{position:relative;display:flex;gap:6px}.hl-cv canvas{width:62px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));animation:hlFloat 3s ease-in-out infinite alternate}.hl-cv canvas:nth-child(2){animation-delay:-1s}.hl-cv canvas:nth-child(3){animation-delay:-2s}
+@keyframes hlFloat{from{transform:translateY(-3px)}to{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){.hl-cv canvas{animation:none}}
+.hl-tag{position:absolute;left:10px;top:10px;font:800 .8rem 'Barlow Condensed',sans-serif;letter-spacing:.12em;background:#e8c46a;color:#0c1a3d;padding:3px 8px;border-radius:6px}.hl-du{position:absolute;right:10px;bottom:8px;font:700 .8rem 'Barlow Condensed',sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:6px}
+.hl-gz{position:relative;text-align:center;font:900 italic 2.4rem/1 'Barlow Condensed',sans-serif;color:#fff;letter-spacing:-.01em}.hl-gz small{display:block;font:700 .8rem 'Barlow Condensed',sans-serif;letter-spacing:.3em;color:#e8c46a;margin-top:4px}
+.hl-tx{padding:10px 14px 4px}.hl-tx b{display:block;font:800 1.2rem 'Barlow Condensed',sans-serif}.hl-tx small{color:var(--muted);font-size:.85rem}
+.hl-ab{display:flex;gap:8px;padding:8px 14px 14px}.hl-ab button{flex:1;border:0;border-radius:12px;padding:10px 8px;background:var(--gold);color:#0c1a3d;font:800 1rem 'Barlow Condensed',sans-serif;cursor:pointer}.hl-ab button small{display:block;font:600 .7rem 'Barlow',sans-serif;opacity:.8}
+/* v72 : onglet Rédac (orgas) : « Revoir la rédac » à côté de « Supprimer ce match » */
+.v72-acts{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;margin:16px 0 4px}.v72-acts #dDelete{margin:0!important;padding:8px 13px!important;font-size:.84rem!important;white-space:nowrap}
+.v72-rdrev{border:1.5px solid #e8c46a;background:transparent;color:#e8c46a;border-radius:999px;padding:8px 13px;font-size:.84rem;white-space:nowrap;font-weight:700;cursor:pointer}.v72-rdrev[hidden],body.viewer .v72-rdrev{display:none!important}
+.rd-draft .v72-rv li span{display:block;margin:0;font-size:.85rem;color:var(--ink)}.rd-draft .v72-rv li span small{display:block}.rd-draft .v72-rv li>b{display:inline;font:800 .95rem 'Barlow Condensed',sans-serif;color:var(--ink);white-space:nowrap}.rd-draft .v72-rv li>b.up{color:#3fd27a}.rd-draft .v72-rv li>b.dn{color:#ff6a60}.rd-draft .v72-rv p{color:var(--ink)}
+.v72-rv{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:rgba(6,13,36,.35)}.v72-rv p{margin:0 0 4px;font-size:.85rem}.v72-rv ul{margin:0;padding:0;list-style:none}.v72-rv li{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;padding:3px 0;border-top:1px solid rgba(255,255,255,.08)}.v72-rv li small{color:var(--muted);display:block;font-size:.75rem}.v72-rv .up{color:#3fd27a}.v72-rv .dn{color:#ff6a60}
+.rd-pl.v72-chg{outline:2px solid #e8c46a;outline-offset:2px;border-radius:12px}.v72-nchip{position:absolute;top:6px;right:8px;font:800 .78rem 'Barlow Condensed',sans-serif;background:#e8c46a;color:#0c1a3d;border-radius:999px;padding:1px 8px}
+/* v72 : flop partagé : les cartes défilent toutes seules dans l'encart (même taille) */
+.v72-fst{position:relative;width:84px;margin:6px auto 2px;aspect-ratio:.72}.v72-fst canvas{position:absolute!important;inset:0;margin:0!important;width:100%!important;opacity:0;transform:translateX(18px) scale(.94);transition:opacity .45s,transform .45s}.v72-fst canvas.on{opacity:1;transform:none}.v72-fst canvas.out{opacity:0;transform:translateX(-18px) scale(.94)}
+.v72-fm{margin:4px 0 0;font-size:.82rem;color:#ffb0aa;background:rgba(229,72,63,.12);border-left:3px solid #ff6a60;border-radius:6px;padding:4px 8px}.v72-fm b{color:#ff6a60}
+.v72-dots{display:flex;justify-content:center;gap:5px;margin:3px 0 0}.v72-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.v72-dots i.on{background:#ff6a60}.rd-tfc .nm.v72-fade{transition:opacity .25s}.rd-tfc .v72-sub{font-size:.7rem;color:var(--muted);margin-top:2px}
 /* mode clair */
 :root[data-theme="light"] .jsy path[fill="#f5f7fc"]{stroke:#5a6a90;stroke-width:1.6}
 :root[data-theme="light"] .v65-pod .pts,:root[data-theme="light"] .v65-rk td b,:root[data-theme="light"] .v65-eq .w,:root[data-theme="light"] .v65-tm.is-me b,:root[data-theme="light"] .v65-hh b{color:#8a6512}
@@ -1380,12 +1408,12 @@ input[type="datetime-local"],input[type="search"],input[type="text"]{color-schem
   background:radial-gradient(50% 50% at 50% 50%,rgba(233,199,106,.0),transparent 70%);transition:all .6s ease}
 .mx.p-lights .mx-floor{border-color:rgba(233,199,106,.55);box-shadow:0 0 30px rgba(233,199,106,.35),inset 0 0 40px rgba(233,199,106,.25);
   background:radial-gradient(50% 50% at 50% 50%,rgba(233,199,106,.18),transparent 70%)}
-.mx-word{position:absolute;left:50%;bottom:13%;transform:translateX(-50%) scale(.6);white-space:nowrap;font-weight:900;font-style:italic;
+.mx-word{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:13%;transform:scale(.6);transform-origin:50% 100%;white-space:nowrap;font-weight:900;font-style:italic;
   font-size:min(38vw,230px);line-height:.85;letter-spacing:-.01em;padding:0 .16em 0 .06em;  /* marge à droite : l'italique du P déborde, sinon son arrondi n'est pas rempli */color:transparent;-webkit-text-stroke:2px rgba(233,199,106,.9);
   background:linear-gradient(180deg,#fff3c4 0%,#e9c76a 45%,#9c7318 100%);-webkit-background-clip:text;background-clip:text;opacity:0;
   transition:opacity .35s ease,transform .6s cubic-bezier(.2,.9,.3,1.2)}
-.mx.p-reveal .mx-word{opacity:.95;transform:translateX(-50%) scale(1)}
-.mx-door{position:absolute;left:50%;top:22%;width:4px;height:52%;transform:translateX(-50%);border-radius:40px;opacity:0;
+.mx.p-reveal .mx-word{opacity:.95;transform:scale(1)}
+.mx-door{position:absolute;left:calc(50% - 2px);top:22%;width:4px;height:52%;border-radius:40px;opacity:0;
   background:radial-gradient(50% 50% at 50% 50%,#fffdf2 0%,#fff1b8 45%,rgba(233,199,106,.0) 100%);box-shadow:0 0 60px 30px rgba(255,236,170,.45);transition:width .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .mx.p-door .mx-door{opacity:1;width:min(60vw,300px)}
 .mx.p-card .mx-door{opacity:.4;box-shadow:0 0 90px 10px rgba(255,236,170,.18)}
@@ -1413,7 +1441,7 @@ input[type="datetime-local"],input[type="search"],input[type="text"]{color-schem
 .mx-flame{display:none!important}
 @keyframes mxFlick{from{transform:scaleY(1) skewX(-2deg)}to{transform:scaleY(1.12) skewX(3deg)}}
 .mx.p-reveal .mx-flame{height:min(20vh,140px);opacity:1}
-.mx-stage{position:absolute;left:50%;top:25%;transform:translateX(-50%);z-index:3;opacity:0;transition:opacity .35s}
+.mx-stage{position:absolute;left:0;right:0;top:25%;display:flex;justify-content:center;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s}
 .mx.p-card .mx-stage{opacity:1}
 .mx-float{perspective:1100px;transform-style:preserve-3d;animation:mxFloat 1.6s ease-in-out infinite alternate}
 @keyframes mxFloat{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
@@ -1454,11 +1482,11 @@ input[type="datetime-local"],input[type="search"],input[type="text"]{color-schem
 .hf-paused *{animation-play-state:paused!important}
 .hf-pausetag{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);z-index:8;font:800 .9rem 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#e9c76a;background:rgba(5,12,32,.7);border:1px solid rgba(233,199,106,.5);border-radius:999px;padding:4px 12px}
 .hf-auto{display:block;margin-top:6px;font:600 .78rem 'Barlow',sans-serif;color:#c9d4f2;opacity:.8;text-align:center}
-.mx-tap{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:8;font:600 .85rem 'Barlow',sans-serif;color:#c9d4f2;opacity:.8}
+.mx-tap{position:absolute;left:0;right:0;text-align:center;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:8;font:600 .85rem 'Barlow',sans-serif;color:#c9d4f2;opacity:.8}
 
-.mx-stats{position:absolute;left:50%;top:calc(25% + min(44vw,215px)*1.405 + 76px);transform:translate(-50%,14px);z-index:4;display:flex;gap:6px;opacity:0;
+.mx-stats{position:absolute;left:0;right:0;margin:0 auto;justify-content:center;top:calc(25% + min(44vw,215px)*1.405 + 76px);transform:translateY(14px);z-index:4;display:flex;gap:6px;opacity:0;
   transition:opacity .4s .9s,transform .5s .9s cubic-bezier(.2,.9,.3,1.2);width:max-content;max-width:calc(100vw - 24px)}
-.mx.p-reveal .mx-stats{opacity:1;transform:translate(-50%,0)}
+.mx.p-reveal .mx-stats{opacity:1;transform:none}
 .mx-st{min-width:58px;padding:6px 8px 5px;border-radius:12px;background:rgba(8,18,48,.72);border:1px solid rgba(233,199,106,.55);text-align:center;
   box-shadow:0 6px 18px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .mx-st b{display:block;font-weight:900;font-size:min(6.4vw,28px);line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1671,7 +1699,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .hf.hf-fast *,.hf.hf-fast *:before,.hf.hf-fast *:after{transition:none!important}
 .hf.hf-meas .hf-scene,.hf.hf-meas .mx-fx{visibility:hidden}
 .hf .hf-ld{position:absolute;z-index:5}
-#evBox #evSave,#evBox #evTotsSave,#evBox #evRedacSave,#evBox #evGzSave{display:none!important}
+#evBox #evSave,#evBox #evTotsSave,#evBox #evRedacSave,#evBox #evGzSave,#evBox #evHlSave{display:none!important}
 .v69-rows{margin-top:6px}.v69-rows:empty{display:none}.v69-rows .v68-nr:first-child{border-top:1px solid var(--tile-line)}
 .v68-nf h4{margin:0 0 2px;font:800 1.2rem/1.1 'Barlow Condensed',sans-serif;display:flex;align-items:center;gap:8px}.v68-nf h4 span{font-size:1.2rem}
 .v68-nf>p.rg-status{margin:2px 0 6px}
@@ -1797,6 +1825,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .gz-play .pl{width:28px;height:28px;border-radius:50%;background:#0c1a3d;color:#e8c46a;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.gz-play .pl svg{width:16px;height:16px;fill:#e8c46a}
 .gz-play{font-size:1rem!important;letter-spacing:.07em!important;padding-right:18px!important}
 .v65-hero .gz-play span.t{color:inherit;font-size:inherit;white-space:nowrap}
+.rd-draft{border:2px dashed #e8c46a;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:rgba(232,196,106,.08)}.rd-draft b{display:block;font:800 1.1rem 'Barlow Condensed',sans-serif;color:#e8c46a}.rd-draft span{display:block;font-size:.85rem;color:var(--muted);margin:4px 0 8px}.rd-draft .row{display:flex;gap:6px;flex-wrap:wrap}.rd-draft .row button{margin:0}
+.rd-pl{position:relative}.rd-chk{position:absolute;right:8px;top:6px;font:700 .85rem 'Barlow',sans-serif;display:flex;gap:4px;align-items:center;background:var(--bg);border:1px solid var(--tile-line);border-radius:10px;padding:3px 8px}
 .gz-play.org{background:transparent;color:var(--gold-deep,#e8c46a);border:1.5px dashed rgba(232,196,106,.7);box-shadow:none}
 .gz-play.org .pl{background:rgba(232,196,106,.18);color:var(--gold-deep,#e8c46a)}
 .gz-btn.org{background:transparent;color:var(--gold-deep,#e8c46a);border:1.5px dashed rgba(232,196,106,.6);box-shadow:none}
@@ -1970,20 +2000,20 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .tots-row .rk{font:900 italic 1.4rem 'Barlow Condensed',sans-serif;color:var(--gold);width:22px;text-align:center}
 /* révélation du MVP de saison */
 .mx .ms{position:absolute;pointer-events:none}
-.mx .ms-tomb{left:50%;bottom:9%;width:min(56vw,240px);transform:translateX(-50%);z-index:4;transition:opacity .6s,transform .6s}
+.mx .ms-tomb{left:calc(50% - min(28vw,120px));bottom:9%;width:min(56vw,240px);z-index:4;transition:opacity .6s,transform .6s}
 .mx.s-halloween .mx-stage{transition:translate 1.4s cubic-bezier(.2,.7,.2,1),opacity .4s}
 .mx.s-halloween:not(.p-whirl) .mx-stage{translate:0 46vh;opacity:0}
 .mx.s-halloween.p-card:not(.p-whirl) .mx-stage{translate:0 22vh;opacity:1}
-.mx.s-halloween.p-reveal .ms-tomb{opacity:0;transform:translateX(-50%) translateY(60px)}
-.mx.s-halloween.p-whirl .ms-tomb{transform:translateX(-50%) translateY(6px) rotate(-3deg)}
+.mx.s-halloween.p-reveal .ms-tomb{opacity:0;transform:translateY(60px)}
+.mx.s-halloween.p-whirl .ms-tomb{transform:translateY(6px) rotate(-3deg)}
 .mx.s-halloween .ms-fog{left:-10%;right:-10%;bottom:0;height:34%;z-index:4;background:radial-gradient(60% 70% at 30% 100%,rgba(181,108,255,.45),transparent 70%),radial-gradient(60% 70% at 75% 100%,rgba(255,138,31,.3),transparent 70%);animation:msFog 6s ease-in-out infinite alternate}
 @keyframes msFog{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
 .mx.s-halloween .mx-bg{filter:hue-rotate(55deg) saturate(1.3)}
-.mx .ms-snow{left:50%;top:44%;width:min(46vw,200px);transform:translate(-50%,-50%);z-index:6}
+.mx .ms-snow{left:calc(50% - min(23vw,100px));top:calc(44% - min(46vw,200px)*.6875);width:min(46vw,200px);z-index:6}
 .mx .ms-snow svg{display:block;width:100%;height:auto}
 .mx.s-noel.p-panels .ms-snow svg{animation:msShiver .16s linear infinite}
 .mx.s-noel.p-card .ms-snow svg{animation:msShiver .09s linear infinite}
-.mx.s-noel.p-whirl .ms-snow{opacity:0;transform:translate(-50%,-50%) scale(1.6);transition:opacity .25s,transform .25s}
+.mx.s-noel.p-whirl .ms-snow{opacity:0;transform:scale(1.6);transition:opacity .25s,transform .25s}
 .mx.s-noel:not(.p-whirl) .mx-stage{opacity:0}
 .mx.s-noel .mx-stage{transition:opacity .3s}
 @keyframes msShiver{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-1.5deg)}50%{transform:translate(2px,-1px) rotate(1deg)}75%{transform:translate(-2px,0) rotate(-1deg)}100%{transform:translate(3px,1px) rotate(1.5deg)}}
@@ -2002,11 +2032,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .mx.p-sil .ms-fly{animation:msFly 3.6s cubic-bezier(.35,.1,.55,.9) .3s forwards}
 @keyframes msFly{0%{transform:translateX(-70vw) translateY(40px) rotate(-6deg)}50%{transform:translateX(30vw) translateY(0) rotate(-3deg)}100%{transform:translateX(120vw) translateY(-30px) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.mx.p-sil .ms-fly{animation-duration:6s}}
-.mx .ms-fish{left:50%;top:40%;transform:translate(-50%,-50%) scale(.4);opacity:0;z-index:7;text-align:center;color:#fff;font:900 italic 2.4rem/1 'Barlow Condensed',sans-serif;text-shadow:0 4px 18px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.mx .ms-fish{left:0;right:0;margin:0 auto;top:22%;transform:scale(.4);opacity:0;z-index:7;text-align:center;color:#fff;font:900 italic 2.4rem/1 'Barlow Condensed',sans-serif;text-shadow:0 4px 18px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s}
 .mx .ms-fish span{display:block;font-size:6rem;margin-bottom:6px}
 .mx .ms-fish small{display:block;margin-top:10px;font:700 1rem 'Barlow',sans-serif;text-transform:none}
 .mx .ms-fish{background:rgba(4,20,40,.72);padding:18px 20px;border-radius:24px;width:min(86vw,340px)}
-.mx .ms-fish.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mx .ms-fish.on{opacity:1;transform:scale(1)}
 @media (prefers-reduced-motion:reduce){.mx.s-noel .ms-snow svg{animation:none!important}.mx.s-halloween .ms-fog{animation:none}}
 /* ===== la rédac du match (v57) ===== */
 .rd-med{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;line-height:1;flex:none}
@@ -2584,6 +2614,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       <button type="button" class="chip" role="tab" id="dTabDet" data-t="det" aria-selected="true"><i class="sc-ic">📋</i>Détail</button>
       <button type="button" class="chip" role="tab" id="dTabCompo" data-t="compo" aria-selected="false"><i class="sc-ic">👕</i>Compo</button>
       <button type="button" class="chip" role="tab" id="dTabGk" data-t="gk" aria-selected="false"><i class="sc-ic">🧤</i>Gardiens</button>
+      <button type="button" class="chip" role="tab" id="dTabMd" data-t="media" aria-selected="false"><i class="sc-ic">🎬</i>Média</button>
       <button type="button" class="chip" role="tab" id="dTabRd" data-t="rd" aria-selected="false"><i class="sc-ic">📰</i>Rédac</button>
     </div>
     <div id="dPaneDet" role="tabpanel" aria-labelledby="dTabDet">
@@ -2597,6 +2628,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       <div id="dBest" hidden></div>
       <div class="v65-pronos" id="v65DPronos" hidden></div></div>
     <div id="dPaneGk" role="tabpanel" aria-labelledby="dTabGk" hidden><div id="dGkBox" hidden></div></div>
+    <div id="dPaneMd" role="tabpanel" aria-labelledby="dTabMd" hidden><div id="hlMedia"></div></div>
     <div id="dPaneRd" role="tabpanel" aria-labelledby="dTabRd" hidden><div id="v65Rd"></div></div>
     <div id="dPaneCompo" role="tabpanel" aria-labelledby="dTabCompo" hidden>
       <canvas id="dPitch" role="img" aria-label="Compositions du match"></canvas>
@@ -2607,7 +2639,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3z"/></svg>
       Renvoyer le compte rendu</button>
     <p class="share-msg" id="dShareMsg"></p>
-    <button type="button" class="danger-btn admin-only" id="dDelete">🗑️ Supprimer ce match</button>
+    <div class="v72-acts" id="v72Acts"><button type="button" class="v72-rdrev admin-only" id="v72RdRev" hidden>📰 Revoir la rédac</button><button type="button" class="danger-btn admin-only" id="dDelete">🗑️ Supprimer ce match</button></div>
     </div>
   </section>
 
@@ -2698,8 +2730,21 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
           <p class="rg-status" id="evRedacState" hidden></p>
         </div>
         <div class="v69-rows" data-g="redac"></div>
-        <div class="v654-ea"><button type="button" class="mvp-replay" id="evRedacSee">👁 Aperçu</button><button type="button" class="mvp-replay v654-go" id="evRedacGo" hidden>🚀 Publier</button></div>
+        <div class="v654-ea"><button type="button" class="mvp-replay" id="evRedacSee" title="Aperçu de l'animation des badges">🎬 Animation</button><button type="button" class="mvp-replay" id="evRedacPrep">📝 Préparer</button><button type="button" class="mvp-replay v654-go" id="evRedacGo" hidden>🚀 Publier</button></div>
         <p class="v654-ex" hidden>Après chaque match : une note sur 10, des badges et une vanne pour chaque joueur, écrites par l'appli. Notif perso pour les 10, générale pour les autres. Elle attend la fin du vote du MVP. « Publier » la publie tout de suite.</p>
+      </section>
+      <section class="v654-e" id="v69sHl" data-t="apres">
+        <div class="v654-eh"><span class="ic" aria-hidden="true">🎬</span><div><b>Les highlights du match</b><small id="v72EvHl"></small></div><button type="button" class="v654-ei" aria-label="Comment ça marche" aria-expanded="false">i</button></div>
+        <div id="evHlCfg" hidden class="v654-es">
+          <div class="v654-er"><span>Sortie après le MVP</span><select id="evHlDelai" class="vote-sel v654-grow" aria-label="Sortie des highlights"></select></div>
+          <button type="button" class="notify-btn sz-save" id="evHlSave" hidden>💾 Enregistrer</button>
+        </div>
+        <div class="v654-er v72-hlm"><span>Match</span><select id="evHlMatch" class="vote-sel v654-grow" aria-label="Match des highlights"></select></div>
+        <p class="rg-status" id="evHlState"></p>
+        <div class="v69-rows" data-g="hl"></div>
+        <div class="v654-ea"><button type="button" class="mvp-replay" id="evHlSee">👁 Aperçu</button><button type="button" class="mvp-replay" id="evHlVox">🎙️ Phrases</button><button type="button" class="mvp-replay" id="evHlCat">🎧 Catalogue</button><button type="button" class="mvp-replay v654-go" id="evHlGo" hidden>🚀 Sortir + notif</button></div>
+        <div id="evHlEd" class="v72-hled" hidden></div>
+        <p class="v654-ex" hidden>La vidéo des temps forts du match (1 min 30 environ) : les buts dans l'ordre, les moments clés avec la voix d'un vrai commentateur, le fil du match, puis le tableau final (MVP, meilleur gardien, patron de la défense). Elle sort après la révélation du MVP, au délai choisi, avec une notif à tous ; elle se regarde ensuite dans le match, onglet 🎬 Média. Les orgas la voient avant : « Aperçu » la joue même sans MVP ni patron (leurs encarts sont grisés). « 🎙️ Phrases » montre la phrase prévue à chaque moment et permet d'en choisir une autre ; « 🎧 Catalogue » fait écouter toutes les phrases, rangées par usage. « 🚀 Sortir + notif » la sort tout de suite.</p>
       </section>
       <section class="v654-e" id="v69sAdj" data-t="apres">
         <div class="v654-eh"><span class="ic" aria-hidden="true">⚖️</span><div><b>Notes des cartes</b><small id="v69sAdjSt"></small></div><button type="button" class="v654-ei" aria-label="Comment ça marche" aria-expanded="false">i</button></div>
@@ -2984,10 +3029,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     if(route==="tots-ceremonie"){ history.replaceState(null,"",location.pathname+location.search); route=""; setTimeout(()=>autoTots(true),started?300:2000); }
     const rdSec=document.getElementById("redac"); if(rdSec)rdSec.hidden=!/^redac-/.test(route);
     if(/^redac-/.test(route)){ const mid=route.slice(6); ["carte","match","historique","detail","stats","player","reglages","carnet","trophees","pronos","v65PrS","admin","adminPage"].forEach(x=>{ const s=document.getElementById(x); if(s)s.hidden=true; });
-      home.hidden=true; screen.hidden=true; window.scrollTo(0,0); if(started){ renderRedacPage(mid); autoRedac(false,mid); } else pendingRedac=mid; return; }
+      home.hidden=true; screen.hidden=true; window.scrollTo(0,0); if(started){ rdOpenLink(mid); } else pendingRedac=mid; return; }
     if(route==="tots"){ history.replaceState(null,"",location.pathname+location.search); route=""; setTimeout(()=>openTots(),started?300:1200); }
     if(route==="ajustements"){ history.replaceState(null,"",location.pathname+location.search); route=""; setTimeout(()=>{ if(isAdmin())openAdjust(); },started?300:1500); }
     if(/^gazette(-.+)?$/.test(route)){ const gid=route.length>8?route.slice(8):null; history.replaceState(null,"",location.pathname+location.search); route=""; setTimeout(()=>playGazette(gid,{fresh:true}),started?300:1800); }   /* v67 : notif de la Gazette ; à la fermeture, on retombe sur l'accueil */
+    if(/^hl-.+$/.test(route)){ const hid=route.slice(3); history.replaceState(null,"",location.pathname+location.search+"#m-"+hid); route="m-"+hid; setTimeout(()=>playHighlights(hid,null,{fresh:true}),started?400:1900); }   /* v72 : notif des highlights → le match, puis la vidéo */
     if(route==="farce"){ history.replaceState(null,"",location.pathname+location.search); route=""; setTimeout(()=>playPrank(),started?200:900); }
     if(/^vote-/.test(route)){ const vid=route.slice(5); history.replaceState(null,"",location.pathname+location.search+"#m-"+vid); route="m-"+vid;
       if(started)setTimeout(()=>openVote(vid),200); else pendingVote=vid; }
@@ -4845,10 +4891,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   const liveMinLabel=()=>(M.start&&isPausedLive(M.live)?"❚❚ Pause · ":"")+liveMinute()+"'";   /* v63 */
   let dTab="det";
   /* v65 : 4 onglets (Détail, Compo, Gardiens, Rédac) ; en direct : Détail et Compo seulement */
-  const D_TABS=[["det","dTabDet","dPaneDet"],["compo","dTabCompo","dPaneCompo"],["gk","dTabGk","dPaneGk"],["rd","dTabRd","dPaneRd"]];
-  function setDTab(t){ const live=!!(detailRec&&detailRec.live); if(live&&(t==="gk"||t==="rd"))t="det"; dTab=t; $("#v65DTabs").style.setProperty("--n",live?2:4);
-    D_TABS.forEach(([k,b,p])=>{ $("#"+b).setAttribute("aria-selected",t===k?"true":"false"); $("#"+p).hidden=t!==k; if(k==="gk"||k==="rd")$("#"+b).hidden=live; });
+  const D_TABS=[["det","dTabDet","dPaneDet"],["compo","dTabCompo","dPaneCompo"],["gk","dTabGk","dPaneGk"],["media","dTabMd","dPaneMd"],["rd","dTabRd","dPaneRd"]];
+  function setDTab(t){ const live=!!(detailRec&&detailRec.live); if(live&&(t==="gk"||t==="rd"||t==="media"))t="det"; dTab=t; $("#v65DTabs").style.setProperty("--n",live?2:5);
+    D_TABS.forEach(([k,b,p])=>{ $("#"+b).setAttribute("aria-selected",t===k?"true":"false"); $("#"+p).hidden=t!==k; if(k==="gk"||k==="rd"||k==="media")$("#"+b).hidden=live; });
+    if(t==="media"&&detailRec)try{ hlMedia(detailRec); }catch(e){ console.warn(e); }
     if(t==="compo"&&detailRec)drawDetailPitch(detailRec);
+    { const rv=$("#v72RdRev"); if(rv)rv.hidden=!(t==="rd"&&!live&&detailRec&&isAdmin()&&rdOf(detailRec.id)); }
     if(t==="rd"&&detailRec){ const B=$("#v65Rd"); if(rdOf(detailRec.id))renderRedacPage(detailRec.id,B); else B.innerHTML='<p class="v65-empty">📰 Pas encore de rédac pour ce match. Elle tombe le lendemain du match.</p>'; } }
   D_TABS.forEach(([k,b])=>$("#"+b).addEventListener("click",()=>setDTab(k)));
   v65Swipe($("#detail"),"[id^=dPane]",()=>D_TABS.map(x=>x[0]).filter(k=>!$("#"+D_TABS.find(y=>y[0]===k)[1]).hidden),()=>dTab,k=>{ setDTab(k); window.scrollTo({top:Math.min(window.scrollY,$("#v65DTabs").offsetTop-8)}); });
@@ -4989,6 +5037,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       box.appendChild(t);
       const bt=document.createElement("div"); bt.className="v67-mbt";
       const rv=document.createElement("button"); rv.type="button"; rv.className="v67-rv"; rv.textContent="▶ Revoir"; rv.setAttribute("aria-label","Revoir la révélation du MVP"); rv.addEventListener("click",()=>{ lastReveal={id:"",t:0}; playMvpReveal(rec); }); bt.appendChild(rv);
+      if(rec.vote&&rec.vote.mc&&Object.keys(rec.vote.mc).length){ const dt=document.createElement("button"); dt.type="button"; dt.className="v67-chg"; dt.textContent="Détail"; dt.addEventListener("click",e=>{ e.stopPropagation(); v71MvpPop(rec); }); bt.appendChild(dt); }
       const ch=document.createElement("button"); ch.type="button"; ch.className="v67-chg admin-only"; ch.textContent="Changer"; ch.addEventListener("click",setMvp); bt.appendChild(ch);
       box.insertAdjacentHTML("beforeend",'<span class="v67-bic" aria-hidden="true">⭐</span>'); box.classList.add("v67-mv"); t.appendChild(bt);
     }
@@ -4997,6 +5046,20 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     $("#dShareMsg").textContent="";
   }
   /* ===== v63 : détail d'un match terminé : patron de la défense, correction des buts, rédac revue ===== */
+  /* v71 : « Détail » des votes (MVP et patron de la défense) : petite fenêtre, jamais qui a voté pour qui */
+  function v71VotePop(title,rows,foot){ const ov=document.createElement("div"); ov.className="sinfo-ov"; ov.setAttribute("role","dialog");
+    ov.innerHTML='<div class="sinfo-pop"><h2></h2><ol class="v71-vl"></ol><p></p><button type="button" class="sinfo-ok">Fermer</button></div>';
+    ov.querySelector("h2").textContent=title; ov.querySelector("p").textContent=foot||"";
+    const ol=ov.querySelector("ol"); if(!rows.length)ol.innerHTML='<li>Aucun vote enregistré pour ce match.</li>';
+    rows.forEach((x,i)=>{ const li=document.createElement("li"); li.innerHTML='<span class="m"></span><span class="n"></span><b></b>'; li.querySelector(".m").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
+      li.querySelector(".n").textContent=x.name; li.querySelector("b").textContent=x.txt; ol.appendChild(li); });
+    const close=()=>ov.remove(); ov.addEventListener("click",e=>{ if(e.target===ov)close(); }); ov.querySelector(".sinfo-ok").addEventListener("click",close); document.body.appendChild(ov); }
+  const v71Nm=id=>{ const p=byId(id); return p?p.name:"?"; };
+  function v71PatronPop(rec){ const dp=((rec.vote&&rec.vote.dp)||[]);
+    v71VotePop("🛡️ Podium de la défense",dp.map(x=>({name:v71Nm(x.id),txt:x.c+" vote"+(x.c>1?"s":"")+" · "+x.v+" pt"+(x.v>1?"s":"")})),
+      "Chaque votant classe jusqu'à 3 joueurs : 1er = 3 pts, 2e = 2 pts, 3e = 1 pt. « Votes » = nombre de bulletins qui le citent."); }
+  function v71MvpPop(rec){ const mc=(rec.vote&&rec.vote.mc)||{}, L=Object.keys(mc).sort((a,b)=>mc[b]-mc[a]);
+    v71VotePop("⭐ Votes du MVP",L.map(id=>({name:v71Nm(id),txt:mc[id]+" vote"+(mc[id]>1?"s":"")})),"Un bulletin par joueur du match, pas pour soi-même. Égalité : buts + passes du match, puis la victoire."); }
   function renderPatronBox(rec,live){
     const box=$("#v63PatronBox"); if(!box)return;
     const ids=patronOf(rec);
@@ -5008,19 +5071,21 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     /* v66 (08/12) : sous le nom, ses votes (voix du podium et nombre de bulletins qui le citent) ; plus de 2e / 3e ici */
     try{ const w=((rec.vote&&rec.vote.dp)||[]).find(x=>ids.indexOf(String(x.id))>=0); const e=document.createElement("small"); e.className="v67-ks";
       e.textContent=w?w.c+" vote"+(w.c>1?"s":"")+" · "+w.v+" pts au podium":ids.length?(rec.vote&&!rec.vote.none?"élu par le vote":"désigné par un orga"):""; if(e.textContent)box.querySelector(".v67-kn").appendChild(e); }catch(e){}
+    if(((rec.vote&&rec.vote.dp)||[]).length){ const d=document.createElement("button"); d.type="button"; d.className="v67-chg v71-det"; d.textContent="Détail"; d.addEventListener("click",e=>{ e.stopPropagation(); v71PatronPop(rec); }); box.appendChild(d); }
     if(isAdmin()){ const b=document.createElement("button"); b.type="button"; b.className="v67-chg admin-only"; b.id="v63PatronSet"; b.textContent=ids.length?"Changer":"🛡️ Désigner";
       b.addEventListener("click",()=>openPatronSheet(rec,{title:"🛡️ Patron de la défense",skipLabel:"Pas de patron",sel:ids.length===1?ids[0]:null,goLabel:sel=>sel===null?"Choisis un joueur":"Enregistrer",
         done:sel=>{ closeSheet(); const pt=sel?[sel]:[]; rec.patron=pt; renderDetail(rec);
-          api("setPatron",ADMIN.code,rec.id,pt).then(()=>toast("🛡️ "+(sel?byId(sel).name+" : patron de la défense.":"Pas de patron pour ce match.")+(rdOf(rec.id)?" La rédac est déjà sortie : touche « 📰 Revoir la rédac ».":""))).catch(e=>toast("Patron non enregistré : "+errMsg(e))); }}));
+          api("setPatron",ADMIN.code,rec.id,pt).then(()=>toast("🛡️ "+(sel?byId(sel).name+" : patron de la défense.":"Pas de patron pour ce match.")+(rdOf(rec.id)?" La rédac est déjà sortie : onglet Rédac › « 📰 Revoir la rédac ».":""))).catch(e=>toast("Patron non enregistré : "+errMsg(e))); }}));
       box.appendChild(b); }
   }
   function renderFixBtns(rec,live){
     const box=$("#v63Fix"); if(!box)return;
     box.hidden=live||!isAdmin(); if(box.hidden)return;
-    $("#v63FixGoals").hidden=!rec.goals.length; $("#v63RedacRev").hidden=!rdOf(rec.id);
+    $("#v63FixGoals").hidden=!rec.goals.length; $("#v63RedacRev").hidden=true;   /* v72 : déplacé dans l'onglet Rédac */
   }
   $("#v63FixGoals").addEventListener("click",()=>{ if(detailRec&&!detailRec.live)openFixGoals(detailRec); });
-  $("#v63RedacRev").addEventListener("click",()=>{ if(detailRec&&!detailRec.live)openRedacReview(detailRec); });
+  $("#v63RedacRev").addEventListener("click",()=>{ if(detailRec&&!detailRec.live)rdOpenReview(detailRec.id); });
+  $("#v72RdRev").addEventListener("click",()=>{ if(detailRec&&!detailRec.live)rdOpenReview(detailRec.id); });
   /* correction des buts : buteur (ou contre son camp), passeur, minute ; l'équipe de chaque but ne change pas */
   function openFixGoals(rec){
     const G=goalsSorted(rec).map(g=>Object.assign({},g)), G0=JSON.stringify(G), nm=id=>(byId(id)||{}).name||"?";
@@ -5047,7 +5112,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         try{ const res=await api("editGoals",ADMIN.code,rec.id,G.map(g=>({uid:g.uid,pid:g.pid||null,ast:g.ast||null,own:!!g.own,min:g.min})));
           rec.goals=(res.goals||G).map(g=>Object.assign({},g)); const mm=findMatch(rec.id); if(mm&&mm!==rec)mm.goals=rec.goals.map(g=>Object.assign({},g));
           closeSheet(); renderHome(); renderDetail(rec); toast("✏️ Buts corrigés.");
-          if(res.redac)afterSheet(()=>setTimeout(()=>openRedacReview(rec),250)); }
+          if(res.redac)afterSheet(()=>setTimeout(()=>rdOpenReview(rec.id),250)); }
         catch(e){ toast("Correction non enregistrée : "+errMsg(e)); upd(); } });
       body.appendChild(go); upd();
     });
@@ -7021,7 +7086,13 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   window.FUT5V5_TEASER={data:teaserData};
   /* maquette seulement : les démos des vidéos (simulation des notifs) */
   if(window.FUT5V5_MOCK)window.FUT5V5_DEMO={tots:o=>playTots(o),last:()=>{ const m=matches.find(x=>x.mvp); return m&&m.id; },next:()=>{ const d=teaserData(); return d&&d.id; },
-    redac:id=>{ location.hash="redac-"+id; setTimeout(()=>{ if(document.querySelector(".rv"))return; const R=rdList().find(r=>r.id===id); if(!R||!R.pl)return; const me=myId(), pid=R.pl[me]?me:Object.keys(R.pl)[0]; playRedacReveal(id,pid); },1600); }};
+    flop:async()=>{ const m=matches.filter(x=>rdOf(x.id)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0]; if(!m)return; RD_DRAFT=null; location.hash="redac-"+m.id; return; const x=await api("redacDraft",ADMIN.code,m.id,{}), d=x.draft, o=d.ord||Object.keys(d.pl), L=o.slice(-3), lo=d.pl[o[o.length-1]].n;
+      L.forEach(q=>d.pl[q].n=lo); d.flops=L; d.flop=L[L.length-1]; const nm=L.map(q=>{ const p=byId(q); return p?p.name:q; });
+      d.chapo=d.chapo.replace(/, ([^,]+?) la moins bonne \(([^)]+)\)\./,', '+nm.slice(0,-1).join(', ')+' et '+nm[nm.length-1]+' se partagent la moins bonne ($2), impossibles à départager.');
+      /* v72 : montrée comme une rédac publiée (en mémoire, maquette seulement) */
+      d.id=m.id; RD_DRAFT=null; const Lr=rdList(), k=Lr.findIndex(r=>r.id===m.id); if(k>=0)Lr[k]=Object.assign({},Lr[k],d); if(location.hash!=="#redac-"+m.id)location.hash="redac-"+m.id; else renderRedacPage(m.id); },
+    hl:(id,mu)=>{ location.hash="m-"+id; setTimeout(()=>{ const t=document.getElementById("dTabMd"); if(t)t.click(); setTimeout(()=>playHighlights(id,mu),400); },900); },
+    redac:id=>{ RD_NOTIF=true; RD_STALE=true; if(location.hash==="#redac-"+id)rdOpenLink(id); else location.hash="redac-"+id; }};
   /* ===== v67 : La Gazette d'avant-match (teaser vidéo du prochain match, web/teaser.html) =====
      Sortie : Admin › Événements (jour : J, veille, 2, 3 ou 7 jours avant ; heure), notif « gazette » envoyée par le script.
      Ouverture (notif, bouton de la carte du prochain match, aperçu orgas) : données fraîches + photos chargées, puis la page se charge
@@ -7108,7 +7179,107 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       setTimeout(()=>{ if(ld.isConnected)ld.remove(); },25000);
     }catch(e){ ld.remove(); GZ_BUSY=false; toast("La Gazette n'a pas pu se charger : réessaie dans un instant."); }
   }
-  const GZ_VER="70.2"; let GZ_HOME=false;
+  const GZ_VER="70.2"; let GZ_HOME=false; const HL_VER="71.03";
+  /* ===== v72 (démo) : les highlights du match (highlights.html, même moteur et même lecteur que la Gazette) =====
+     Après la révélation du MVP. Données calculées ici : buts dans l'ordre avec le score, moments clés (points), phrases de commentaire écrites. */
+  const HL_BEAT={tunetank:{per:.5805,off:.255},blesk:{per:.6037,off:.186}}, HL_MUSIC={tunetank:"Musique Tunetank",blesk:"Musique Blesksound"};
+  const hlPick=(a,seed)=>{ let h=0; for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0; return a[h%a.length]; };
+  /* v72 : les deux musiques en alternance, un match sur deux (dans l'ordre des matchs terminés) */
+  function hlMusic(rec){ const L=matches.filter(m=>!m.live).slice().sort((a,b)=>new Date(a.date)-new Date(b.date)), i=L.findIndex(m=>m.id===rec.id); return (i<0?0:i)%2?"blesk":"tunetank"; }
+  /* v72 : sortie = après la révélation du MVP et le délai (le script renvoie settings.hlOut) ; les orgas la voient toujours (aperçu) ; ancien script : dès le MVP */
+  const hlRel=rec=>!!rec&&!rec.live&&!!(rec.goals&&rec.goals.length)&&(Array.isArray(SETTINGS&&SETTINGS.hlOut)?SETTINGS.hlOut.indexOf(String(rec.id))>=0:!!rec.mvp);
+  function hlData(rec,music,opt){ opt=opt||{};
+    const nm=id=>{ const p=byId(id); return p?p.name:"?"; }, side=x=>x==="rouge"?"rouge":"blanc", eq=x=>x==="rouge"?"les Couleurs":"les Blancs";
+    const G=[]; let b=0,r=0; rec.goals.slice().sort((x,y)=>(x.min||0)-(y.min||0)).forEach(g=>{ if(g.side==="rouge")r++; else b++; G.push({min:g.min||0,side:side(g.side),pid:g.pid||null,ast:g.ast||null,own:!!g.own,b,r}); });
+    /* v5 : séries (buts d'affilée de la même équipe) et « enfin » (l'autre équipe marque après une longue série) */
+    G.forEach((g,i)=>{ const p=G[i-1]; g.run=p&&p.side===g.side?p.run+1:1; g.brk=p&&p.side!==g.side?p.run:0; });
+    const fin={blanc:sc(rec,"blanc"),rouge:sc(rec,"rouge")}, win=fin.rouge>fin.blanc?"rouge":fin.blanc>fin.rouge?"blanc":null, dur=rec.duree||Math.max(60,...G.map(g=>g.min));
+    /* points de chaque but (moments clés) */
+    const cnt={}, worst={blanc:0,rouge:0}, P=[]; let lastLead=-1;
+    G.forEach((g,i)=>{ const my=g.side==="rouge"?g.r:g.b, op=g.side==="rouge"?g.b:g.r, d1=my-op, d0=d1-1; let pts=0, tag="", type="";
+      if(g.pid&&!g.own)cnt[g.pid]=(cnt[g.pid]||0)+1;
+      const add=(p,t,ty)=>{ if(p>pts){ pts=p; tag=t; type=ty; } };
+      if(i===0)add(3,"OUVERTURE DU SCORE","open");
+      if(d1===0)add(worst[g.side]>=3?6:3,worst[g.side]>=3?"LA REMONTADA":"ÉGALISATION",worst[g.side]>=3?"remo":"egal");
+      if(d0===0&&d1===1)add(g.min>=dur-10?5:4,"PRISE D'AVANCE","lead");
+      if(g.pid&&!g.own&&[3,5,10].indexOf(cnt[g.pid])>=0)add(cnt[g.pid]===10?5:cnt[g.pid]===5?4:3,cnt[g.pid]===3?"TRIPLÉ":cnt[g.pid]===5?"QUINTUPLÉ":"10 BUTS !","hat");
+      if(g.own)add(3,"CONTRE SON CAMP","csc");
+      { let k=0; for(let j=i;j>=0&&G[j].side===g.side;j--)k++; if(k>=3&&k<=4&&G[i-k+1]&&g.min-G[i-k+1].min<=6)add(2,k+" DE SUITE","streak"); }
+      if(g.run>=5&&(!G[i+1]||G[i+1].side!==g.side))add(g.run>=7?6:5,g.run+" BUTS D'AFFILÉE","runmax");
+      if(g.brk>=5)add(4,"ENFIN !","enfin");   /* série : 3 buts ou plus d'affilée en peu de temps */
+      if(i===G.length-1)add(2,"LE DERNIER MOT","last");
+      ["blanc","rouge"].forEach(x=>{ const m=x==="rouge"?g.r-g.b:g.b-g.r; worst[x]=Math.max(worst[x],-m); });
+      if(d0===0&&d1===1&&g.side===win)lastLead=i; P.push({i,pts,tag,type}); });
+    if(lastLead>0){ const x=P[lastLead]; x.pts=6; x.tag="LE BUT DE LA VICTOIRE"; x.type="win"; }
+    else if(lastLead===0){ const x=P[0]; x.pts=5; x.type="openwin"; }   /* devant dès le 1er but, jamais rejoints */
+    const nk=Math.max(3,Math.min(7,Math.round(G.length/5))), K=[], perType={}, hatOf={};
+    P.filter(x=>x.pts>0).sort((a,c)=>c.pts-a.pts||a.i-c.i).forEach(x=>{ if(K.length>=nk)return; const g=G[x.i];
+      if(K.some(y=>Math.abs(y.i-x.i)===1&&G[y.i].pid===g.pid))return;
+      if(x.type==="hat"){ if(hatOf[g.pid])return; hatOf[g.pid]=1; }   /* un seul cap par joueur */
+      if((perType[x.type]||0)>=2)return; perType[x.type]=(perType[x.type]||0)+1; K.push(x); });
+    K.sort((a,c)=>a.i-c.i);
+    const turn=K.find(x=>x.type==="win")||K.find(x=>x.type==="remo")||K.slice().reverse().find(x=>x.type==="lead"||x.type==="egal")||K.find(x=>x.type==="hat"&&/10|QUINT/.test(x.tag));
+    const COM={open:["{n} ouvre le bal.","Et c'est {n} qui débloque le compteur !","Premier coup de canon : {n}."],
+      egal:["{n} remet les pendules à l'heure.","Tout est à refaire : {n} égalise !","{n} recolle {e} au score."],
+      lead:["{n} fait passer {e} devant !","Le match bascule : {n} donne l'avantage à {e}.","{n} prend les choses en main."],
+      win:["Le but qui tue : {n} offre la victoire à {e}.","{n}, le but de la gagne.","C'est {n} qui fait basculer le match pour de bon."],
+      openwin:["{n} ouvre le score… et {e} ne seront plus jamais rejoints.","Premier but signé {n} : {e} ne lâcheront plus l'avance."],
+      remo:["Mené de {x} buts… et {n} ramène {e} à hauteur !","La remontada, signée {n}."],
+      hat:["{k} buts pour {n} : rien ne l'arrête.","{n} en est à {k} : la soirée est à lui.","Et de {k} pour {n} !"],
+      hat3:["Triplé pour {n} ! Le chapeau est pour lui 🎩","Et de trois pour {n} : triplé !"],
+      streak:["{e} enchaînent : {x} buts de suite !","Ça déroule pour {e} : {x} d'affilée."],
+      runmax:["{x} buts d'affilée sans réponse : {e} écrasent tout !","{x} à la suite… {e} ont mis le feu."],
+      enfin:["Enfin ! {e} trouvent la faille après {x} buts encaissés de suite.","Ouf ! {e} mettent fin à la série noire ({x} buts de suite)."],
+      csc:["Aïe… {n} trompe son propre gardien.","Le cadeau de {n} : contre son camp !"],
+      last:["{n} met le point final.","Dernier mot pour {n}."]};
+    const AST=["Caviar de {a}","Servi sur un plateau par {a}","Passe décisive de {a}","Offert par {a}"];
+    const keys=K.map(x=>{ const g=G[x.i], nb=G.slice(0,x.i+1).filter(z=>z.pid===g.pid&&!z.own).length, sx=(()=>{ let k=0; for(let j=x.i;j>=0&&G[j].side===g.side;j--)k++; return k; })(), ty=x.type==="hat"&&nb===3?"hat3":x.type, txt=hlPick(COM[ty]||COM.open,rec.id+x.i).replace(/\{n\}/g,g.pid?nm(g.pid):"Quelqu'un").replace(/\{e\}/g,eq(g.side)).replace(/\{x\}/g,x.type==="streak"||x.type==="runmax"?sx:x.type==="enfin"?g.brk:"3").replace(/\{k\}/g,nb);
+      return {i:x.i,type:x.type,tag:x.tag,turn:x===turn,com:txt.charAt(0).toUpperCase()+txt.slice(1),astTxt:g.ast?hlPick(AST,rec.id+"a"+x.i).replace("{a}",nm(g.ast)):""}; });
+    /* cartes (images) des joueurs présents */
+    const ids=rec.present.filter(id=>rec.team[id]), cards={}, names={};
+    ids.forEach(id=>{ const p=byId(id); if(!p)return; names[id]=p.name; try{ const c=document.createElement("canvas"); drawCard(c,p,.6); cards[id]=c.toDataURL("image/png"); }catch(e){} });
+    const lay=Object.values(rec.layout||{}), teams={blanc:[],rouge:[]};
+    ["blanc","rouge"].forEach(x=>{ teams[x]=ids.filter(id=>side(rec.team[id])===x).sort((a,c)=>(lay.indexOf(a)<0)-(lay.indexOf(c)<0)).slice(0,5).map(id=>({id,name:names[id]||"?"})); });
+    const gl={}, as={}; G.forEach(g=>{ if(g.pid&&!g.own)gl[g.pid]=(gl[g.pid]||0)+1; if(g.ast)as[g.ast]=(as[g.ast]||0)+1; });
+    const top=(o)=>Object.entries(o).sort((a,c)=>c[1]-a[1])[0];
+    const stars=[]; const tg=top(gl), ta=top(as);
+    if(tg)stars.push({id:tg[0],k:"⚽ Meilleur buteur",v:"×"+tg[1]}); if(ta)stars.push({id:ta[0],k:"🅰️ Meilleur passeur",v:"×"+ta[1]});
+    const pat=(rec.patron||[])[0]; if(pat)stars.push({id:pat,k:"🛡️ Patron de la défense",v:"🛡️"});
+    /* v6 : le tableau final : meilleur gardien et patron de la défense (sinon le meilleur buteur) */
+    const board=[]; try{ const kk=keeperMatch(rec); if(kk&&kk.best){ const o=kk.by[kk.best]; board.push({id:kk.best,k:"🧤 Meilleur gardien",v:svTxt(o.sv)}); } }catch(e){}
+    if(pat)board.push({id:pat,k:"🛡️ Patron de la défense",v:"🛡️"});
+    else if(opt.preview&&!(rec.patron&&rec.patron.length===0&&rec.mvp))board.push({id:null,k:"🛡️ Patron de la défense",v:"?",pending:true});   /* v72 : aperçu avant le vote : encart grisé */
+    if(board.length<2&&tg)board.push({id:tg[0],k:"⚽ Meilleur buteur",v:"×"+tg[1]});
+    const mv=rec.mvp?{id:rec.mvp,txt:"Élu homme du match"+(gl[rec.mvp]?" · "+gl[rec.mvp]+" but"+(gl[rec.mvp]>1?"s":""):"")}:opt.preview?{id:null,pending:true,txt:"Pas encore désigné"}:null;
+    const dd=new Date(rec.date);
+    return {id:rec.id,music,beat:HL_BEAT[music]||HL_BEAT.tunetank,jour:dd.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}),heure:dd.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h"),
+      dur,sc:fin,goals:G,keys,teams,cards,names,stars,mvp:mv,jw:JSY_W,jr:JSY_R,redac:!!rdOf(rec.id),vox:opt.vox||((SETTINGS&&SETTINGS.hlVox)||{})[rec.id]||{},board}; }
+  async function playHighlights(id,music,opt){ opt=opt||{};
+    if(GZ_BUSY||document.querySelector(".gz-frame"))return; GZ_BUSY=true; GZ_HOME=!!opt.home;
+    try{ if(!window.FUT5V5_GZ_AC)window.FUT5V5_GZ_AC=new (window.AudioContext||window.webkitAudioContext)(); window.FUT5V5_GZ_AC.resume(); }catch(e){}
+    const ld=document.createElement("div"); ld.className="gz-load"; ld.innerHTML='<b>HIGHLIGHTS</b><span>Le résumé du match</span><i></i><span class="t">Chargement des données…</span>'; document.body.appendChild(ld);
+    try{ if(opt.fresh){ try{ await Promise.race([refreshData(),new Promise(r=>setTimeout(r,8000))]); }catch(e){} }
+      const rec=matches.find(m=>m.id===id); if(!rec||!rec.goals||!rec.goals.length){ ld.remove(); GZ_BUSY=false; toast("Pas de highlights pour ce match."); return; }
+      ld.querySelector(".t").textContent="Chargement des photos…"; try{ await waitPhotos(rec.present,5000); }catch(e){}
+      ld.querySelector(".t").textContent="Préparation…"; await new Promise(r=>setTimeout(r,30));
+      if(!opt.preview&&!isAdmin()&&!window.FUT5V5_MOCK&&!hlRel(rec)){ ld.remove(); GZ_BUSY=false; toast("Les highlights de ce match ne sont pas encore sortis."); return; }
+      window.FUT5V5_HL_PLANONLY=false; window.FUT5V5_HL_DATA=hlData(rec,music||hlMusic(rec),{preview:!!opt.preview||!rec.mvp,vox:opt.vox});
+      const f=document.createElement("iframe"); f.className="gz-frame"; f.title="Les highlights du match"; f.setAttribute("allow","autoplay");
+      if(window.FUT5V5_HL_HTML)f.srcdoc=window.FUT5V5_HL_HTML; else f.src="highlights.html?v="+HL_VER;
+      document.body.appendChild(f); document.body.style.overflow="hidden"; GZ_BUSY=false; setTimeout(()=>{ if(ld.isConnected)ld.remove(); },25000);
+    }catch(e){ ld.remove(); GZ_BUSY=false; toast("Les highlights n'ont pas pu se charger : réessaie dans un instant."); } }
+  /* onglet 🎬 Média du match : les highlights (après la révélation du MVP), puis la Gazette d'avant-match */
+  function hlMedia(rec){ const B=$("#hlMedia"); if(!B)return; const live=!!rec.live, rel=hlRel(rec), adm=isAdmin()&&!live&&!!(rec.goals&&rec.goals.length), ok=rel||adm, gz=!!(typeof gzRel==="function"&&gzRel(rec));
+    const sb=sc(rec,"blanc"), sr=sc(rec,"rouge"), gl={}; rec.goals.forEach(g=>{ if(g.pid&&!g.own)gl[g.pid]=(gl[g.pid]||0)+1; });
+    const tops=Object.entries(gl).sort((a,c)=>c[1]-a[1]).slice(0,3);
+    let h='<div class="hl-card'+(ok?'':' off')+'"><div class="hl-pv"><div class="hl-sc">'+JSY_W+'<b>'+sb+'<span>–</span>'+sr+'</b>'+JSY_R+'</div><div class="hl-cv">'+tops.map(()=>'<canvas></canvas>').join("")+'</div><span class="hl-tag">▶ HIGHLIGHTS</span><span class="hl-du">≈ 1:30</span></div>'+
+      '<div class="hl-tx"><b>Les highlights du match</b><small>'+(rel?'Les buts, les moments clés et les voix des commentateurs, puis le MVP.':ok?'Pas encore sortis : aperçu réservé aux orgas'+(rec.mvp?'.':' (MVP et patron grisés).'):'Ils sortent après la révélation du MVP.')+'</small></div>'+
+      (ok?'<div class="hl-ab"><button type="button" data-m="">'+(rel?'▶ Regarder':'👁 Aperçu (orgas)')+'</button></div>':'')+'</div>';
+    h+='<div class="hl-card gz'+(gz?'':' off')+'"><div class="hl-pv"><div class="hl-gz">LA GAZETTE<small>Édition d\'avant-match</small></div><span class="hl-tag">▶ GAZETTE</span><span class="hl-du">≈ 1:15</span></div><div class="hl-tx"><b>Revoir la Gazette</b><small>'+(gz?'Le teaser d\'avant-match, tel qu\'il est sorti.':'Pas de Gazette pour ce match.')+'</small></div>'+(gz?'<div class="hl-ab"><button type="button" data-g="1">▶ Revoir la Gazette</button></div>':'')+'</div>';
+    B.innerHTML=h;
+    B.querySelectorAll(".hl-cv canvas").forEach((c,i)=>{ const p=byId(tops[i][0]); if(p)drawCard(c,p,.36); });
+    B.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>playHighlights(rec.id,null,{preview:!rel})));
+    const g=B.querySelector("[data-g]"); if(g)g.addEventListener("click",()=>playGazette(rec.id,{frozen:true})); }
   window.addEventListener("message",e=>{ const a=e.data&&e.data.fut5v5teaser; if(!a)return;
     if(a==="seen"){ document.querySelectorAll(".gz-load").forEach(x=>x.remove()); }
     if(typeof a==="string"&&a.indexOf("p:")===0){ const t=document.querySelector(".gz-load .t"); if(t)t.textContent="Chargement… "+a.slice(2)+" %"; return; }
@@ -7141,10 +7312,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     fin:[["compte_rendu",null,"tous"],["mon_match",null,"joueurs du match"],["paliers",null,"concernés"]],
     mvp:[["mvp_vote","Au coup de sifflet final.","joueurs du match"],["a_vote",null,"orgas"],["a_mvp","@a_mvp","orgas"],["mvp","Quand le MVP est désigné.","tous"]],
     redac:[["redac","Note, badges, vanne (+ points des pronos).","tous"]],
+    hl:[["highlights","Quand les highlights sortent (après la révélation du MVP).","tous"]],
     adj:[["a_ajust",null,"orgas"]],
     hof:[["hof","À l'ouverture de la cérémonie.","tous"]],
     tots:[["tots","À l'ouverture de la soirée.","tous"],["@tots_men","Mentions de la soirée","concernés"]]};
-  const NF_NAME={gazette:"Notif de sortie",redac:"Notif de la rédac",hof:"Notif de la cérémonie",tots:"Notif de la soirée",rappel_veille:"Rappel de la veille",rappel_2h:"Rappel juste avant",pronos:"Ouverture et rappel",a_vote:"Votes reçus",mvp:"Révélation du MVP",a_ajust:"Ajustements à revoir"};
+  const NF_NAME={gazette:"Notif de sortie",highlights:"Notif de sortie",redac:"Notif de la rédac",hof:"Notif de la cérémonie",tots:"Notif de la soirée",rappel_veille:"Rappel de la veille",rappel_2h:"Rappel juste avant",pronos:"Ouverture et rappel",a_vote:"Votes reçus",mvp:"Révélation du MVP",a_ajust:"Ajustements à revoir"};
   function nfSel(id,opts,val,lab){ return '<select class="vote-sel" data-nf="'+id+'" aria-label="'+lab+'">'+opts.map(([v,t])=>'<option value="'+v+'"'+(String(v)===String(val)?" selected":"")+'>'+t+'</option>').join("")+'</select>'; }
   const NF_HOURS=Array.from({length:24},(_,h)=>[h,h+" h"]);
   const NF_J=[[0,"le jour J"],[1,"la veille"],[2,"2 jours avant"]];
@@ -7177,7 +7349,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const note=$("#v69NfOld"); if(note)note.hidden=!!srv;
     v69SaveVis(); }
   /* v69 : un seul bouton « 💾 Enregistrer » pour tout (réglages des événements + notifs) */
-  const V69_SAVES=["#evSave","#evTotsSave","#evRedacSave","#evGzSave"];
+  const V69_SAVES=["#evSave","#evTotsSave","#evRedacSave","#evGzSave","#evHlSave"];
   function v69SaveVis(){ const sv=$("#v68NfSave"); if(!sv)return; const h=!(nfDraft||V69_SAVES.some(q=>{ const b=$(q); return b&&!b.hidden; })); if(sv.hidden!==h)sv.hidden=h; }   /* jamais réécrit à l'identique : sinon l'observateur boucle */
   function nfTouch(){ if(!nfDraft)nfDraft=JSON.parse(JSON.stringify(nfCfg()||NF_DEF)); return nfDraft; }
   if($("#v68EvTabs"))$("#v68EvTabs").addEventListener("click",e=>{ const b=e.target.closest("button[data-t]"); if(!b)return; v68Tab=b.dataset.t; v68Notifs(); });
@@ -7208,6 +7380,84 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     try{ const r=await api("setEvents",ADMIN.code,{gazette:gzDraft}); SETTINGS=Object.assign({},SETTINGS,{events:r.events}); gzDraft=null; toast("Gazette : enregistré ✅"); }
     catch(err){ toast("Pas enregistré : "+errMsg(err)); } bt.disabled=false; renderGzEv(); try{ renderNext(); }catch(e){} });
   if($("#evGzSee"))$("#evGzSee").addEventListener("click",()=>playGazette(null,{preview:true}));
+  /* ===== v72 : Admin › Événements › Les highlights du match =====
+     Délai de sortie après la révélation du MVP, aperçu (même sans MVP ni patron : encarts grisés), sortie manuelle,
+     phrases des commentateurs par moment (setHlVox) et catalogue de toutes les phrases. */
+  const HL_DELAIS=[[0,"Tout de suite"],[15,"15 min après"],[30,"30 min après"],[60,"1 h après"],[120,"2 h après"],[240,"4 h après"]];
+  let hlDraft=null, hlSel=null, hlEdMode=null, hlCat=null, hlPlan=null, hlEdits={}, hlAud=null;
+  const hlCfg=()=>SETTINGS&&SETTINGS.events&&SETTINGS.events.highlights||null;
+  const hlMatches=()=>matches.filter(m=>!m.live&&m.goals&&m.goals.length).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,12);
+  const hlCur=()=>{ const L=hlMatches(); return L.find(m=>m.id===hlSel)||L[0]||null; };
+  const hlSrc=c=>{ const k="highlights/voix/"+c, W=window.FUT5V5_HL_SRC||{}; return W[k]||k+".mp3"; };
+  function hlStop(){ if(hlAud){ try{ hlAud.pause(); }catch(e){} hlAud.onended=null; hlAud=null; } document.querySelectorAll("#evHlEd .pl.on").forEach(b=>{ b.classList.remove("on"); b.textContent="▶"; }); }
+  function hlListen(clips,btn){ hlStop(); const L=clips.filter(Boolean); if(!L.length)return; let i=0; if(btn){ btn.classList.add("on"); btn.textContent="■"; }
+    const next=()=>{ if(i>=L.length){ hlStop(); return; } const a=new Audio(hlSrc(L[i++])); hlAud=a; a.onended=()=>setTimeout(()=>{ if(hlAud===a)next(); },350); a.play().catch(()=>hlStop()); }; next(); }
+  /* le plan des voix est calculé par la vidéo elle-même (highlights.html en mode « plan », caché) : une seule source de vérité */
+  function hlGetPlan(rec,vox){ return new Promise((res,rej)=>{ const old=document.querySelector(".hl-plan"); if(old)old.remove();
+    window.FUT5V5_HL_DATA=hlData(rec,hlMusic(rec),{preview:true,vox}); window.FUT5V5_HL_PLANONLY=true;
+    const f=document.createElement("iframe"); f.className="hl-plan"; f.setAttribute("aria-hidden","true"); f.style.cssText="position:fixed;left:-9999px;top:0;width:360px;height:640px;border:0;visibility:hidden";
+    const tm=setTimeout(()=>{ window.removeEventListener("message",on); f.remove(); window.FUT5V5_HL_PLANONLY=false; rej(new Error("délai")); },15000);
+    const on=e=>{ const d=e.data; if(!d||d.fut5v5teaser!=="plan")return; clearTimeout(tm); window.removeEventListener("message",on); f.remove(); window.FUT5V5_HL_PLANONLY=false; res(d.hl); };
+    window.addEventListener("message",on);
+    if(window.FUT5V5_HL_HTML)f.srcdoc=window.FUT5V5_HL_HTML; else f.src="highlights.html?v="+HL_VER; document.body.appendChild(f); }); }
+  function renderHlEv(){ const box=$("#evHlCfg"); if(!box)return; const srv=hlCfg(), dd=hlDraft||srv||{delai:30}; box.hidden=!srv;
+    const sd=$("#evHlDelai"); if(!sd.options.length)HL_DELAIS.forEach(([v,t])=>{ const o=document.createElement("option"); o.value=String(v); o.textContent=t; sd.appendChild(o); });
+    sd.value=String(dd.delai); $("#evHlSave").hidden=!hlDraft;
+    const L=hlMatches(), sm=$("#evHlMatch"), cur=hlCur(); const key=L.map(m=>m.id).join(",");
+    if(sm._k!==key){ sm._k=key; sm.innerHTML=L.map(m=>'<option value="'+m.id+'">'+v65E(new Date(m.date).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})+" · "+sc(m,"blanc")+"–"+sc(m,"rouge"))+'</option>').join(""); }
+    if(cur)sm.value=cur.id;
+    const out=Array.isArray(SETTINGS&&SETTINGS.hlOut)?SETTINGS.hlOut:null, pend=(SETTINGS&&SETTINGS.hlPending)||{}, st=$("#evHlState"), go=$("#evHlGo");
+    if(!cur){ st.textContent="Pas encore de match terminé avec des buts."; go.hidden=true; }
+    else if(!out){ st.textContent="Sortie automatique et notif disponibles après la mise à jour du script. En attendant, les highlights sont visibles dès le MVP."; go.hidden=true; }
+    else if(out.indexOf(cur.id)>=0){ st.textContent="✅ Sortis : visibles par tous dans le match (onglet 🎬 Média)."; go.hidden=true; }
+    else { const at=pend[cur.id]?new Date(pend[cur.id]):null;
+      st.textContent=at?"⏳ Sortie prévue le "+at.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"short"})+" à "+at.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h")+" (avec la notif).":cur.mvp?"Pas encore sortis : « 🚀 Sortir + notif » les sort maintenant.":"En attente du MVP : ils sortiront "+((HL_DELAIS.find(x=>x[0]===dd.delai)||["",""])[1].toLowerCase()+" la révélation du MVP").replace("tout de suite la","juste après la")+". Aperçu possible dès maintenant.";
+      go.hidden=false; }
+    const vx=cur&&((SETTINGS&&SETTINGS.hlVox)||{})[cur.id];
+    try{ const e=$("#v72EvHl"); if(e){ e.textContent=((HL_DELAIS.find(x=>x[0]===(srv||dd).delai)||[0,""])[1]+" le MVP").replace("Tout de suite le","Juste après le")+(vx&&Object.keys(vx).length?" · phrases choisies":""); e.classList.add("on"); } }catch(e){}
+    hlRenderEd(); }
+  function hlRenderEd(){ const ed=$("#evHlEd"); if(!ed)return; ed.hidden=!hlEdMode; if(!hlEdMode){ ed.innerHTML=""; return; }
+    if(!hlCat){ ed.innerHTML='<p class="rg-status">Chargement des phrases…</p>'; return; }
+    const C=hlCat, who=c=>C.vwho[String(c).split("-")[0]]||"", lab=c=>C.vlab[c]||c;
+    const opt=(sel,cat)=>{ const first=(C.vcat[cat]||[]); let h='<optgroup label="'+v65E(C.vcatn[cat]||cat)+'">'+first.map(c=>'<option value="'+c+'"'+(c===sel?" selected":"")+'>'+v65E(lab(c)+" — "+who(c))+'</option>').join("")+'</optgroup>';
+      const rest=Object.keys(C.vd).filter(c=>first.indexOf(c)<0).sort((a,b)=>lab(a).localeCompare(lab(b)));
+      h+='<optgroup label="Toutes les autres phrases">'+rest.map(c=>'<option value="'+c+'"'+(c===sel?" selected":"")+'>'+v65E(lab(c)+" — "+who(c))+'</option>').join("")+'</optgroup>'; return h; };
+    if(hlEdMode==="cat"){ let h='<div class="v72-hlbar"><b>🎧 Le catalogue : '+Object.keys(C.vd).length+' phrases</b></div>';
+      Object.keys(C.vcat).forEach(cat=>{ const L=C.vcat[cat]; if(!L.length)return;
+        h+='<h4>'+v65E(C.vcatn[cat]||cat)+' <button type="button" class="mvp-replay" data-pl="'+cat+'">▶ Tout écouter</button></h4>';
+        L.forEach(c=>{ h+='<div class="v72-vr"><button type="button" class="pl" data-c="'+c+'" aria-label="Écouter">▶</button><div><b>'+v65E(lab(c))+'</b><small>'+v65E(who(c))+' · '+(C.vd[c]||0).toFixed(1)+' s</small></div></div>'; }); });
+      ed.innerHTML=h;
+      ed.querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>hlListen(C.vcat[b.dataset.pl],null)));
+      ed.querySelectorAll(".pl[data-c]").forEach(b=>b.addEventListener("click",()=>{ if(b.classList.contains("on"))hlStop(); else hlListen([b.dataset.c],b); })); return; }
+    const P=hlPlan||[], cur=hlCur(); const dirty=Object.keys(hlEdits).length>0;
+    let h='<div class="v72-hlbar"><b>🎙️ Les phrases du '+v65E(cur?new Date(cur.date).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}):"")+'</b></div><p class="rg-status">Pour chaque moment, la phrase prévue (en or : choisie par un orga). Change-la dans la liste, ▶ pour l\'écouter, puis 💾.</p>';
+    P.forEach((x,i)=>{ const c=hlEdits[x.slot]||x.clip; h+='<div class="v72-vr"><button type="button" class="pl" data-i="'+i+'" aria-label="Écouter">▶</button><div><b>'+v65E(x.lab||x.slot)+' <small style="display:inline;opacity:.6">'+Math.floor(x.t/60)+':'+String(Math.floor(x.t%60)).padStart(2,"0")+'</small></b>'+
+      '<small class="'+(x.how==="orga"||hlEdits[x.slot]?"orga":"")+'">'+v65E(who(c))+(hlEdits[x.slot]?" · modifiée":x.how==="orga"?" · choisie par un orga":x.how==="omar"?" · Omar (demandé)":"")+'</small><select class="vote-sel" data-s="'+x.slot+'" aria-label="Phrase">'+opt(c,x.cat)+'</select></div></div>'; });
+    h+='<div class="v654-ea"><button type="button" class="mvp-replay" id="hlEdPlay">👁 Aperçu avec ces phrases</button><button type="button" class="mvp-replay v654-go" id="hlEdSave"'+(dirty?'':' disabled')+'>💾 Enregistrer</button><button type="button" class="mvp-replay" id="hlEdReset">↺ Phrases automatiques</button></div>';
+    ed.innerHTML=h;
+    ed.querySelectorAll(".pl[data-i]").forEach(b=>b.addEventListener("click",()=>{ if(b.classList.contains("on")){ hlStop(); return; } const x=P[+b.dataset.i]; hlListen([hlEdits[x.slot]||x.clip],b); }));
+    ed.querySelectorAll("select[data-s]").forEach(se=>se.addEventListener("change",()=>{ const x=P.find(y=>y.slot===se.dataset.s); if(x&&se.value!==x.clip)hlEdits[x.slot]=se.value; else delete hlEdits[se.dataset.s]; hlListen([se.value],se.closest(".v72-vr").querySelector(".pl")); const sv=$("#hlEdSave"); if(sv)sv.disabled=!Object.keys(hlEdits).length; }));
+    const full=()=>{ const m={}; P.forEach(x=>{ const c=hlEdits[x.slot]||x.clip; if(c)m[x.slot]=c; }); return m; };
+    $("#hlEdPlay").addEventListener("click",()=>{ hlStop(); if(cur)playHighlights(cur.id,null,{preview:true,vox:full()}); });
+    $("#hlEdSave").addEventListener("click",async()=>{ if(!cur)return; const bt=$("#hlEdSave"); bt.disabled=true;
+      try{ const r=await api("setHlVox",ADMIN.code,cur.id,full()); SETTINGS=Object.assign({},SETTINGS,{hlVox:r.hlVox}); hlEdits={}; toast("Phrases enregistrées ✅"); await hlOpenEd("vox"); }
+      catch(err){ bt.disabled=false; toast("Pas enregistré : "+errMsg(err)); } });
+    $("#hlEdReset").addEventListener("click",async()=>{ if(!cur)return; try{ const r=await api("setHlVox",ADMIN.code,cur.id,{}); SETTINGS=Object.assign({},SETTINGS,{hlVox:r.hlVox}); hlEdits={}; toast("Retour aux phrases automatiques"); await hlOpenEd("vox"); }catch(err){ toast("Pas enregistré : "+errMsg(err)); } }); }
+  async function hlOpenEd(mode){ hlStop(); if(hlEdMode===mode&&mode==="cat"&&hlCat){ hlEdMode=null; hlRenderEd(); return; } hlEdMode=mode; hlEdits={}; hlRenderEd(); const cur=hlCur(); if(!cur){ hlEdMode=null; hlRenderEd(); return; }
+    try{ await waitPhotos(cur.present,3000); }catch(e){}
+    try{ const d=await hlGetPlan(cur,((SETTINGS&&SETTINGS.hlVox)||{})[cur.id]||{}); hlCat=d; hlPlan=d.plan; }catch(e){ toast("Les phrases n'ont pas pu se charger."); hlEdMode=null; }
+    hlRenderEd(); }
+  if($("#evHlDelai"))$("#evHlDelai").addEventListener("change",()=>{ hlDraft={delai:+$("#evHlDelai").value}; renderHlEv(); });
+  if($("#evHlMatch"))$("#evHlMatch").addEventListener("change",()=>{ hlSel=$("#evHlMatch").value; const m=hlEdMode; hlEdMode=null; renderHlEv(); if(m)hlOpenEd(m); });
+  if($("#evHlSave"))$("#evHlSave").addEventListener("click",async()=>{ if(!hlDraft)return; const bt=$("#evHlSave"); bt.disabled=true;
+    try{ const r=await api("setEvents",ADMIN.code,{highlights:hlDraft}); SETTINGS=Object.assign({},SETTINGS,{events:r.events}); hlDraft=null; toast("Highlights : enregistré ✅"); }
+    catch(err){ toast("Pas enregistré : "+errMsg(err)); } bt.disabled=false; renderHlEv(); });
+  if($("#evHlSee"))$("#evHlSee").addEventListener("click",()=>{ const m=hlCur(); if(!m){ toast("Pas encore de match terminé avec des buts."); return; } playHighlights(m.id,null,{preview:true}); });
+  if($("#evHlVox"))$("#evHlVox").addEventListener("click",()=>{ if(hlEdMode==="vox"){ hlStop(); hlEdMode=null; hlRenderEd(); } else hlOpenEd("vox"); });
+  if($("#evHlCat"))$("#evHlCat").addEventListener("click",()=>{ if(hlEdMode==="cat"){ hlStop(); hlEdMode=null; hlRenderEd(); } else hlOpenEd("cat"); });
+  if($("#evHlGo"))$("#evHlGo").addEventListener("click",async()=>{ const m=hlCur(); if(!m)return; const bt=$("#evHlGo"); bt.disabled=true;
+    try{ const r=await api("hlRelease",ADMIN.code,m.id,true); SETTINGS=Object.assign({},SETTINGS,{hlOut:r.hlOut,hlPending:r.hlPending}); toast("🎬 Highlights sortis"+(r.sent?" · notif envoyée à "+r.sent:" ✅")); }
+    catch(err){ toast("Pas sortis : "+errMsg(err)); } bt.disabled=false; renderHlEv(); try{ if(detailRec&&detailRec.id===m.id)hlMedia(detailRec); }catch(e){} });
   async function playTots(opt){
     if(document.querySelector(".tots-frame,.gz-load"))return;
     { const L=vidLoad("TEAM OF THE SEASON","La soirée de fin de saison"); try{ L.t("Chargement des photos…"); await waitPhotos(roster.map(p=>p.id),8000); }catch(e){} await L.done(); }
@@ -7735,8 +7985,8 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   };
 
   /* ---------- dévoilement : la rédac → carte → note → tampon → badges un par un (toucher = pause) ---------- */
-  async function playRedacReveal(mid,pid,only,onEnd){ if(document.querySelector(".rv,.gz-load"))return;
-    try{ rdCtx(); }catch(e){} const L=vidLoad("LA RÉDAC","Édition du lendemain"); try{ L.t("Chargement des photos…"); if(pid)await waitPhotos([pid],5000); }catch(e){} await L.done();
+  async function playRedacReveal(mid,pid,only,onEnd){ if(document.querySelector(".rv")||rdBusy())return;
+    try{ rdCtx(); }catch(e){} const L=RD_COVER||vidLoad("LA RÉDAC","Édition du lendemain"); RD_COVER=null; try{ L.t("Chargement des photos…"); if(pid)await waitPhotos([pid],5000); }catch(e){} await L.done();
     return playRedacReveal0(mid,pid,only,onEnd); }
   function playRedacReveal0(mid,pid,only,onEnd){
     const R=rdOf(mid), x=R&&R.pl&&R.pl[pid], p=byId(pid); if(!x||document.querySelector(".rv"))return;
@@ -7804,13 +8054,27 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     rdMarkSeen(pid,only||null,only?null:mid); try{ rdDots(); }catch(e){}
   }
   /* 1re ouverture après la publication (ou toucher de la notif) : dévoilement pour les joueurs du match, une seule fois par téléphone */
+  /* v71 : notif de la rédac → toujours l'animation, une seule fois, quel que soit l'état de l'appli.
+     RD_NOTIF : ouverte par une notif (appli fermée : lien au démarrage ; appli ouverte ou en arrière-plan : message du service worker).
+     Appli en arrière-plan : données rechargées AVANT. RD_LOCK : jamais deux animations de suite. */
+  let RD_NOTIF=/^#redac-/.test(location.hash), RD_LOCK=0, RD_STALE=false;
+  /* v71.02 : depuis la notif, l'écran de chargement couvre tout de suite la page (pas de spoil), puis l'animation, puis la rédac */
+  let RD_COVER=null;
+  const rdBusy=()=>[...document.querySelectorAll(".mx,.tots-frame,.rv,.gz-frame,.gz-load")].some(e=>!RD_COVER||e!==RD_COVER.el);
+  const rdUncover=()=>{ if(RD_COVER){ try{ RD_COVER.el.remove(); }catch(e){} RD_COVER=null; } };
+  async function rdOpenLink(mid){ const fromNotif=RD_NOTIF; RD_NOTIF=false;
+    if(fromNotif&&myId()&&!RD_COVER&&!document.querySelector(".rv")){ try{ rdCtx(); }catch(e){} RD_COVER=vidLoad("LA RÉDAC","Édition du lendemain"); RD_COVER.t("Chargement de la rédac…"); const c=RD_COVER; setTimeout(()=>{ if(RD_COVER===c)rdUncover(); },20000); }
+    renderRedacPage(mid);
+    const me=myId(), R=rdOf(mid);
+    if(RD_STALE||!R||(me&&!R.pl[me])){ RD_STALE=false; try{ await Promise.race([refreshData(),new Promise(r=>setTimeout(r,7000))]); }catch(e){} if(location.hash==="#redac-"+mid)renderRedacPage(mid); }
+    if(!autoRedac(fromNotif,mid))rdUncover(); }
   function autoRedac(force,mid){
-    const me=myId(); if(!me)return false;
+    const me=myId(); if(!me)return false; if(Date.now()-RD_LOCK<30000)return false;
     const L=rdList().filter(r=>r.src!=="rattrapage"&&r.pl&&r.pl[me]&&rdMatch(r.id)).sort((a,b)=>+new Date(rdMatch(b.id).date)-+new Date(rdMatch(a.id).date));
     const R=mid?L.find(r=>r.id===mid):L[0]; if(!R)return false;
     const seen=rdLs(RD_SEEN); if(!force&&seen.indexOf(R.id)>=0)return false;
-    const go=()=>{ if(document.querySelector(".mx,.tots-frame,.rv")){ setTimeout(go,1500); return; }
-      const s=rdLs(RD_SEEN); if(!force&&s.indexOf(R.id)>=0)return; if(s.indexOf(R.id)<0){ s.push(R.id); rdSet(RD_SEEN,s); } playRedacReveal(R.id,me,null,()=>{ try{ renderRedacHome(me); }catch(e){} }); };
+    const go=()=>{ if(rdBusy()){ setTimeout(go,1500); return; } if(Date.now()-RD_LOCK<30000){ rdUncover(); return; }
+      const s=rdLs(RD_SEEN); if(!force&&s.indexOf(R.id)>=0){ rdUncover(); return; } if(s.indexOf(R.id)<0){ s.push(R.id); rdSet(RD_SEEN,s); } RD_LOCK=Date.now(); playRedacReveal(R.id,me,null,()=>{ try{ renderRedacHome(me); }catch(e){} }); };
     setTimeout(go,900); return true; }
 
   /* ---------- bloc d'accueil « Le mot de la rédac » : dernière rédac du joueur, jusqu'au match suivant ---------- */
@@ -7838,8 +8102,57 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 
   /* ---------- page de la rédac d'un match (#redac-<id>) ---------- */
   let RD_FILT="all";
+  /* v71 : brouillon d'une rédac réécrite (orgas) : visible seulement sur ce téléphone jusqu'à « Publier » */
+  let RD_DRAFT=null;
+  /* v71 : double validation (fenêtre), puis action */
+  function rdAsk(title,sub,okTxt,fn){ openSheet(title,sub,body=>{ const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent=okTxt;
+      b.addEventListener("click",async()=>{ b.disabled=true; try{ const next=await fn(); closeSheet(); if(typeof next==="function")afterSheet(next); }catch(e){ b.disabled=false; toast("Pas possible : "+errMsg(e)); } }); body.appendChild(b); }); }
+  /* v71 : après une publication : envoyer la notif « la rédac revoit sa copie » ? (au choix, pour n'importe quel match) */
+  /* v72 : « 📰 Revoir la rédac » : la rédac relit sa copie et propose ; tout s'ouvre en brouillon, l'orga garde la main */
+  async function rdOpenReview(mid){ toast("📰 La rédac relit sa copie…");
+    try{ const x=await api("redacReview",ADMIN.code,mid);
+      RD_DRAFT={mid,data:x.draft,salt:{},pub:true,rev:{changes:x.changes||[],top0:x.top0,flop0:x.flop0}};
+      if(location.hash!=="#redac-"+mid)location.hash="redac-"+mid; else renderRedacPage(mid); window.scrollTo(0,0); }
+    catch(e){ toast("Pas possible : "+errMsg(e)); } }
+  function rdAskNotif(mid,chg){ const rec=rdMatch(mid), C=(chg||[]).filter(c=>c&&c.p);
+    if(C.length){ const dt=rec?new Date(rec.date).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"";
+      openSheet("📣 Envoyer la notif ?","Rédac publiée. Tu peux prévenir tout le groupe (« La rédac revoit sa copie », match du "+dt+"), ou seulement les "+C.length+" joueur"+(C.length>1?"s":"")+" dont la rédac a changé (avec leur nouvelle note). « Annuler » = pas de notif.",body=>{
+        [["📣 Tout le groupe",null],["🎯 Seulement les "+C.length+" concerné"+(C.length>1?"s":""),C.map(c=>({p:c.p,n0:c.n0,n1:c.n1}))]].forEach(([t,only])=>{ const b=document.createElement("button"); b.type="button"; b.className="later"; b.textContent=t;
+          b.addEventListener("click",async()=>{ b.disabled=true; try{ const x=await api("redacNotifyCopy",ADMIN.code,mid,only); closeSheet(); toast("📣 Notif envoyée"+(x&&x.sent!=null?" ("+x.sent+")":"")); }catch(e){ b.disabled=false; toast("Pas possible : "+errMsg(e)); } }); body.appendChild(b); }); });
+      return; }
+    rdAskNotif0(mid); }
+  function rdAskNotif0(mid){ const rec=rdMatch(mid);
+    rdAsk("📣 Envoyer la notif ?","« 📰 La rédac revoit sa copie » à tout le groupe, avec la date du match"+(rec?" ("+new Date(rec.date).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+")":"")+". « Annuler » = publiée sans notif.","📣 Oui, envoyer la notif",async()=>{
+      const x=await api("redacNotifyCopy",ADMIN.code,mid); toast("📣 Notif envoyée"+(x&&x.sent!=null?" ("+x.sent+")":"")); }); }
+  /* v71 : ouvrir une rédac en brouillon (orgas) : d'abord la version actuelle (publiée, ou préparée, ou calculée si rien encore) */
+  async function rdOpenDraft(mid){ const cur=rdOf(mid);
+    if(cur)return rdOpenReview(mid);   /* v72 : rédac déjà sortie → même relecture que « 📰 Revoir la rédac » */
+    try{ if(cur){ RD_DRAFT={mid,data:JSON.parse(JSON.stringify(cur)),salt:{},pub:true}; }
+      else { const x=await api("redacDraft",ADMIN.code,mid,{}); RD_DRAFT={mid,data:x.draft,salt:{},pub:false,saved:!!x.saved}; }
+      if(location.hash!=="#redac-"+mid)location.hash="redac-"+mid; else renderRedacPage(mid); window.scrollTo(0,0); }
+    catch(e){ toast("Pas possible : "+errMsg(e)); } }
+  /* v72 : résumé de la relecture dans le bandeau du brouillon */
+  function v72RevHtml(D){ const C=D.rev.changes||[], R=D.data, f=x=>x==null?"–":rdFmt(x);
+    let h='</span><div class="v72-rv"><p><b style="display:inline;font:inherit;color:#e8c46a">📰 La rédac a relu sa copie.</b> '+(C.length?C.length+' joueur'+(C.length>1?'s':'')+' concerné'+(C.length>1?'s':'')+' (encadré'+(C.length>1?'s':'')+' en jaune) : note et texte proposés.':'Rien à corriger dans les chiffres : notes et textes sont ceux publiés.')+'</p><ul>';
+    C.forEach(c=>{ h+='<li><span>'+rdEsc(c.nom)+'<small>'+rdEsc(c.why||'')+'</small></span><b class="'+(c.n1>c.n0?'up':c.n1<c.n0?'dn':'')+'">'+f(c.n0)+' → '+f(c.n1)+'</b></li>'; });
+    if(D.rev.top0&&D.rev.top0!==R.top)h+='<li><span>🏆 Top<small>départage actuel</small></span><b>'+rdEsc(rdName(D.rev.top0))+' → '+rdEsc(rdName(R.top))+'</b></li>';
+    const fl1=R.flops&&R.flops.length>1?R.flops.map(rdName).join(", "):rdName(R.flop);
+    if(D.rev.flop0&&(D.rev.flop0!==R.flop||(R.flops&&R.flops.length>1)))h+='<li><span>🥶 Flop<small>départage actuel</small></span><b>'+rdEsc(rdName(D.rev.flop0))+' → '+rdEsc(fl1)+'</b></li>';
+    return h+'</ul><p style="margin:6px 0 0;color:var(--muted)">Tu gardes la main : coche et 🔄 réécris ce que tu veux, puis « ✅ Enregistrer et publier ».</p></div><span>'; }
+  /* v72 : flop partagé : les cartes des joueurs à égalité défilent toutes seules dans l'encart */
+  function v72FlopCarousel(box,R){ if(!box)return; const ids=R.flops.filter(q=>R.pl[q]); if(ids.length<2)return;
+    box.querySelector(".k").textContent="FLOP PARTAGÉ"; const old=box.querySelector("canvas"); const st=document.createElement("div"); st.className="v72-fst";
+    ids.forEach((q,i)=>{ const c=document.createElement("canvas"); const p=byId(q); if(p)drawCard(c,p,.5); if(!i)c.className="on"; st.appendChild(c); });
+    if(old)old.replaceWith(st); else box.insertBefore(st,box.querySelector(".nm"));
+    const nm=box.querySelector(".nm"), nn=box.querySelector(".nn"), dots=document.createElement("div"); dots.className="v72-dots"; dots.innerHTML=ids.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join("");
+    nm.classList.add("v72-fade"); const sub=document.createElement("div"); sub.className="v72-sub"; sub.textContent=ids.length+" à égalité, impossibles à départager";
+    nn.after(dots); dots.after(sub); const closer=R.pl[R.flop]&&R.pl[R.flop].fm?R.flop:null;
+    let i=0; const show=k=>{ nm.textContent=rdName(ids[k]); nn.textContent=rdFmt(R.pl[ids[k]].n); sub.textContent=closer&&ids[k]===closer?"🔻 ferme la marche":ids.length+" à égalité"+(closer?"":", impossibles à départager"); }; show(0);
+    const tm=setInterval(()=>{ if(!box.isConnected){ clearInterval(tm); return; } const C=st.querySelectorAll("canvas"), D=dots.querySelectorAll("i");
+      C[i].className="out"; D[i].className=""; i=(i+1)%ids.length; C[i].className="on"; D[i].className="on"; nm.style.opacity=0; setTimeout(()=>{ show(i); nm.style.opacity=1; },220);
+      setTimeout(()=>{ C.forEach((c,j)=>{ if(j!==i)c.className=""; }); },470); },2400); }
   function renderRedacPage(mid,B0){
-    const B=B0||$("#rdBody"); if(!B)return; const R=rdOf(mid), rec=rdMatch(mid);
+    const B=B0||$("#rdBody"); if(!B)return; const DR=!B0&&RD_DRAFT&&RD_DRAFT.mid===mid, R=DR?RD_DRAFT.data:rdOf(mid), rec=rdMatch(mid);
     if(B0&&(!R||!rec)){ B.innerHTML='<p class="v65-empty">📰 Pas encore de rédac pour ce match.</p>'; return; }
     if(!R||!rec){ /* v60 : ouverte depuis la notif avec des données d'avant → on recharge une fois avant de dire « pas encore » */
       if(B.dataset.reload!==mid){ B.dataset.reload=mid; B.innerHTML='<p class="rg-status">📰 Chargement de la rédac…</p>'; refreshData().then(()=>{ if(location.hash==="#redac-"+mid)renderRedacPage(mid); }).catch(()=>{ B.innerHTML='<p class="rg-status">Pas de connexion : la rédac n\'a pas pu être chargée. Réessaie dans un instant.</p>'; }); return; }
@@ -7847,8 +8160,11 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     delete B.dataset.reload;
     try{ const lu=rdLs(RD_READ); if(lu.indexOf(mid)<0){ lu.push(mid); rdSet(RD_READ,lu.slice(-200)); } }catch(e){}
     const me=myId(), sb=sc(rec,"blanc"), sr=sc(rec,"rouge"), mv=rec.mvp&&byId(rec.mvp), dd=new Date(rec.date);
-    const ids=Object.keys(R.pl).sort((a,b)=>R.pl[b].n-R.pl[a].n), tp=R.top||ids[0], fl=R.flop||ids[ids.length-1];
-    B.innerHTML='<div class="rd-mast"><small>'+(R.src==="rattrapage"?"Rattrapage · édition spéciale":"Édition du lendemain")+'</small><b>La Rédac</b></div>'+
+    const ids=(Array.isArray(R.ord)&&R.ord.length?R.ord.filter(q=>R.pl[q]).concat(Object.keys(R.pl).filter(q=>R.ord.indexOf(q)<0)):Object.keys(R.pl).sort((a,b)=>R.pl[b].n-R.pl[a].n)), tp=R.top||ids[0], fl=R.flop||ids[ids.length-1];   /* v71 : ordre avec départage (script) */
+    B.innerHTML=(DR?'<div class="rd-draft"><b>✏️ BROUILLON · aperçu orgas</b><span>Personne d\'autre ne le voit. Coche des joueurs (« 🔄 ») pour leur redonner d\'autres textes, ou réécris tout (sans case cochée). Les notes ne changent pas. '+(RD_DRAFT.rev?v72RevHtml(RD_DRAFT):'')+
+      (RD_DRAFT.pub?'Rédac déjà publiée : « Enregistrer et publier » remplace la version en ligne pour tout le monde, puis je te demande si j\'envoie la notif.':'Pas encore sortie'+(RD_DRAFT.saved?' (version déjà enregistrée)':'')+' : « Enregistrer » garde cette version, c\'est elle qui sortira à l\'heure prévue.')+
+      '</span><div class="row"><button type="button" class="mvp-replay" id="rdDrRe">🔄 Réécrire</button><button type="button" class="mvp-replay v654-go" id="rdDrPub">'+(RD_DRAFT.pub?'✅ Enregistrer et publier':'💾 Enregistrer')+'</button><button type="button" class="mvp-replay" id="rdDrX">Annuler</button></div></div>':'')+
+      '<div class="rd-mast"><small>'+(R.src==="rattrapage"?"Rattrapage · édition spéciale":"Édition du lendemain")+'</small><b>La Rédac</b></div>'+
       (B0?'':'<div class="rd-sc"><div class="tm">'+JSY_W+'Blanc</div><div class="n">'+sb+'<span> – </span>'+sr+'</div><div class="tm">'+JSY_R+'Couleurs</div></div>')+
       '<div class="rd-meta"'+(B0?' hidden':'')+'>'+rdEsc(dd.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))+(rec.duree?' · '+rec.duree+' min':'')+' · '+(sb+sr)+' buts'+(mv?' · MVP '+rdEsc(mv.name):'')+'</div>'+
       '<div class="rd-une">'+R.une+'</div><p class="rd-chapo"></p>'+
@@ -7861,12 +8177,36 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     B.querySelectorAll("#rdSeg button").forEach(b=>{ b.setAttribute("aria-pressed",String(b.dataset.f===RD_FILT)); b.addEventListener("click",()=>{ RD_FILT=b.dataset.f; renderRedacPage(mid,B0); }); });
     const L=B.querySelector("#rdList");
     ids.filter(pid=>RD_FILT==="all"||(rec.team[pid]==="rouge"?"rouge":"blanc")===RD_FILT).forEach(pid=>{ const x=R.pl[pid], p=byId(pid), sd=rec.team[pid]==="rouge"?"rouge":"blanc";
-      const g=rec.goals.filter(z=>z.pid===pid&&!z.own).length, a=rec.goals.filter(z=>z.ast===pid).length, d=document.createElement("div"); d.className="rd-pl"+(pid===me?" me":"");
+      const g=rec.goals.filter(z=>z.pid===pid&&!z.own).length, a=rec.goals.filter(z=>z.ast===pid).length, d=document.createElement("div"); d.className="rd-pl"+(pid===me?" me":""); d.dataset.rdp=pid;
       d.innerHTML='<div class="cw">'+(p?'<canvas></canvas>':'')+'<div class="rd-nb rd-c-'+rdCls(x.n)+'">'+rdFmt(x.n)+'</div></div><div style="min-width:0"><div class="nm"></div><div class="rd-chips">'+((x.b||[]).filter(k=>RD_B[k]).map(k=>'<span>'+RD_B[k][0]+' '+RD_B[k][1]+'</span>').join("")||'<span class="nob">Pas de badge</span>')+'</div>'+
         '<div class="st">'+(sd==="rouge"?JSY_R:JSY_W)+' '+g+' but'+(g>1?'s':'')+' · '+a+' passe'+(a>1?'s':'')+'</div><p><span class="v"></span> <span class="rd-save"></span></p></div><span class="rd-sp '+x.t+'">'+RD_STAMP[x.t]+'</span>';
       if(p)drawCard(d.querySelector("canvas"),p,.32);
-      d.querySelector(".nm").textContent=rdName(pid)+(pid===me?" (toi)":""); d.querySelector(".v").textContent=x.v; d.querySelector(".rd-save").textContent=x.s||""; L.appendChild(d); });
+      d.querySelector(".nm").textContent=rdName(pid)+(pid===me?" (toi)":""); d.querySelector(".v").textContent=x.v; d.querySelector(".rd-save").textContent=x.s||"";
+      if(x.fm&&R.flops&&R.flops.length>1&&pid===fl){ const f=document.createElement("p"); f.className="v72-fm"; f.innerHTML='🔻 <b>Ferme la marche</b> · '; f.appendChild(document.createTextNode(x.fm)); d.querySelector(".v").parentNode.after(f); }
+      L.appendChild(d); });
     const mine=B.querySelector("#rdMine"); if(mine)mine.addEventListener("click",()=>playRedacReveal(mid,me));
+    if(R.flops&&R.flops.length>1)v72FlopCarousel(B.querySelector(".rd-tfc.flop"),R);
+    if(DR&&RD_DRAFT.rev)(RD_DRAFT.rev.changes||[]).forEach(c=>{ const d=B.querySelector('.rd-pl[data-rdp="'+c.p+'"]'); if(!d)return; d.classList.add("v72-chg"); d.style.position="relative";
+      const t=document.createElement("span"); t.className="v72-nchip"; t.textContent=c.n0!=null&&c.n0!==c.n1?rdFmt(c.n0)+" → "+rdFmt(c.n1):"texte revu"; d.appendChild(t); });
+    /* v71 : orgas : réécrire avec prévisualisation */
+    if(false){ const bt=document.createElement("button"); bt.type="button"; bt.className="rd-open"; bt.id="rdReDo"; bt.textContent="✏️ Réécrire cette rédac (aperçu avant publication)"; B.appendChild(bt);
+      bt.addEventListener("click",()=>rdOpenDraft(mid)); }
+    if(DR){ B.querySelectorAll(".rd-pl").forEach((d,i)=>{ const pid=d.dataset.rdp; if(!pid)return; const l=document.createElement("label"); l.className="rd-chk";
+        l.innerHTML='<input type="checkbox"'+(RD_DRAFT.sel&&RD_DRAFT.sel[pid]?' checked':'')+'> 🔄'; l.addEventListener("click",e=>e.stopPropagation()); l.querySelector("input").addEventListener("change",e=>{ RD_DRAFT.sel=RD_DRAFT.sel||{}; RD_DRAFT.sel[pid]=e.target.checked; }); d.appendChild(l); });
+      const busy=on=>B.querySelectorAll(".rd-draft button").forEach(b=>b.disabled=on);
+      B.querySelector("#rdDrX").addEventListener("click",()=>{ RD_DRAFT=null; renderRedacPage(mid); });
+      B.querySelector("#rdDrRe").addEventListener("click",async()=>{ const sel=Object.keys(RD_DRAFT.sel||{}).filter(k=>RD_DRAFT.sel[k]), who=sel.length?sel:Object.keys(RD_DRAFT.data.pl);
+        who.forEach(q=>RD_DRAFT.salt[q]=(RD_DRAFT.salt[q]||0)+1); busy(true);
+        const keep={}; Object.keys(RD_DRAFT.data.pl).forEach(q=>keep[q]=RD_DRAFT.data.pl[q].n);
+        try{ const x=await api("redacDraft",ADMIN.code,mid,RD_DRAFT.salt,keep), nw=x.draft; ["avg","src"].forEach(k=>{ if(RD_DRAFT.data[k]!=null)nw[k]=RD_DRAFT.data[k]; });
+          if(sel.length){ const d2=JSON.parse(JSON.stringify(RD_DRAFT.data)); sel.forEach(q=>{ if(nw.pl[q])d2.pl[q]=nw.pl[q]; }); RD_DRAFT.data=d2; } else RD_DRAFT.data=nw;
+          RD_DRAFT.sel={}; renderRedacPage(mid); toast("🔄 "+(sel.length?sel.length+" texte"+(sel.length>1?"s":"")+" réécrit"+(sel.length>1?"s":""):"Rédac réécrite")); }
+        catch(e){ toast("Pas possible : "+errMsg(e)); busy(false); } });
+      B.querySelector("#rdDrPub").addEventListener("click",()=>{ const pub=RD_DRAFT.pub, data=RD_DRAFT.data;
+        rdAsk(pub?"✅ Enregistrer et publier ?":"💾 Enregistrer cette rédac ?",pub?"Cette version remplace la rédac en ligne, pour tout le monde. Tu pourras ensuite choisir d'envoyer la notif ou non.":"Cette version est gardée : c'est elle qui sortira à l'heure prévue (avec la notif habituelle). Tu peux encore la modifier d'ici là.",
+          pub?"✅ Oui, publier":"💾 Oui, enregistrer",async()=>{
+            if(pub){ const chg=RD_DRAFT.rev?RD_DRAFT.rev.changes:null; const x=await api("redacPublish",ADMIN.code,mid,data); if(x&&x.redac)SETTINGS.redac=x.redac; RD_DRAFT=null; renderRedacPage(mid); return ()=>rdAskNotif(mid,chg); }
+            else { const x=await api("redacSave",ADMIN.code,mid,data); if(x&&x.saved)SETTINGS.redacSaved=x.saved; RD_DRAFT.saved=true; renderRedacPage(mid); toast("💾 Rédac enregistrée : c'est elle qui sortira."); } }); }); }
   }
   /* bouton de la fiche d'un match (historique) */
   function renderRedacBtn(rec){ const box=$("#dRedac"); if(!box)return; const R=rec&&rdOf(rec.id);
@@ -8080,6 +8420,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         try{ const r=await api("launchRedac",ADMIN.code); SETTINGS=Object.assign({},SETTINGS,{redac:r.redac}); closeSheet(); renderRedacEv(); toast("Rédac publiée : "+(r.sent||0)+" notif"+((r.sent||0)>1?"s":"")+"."); redrawSoon(); }
         catch(err){ b.disabled=false; toast("Pas publiée : "+errMsg(err)); } });
       body.appendChild(b); }); });
+  /* v71 : préparer / revoir une rédac (n'importe quel match terminé) */
+  if($("#evRedacPrep"))$("#evRedacPrep").addEventListener("click",()=>{ const L=matches.filter(m=>!m.live&&!m.essai).slice().sort((a,b)=>+new Date(b.date)-+new Date(a.date)).slice(0,12), sv=(SETTINGS&&SETTINGS.redacSaved)||[];
+    openSheet("📝 Préparer ou revoir une rédac","Choisis le match. Tu vois la rédac actuelle, tu peux la réécrire (tout ou quelques joueurs), puis l'enregistrer (pas encore sortie) ou la publier (déjà sortie).",body=>{
+      if(!L.length){ body.innerHTML='<p class="rg-status">Aucun match terminé.</p>'; return; }
+      L.forEach(m=>{ const pub=!!rdOf(m.id), b=document.createElement("button"); b.type="button"; b.className="om-row";
+        b.innerHTML='<span class="om-ic">'+(pub?'📰':sv.indexOf(m.id)>=0?'💾':'⏳')+'</span><span><b></b><small></small></span>';
+        b.querySelector("b").textContent=new Date(m.date).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+" · "+sc(m,"blanc")+"–"+sc(m,"rouge");
+        b.querySelector("small").textContent=pub?"Rédac publiée":sv.indexOf(m.id)>=0?"Pas encore sortie · version enregistrée":"Pas encore sortie";
+        b.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>rdOpenDraft(m.id)); }); body.appendChild(b); }); }); });
   if($("#evRedacSee"))$("#evRedacSee").addEventListener("click",()=>{ const L=rdList().filter(r=>rdMatch(r.id)).sort((a,b)=>+new Date(rdMatch(b.id).date)-+new Date(rdMatch(a.id).date)), R=L[0];
     if(!R){ toast("Pas encore de rédac."); return; } const me=myId(), pid=me&&R.pl[me]?me:(R.top||Object.keys(R.pl)[0]); playRedacReveal(R.id,pid); });
 
@@ -9556,7 +9905,12 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     }catch(e){} finally{ document.body.classList.remove("v65-sync"); v65Busy(-1); v65RsBusy=false; }
     refreshData().then(()=>redrawCurrent()).catch(()=>{}); }
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ v65Stop(); v65LiveWatch.silent=true; } else v65Resume(); });
-  if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.type==="fut5v5-open"&&d.hash){ v65LiveWatch.silent=true; if(location.hash!==d.hash)location.hash=d.hash; v65Resume(); } });
+  if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.type==="fut5v5-open"&&d.hash){ v65LiveWatch.silent=true;
+      if(/^#redac-/.test(d.hash)){ RD_NOTIF=true; RD_STALE=true; }   /* v71 : notif de la rédac, appli déjà ouverte : données rechargées puis animation */
+      if(location.hash!==d.hash)location.hash=d.hash; else window.dispatchEvent(new HashChangeEvent("hashchange")); v65Resume(); } });
+  /* v71 : retour sur l'appli (sans toucher la notif) : données rechargées, et l'animation de la dernière rédac si elle n'a pas été vue */
+  { let rdVisT=0; document.addEventListener("visibilitychange",()=>{ if(document.visibilityState!=="visible"||!started||Date.now()-rdVisT<20000)return; rdVisT=Date.now();
+      setTimeout(()=>{ if(/^#redac-/.test(location.hash))return; refreshData().then(()=>{ try{ autoRedac(false); }catch(e){} }).catch(()=>{}); },1200); }); }
   window.FUT5V5_RESUME=v65Resume;
   /* réglage : animations et sons du direct */
   { const row=document.createElement("div"); row.className="rg-row"; row.innerHTML='<span><b>Animations et sons du direct</b><small>But, VAR, gardien, coup de sifflet final, quand tu suis un match dans l\'appli.</small></span><label class="sw"><input type="checkbox" id="v65FxSw"><i></i></label>';
@@ -10126,6 +10480,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     ["paliers","Paliers","10e but de la saison, 50e match, note qui franchit un cap.",false,false],
     ["live","Score en direct","Chaque but quand tu n'es pas sur le terrain (et si le coup d'envoi est refait). La 🔔 d'un match peut faire une exception pour ce match.",false,false],
     ["gazette","🎬 La Gazette d'avant-match","Le teaser vidéo du prochain match (équipes, forme, Stat IA, enjeux), à l'heure choisie par les orgas.",true,false],
+    ["highlights","🎬 Les highlights","La vidéo des temps forts du match, commentée, après la révélation du MVP.",true,false],
     ["pronos","🔮 Pronos","Ouverture des pronos, rappel quelques heures avant le coup d'envoi si tu n'as pas voté, et tes points dans la notif de la rédac.",true,false],
     ["a_photo","Photo proposée","Un joueur propose une photo à valider.",true,true],
     ["a_cestmoi","Nouveau joueur identifié","Un joueur touche « C'est moi ».",true,true],
@@ -10199,6 +10554,9 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v71.03","13 déc. 2026","🎬","<b>Les highlights du match</b> : la vidéo des temps forts (environ 1 min 30), commentée par de vraies voix (Gilardi, Thierry Roland, Omar Da Fonseca, Marchal, Sabatier, Tchoukriel…), qui se relaient. Elle sort après la révélation du MVP, avec une notif, et se revoit dans le match, onglet 🎬 Média. Orgas : Admin › Événements › Après le match › 🎬 Les highlights (délai de sortie, aperçu même sans MVP, phrases à corriger moment par moment, catalogue de toutes les phrases, sortie tout de suite). Les deux musiques alternent un match sur deux. Gazette et highlights : « Revoir / Fermer » dans une barre à part en bas, plus jamais sur un texte."],
+    ["v71.02","13 déc. 2026","📰","Rédac : <b>flop partagé</b> pour tous ceux qui ont la note la plus basse, et une phrase pour celui qui <b>ferme la marche</b> (anciennes rédacs mises à jour une fois : ordre et flop, notes et textes gardés). Orgas : « 📰 Revoir la rédac » est dans l'onglet <b>Rédac</b> du match (à côté de « Supprimer ce match ») : la rédac relit sa copie, propose, et tout s'ouvre en brouillon ; notif au choix (tout le groupe, seulement les concernés, aucune). La notif de la rédac : chargement, animation, puis la rédac (plus de spoil). Montre : toujours le match le plus proche. Animation du MVP recentrée sur iPhone."],
+    ["v71","13 déc. 2026","📰","Rédac : départage des ex æquo (résultat, buts + passes, carte la plus forte, voix ; sinon flop partagé), premières fois de la saison mises en avant (1er CSC…), textes plus variés ; orgas : 📝 Préparer / réécrire / enregistrer / publier n'importe quelle rédac avec aperçu et double validation, notif « revoit sa copie » au choix ; la notif lance toujours l'animation. Détail du match : « Détail » des votes du MVP et podium du patron de la défense."],
     ["v70.2","10 déc. 2026","📱","iPhone : la Gazette pouvait encore se couper au hasard et ramener sur la page du match (l'iPhone recharge l'appli quand la vidéo prend trop de mémoire). La vidéo est maintenant dessinée directement à la taille de l'écran : 2 à 4 fois moins de mémoire graphique."],
     ["v70.1","9 déc. 2026","📱","iPhone : la Gazette se fermait toute seule après quelques secondes (le téléphone manquait de mémoire à cause des fonds agrandis pour le plein écran). Le plein écran est gardé, sans calques géants."],
     ["v70","9 déc. 2026","▶️","Un seul lecteur pour toutes les vidéos (Gazette, Hall of Fame, Team of the Season, MVP, rédac), façon YouTube : trait fin de progression, 1 toucher = les commandes (son, Passer / ✕, pause, curseur), double toucher = ±10 s (MVP et rédac : sans curseur). Plein écran, et un écran de chargement avant chaque vidéo pour qu'elle soit propre."],
@@ -10310,6 +10668,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p><b>❚❚ Pause</b> (v63) : toucher le chrono (téléphone ou montre), le bouton « ❚❚ Pause » du Live Score ou ••• › « Mettre en pause » sur la montre. Le chrono s'arrête, on ne peut plus ajouter de but jusqu'à « ▶ Reprendre » (le gardien, lui, se change quand même). <b>Le temps de pause ne compte nulle part</b> : minute des buts, temps au goal, durée du match, momentum. Ceux qui suivent voient « ❚❚ Pause · 23' ».</p>"+
         "<p><b>Montre v1.8</b> : pour éviter une pause par erreur, toucher le chrono ne fait que « l'armer » (« ❚❚ ? » en orange et un anneau qui se vide en 3 s) : il faut le toucher une 2e fois pour mettre en pause (pareil pour reprendre par le chrono). Le gros bouton « ▶ REPRENDRE » et ••• › « Mettre en pause » restent en un geste. Tant que le match est en pause, la montre <b>vibre toutes les 5 secondes</b>, même écran éteint, jusqu'à la reprise.</p>"+
         "<p><b>↺ Recommencer le match</b> (v63) : pour un coup d'envoi lancé par erreur. Sur le téléphone, le bouton sous le chrono (avec confirmation) ; sur la montre, tout en bas du menu •••, en gardant le doigt 2 secondes. Les buts et les changements de gardien sont effacés, chrono et momentum repartent de zéro, le match redevient « prévu » ; la compo et les présents ne bougent pas. Si des buts avaient déjà été annoncés en direct, les abonnés au score en direct reçoivent « 🔁 Coup d'envoi refait ! ».</p>"+
+        "<p><b>Quel match sur la montre ?</b> (v71.02) : <b>toujours le match le plus proche</b> : d'abord un match en cours, sinon le prochain match prévu (les matchs se jouent dans l'ordre). Plusieurs matchs préparés à l'avance ne gênent plus : une montre restée sur un match plus lointain bascule toute seule. Pareil pour l'Apple Watch et le direct de l'appli. Rien à réinstaller sur les montres.</p>"+
         "<p><b>À deux montres</b> (v64) : le chrono est partagé. Chaque but garde la montre qui l'a saisi : <b>↶ n'annule que les buts de sa propre montre</b> (montre v1.7 et Apple Watch), jamais ceux de l'autre. Les buts sont <b>rangés par minute</b> : un but saisi hors réseau et arrivé en retard reprend sa place (score, momentum, but de la victoire, rédac).</p>"+
         "<p><b>⌚ Apple Watch</b> (v64) : pas d'appli à installer, un raccourci de l'appli Raccourcis (tuto 9) : coup d'envoi, buts avec buteur et passeur, CSC, gardien, ↶ son dernier but, pause, FIN, recommencer. Il faut du réseau (pas de file hors connexion comme sur la Pixel Watch).</p>"+
         "<p>Les joueurs suivent sur l'accueil (carte EN DIRECT) et sur la page du match façon SofaScore. Rafraîchi toutes les <b>20 s</b>, et tout de suite à chaque notif de but.</p>"+
@@ -10427,8 +10786,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p>Le choix n'est pas un ordre fixe : le plus fort a le plus de chances, une pique un peu plus qu'un compliment, et ce que le joueur a eu au match d'avant passe derrière. Six mises en page tournent (sec, une chute, deux chutes, la forme en ouverture, la forme en titre, avec un mot de la fin), sans répéter la même trop souvent dans un match. <b>Jamais deux fois la même phrase pour un joueur dans la saison</b>, tant qu'il en reste de neuves.</p>"+
         "<p>Les badges qui dépendent de la minute des buts (Comeback, Basculeur, Sang-froid, Château de sable, Rafale, Horloge, Marathonien, Diesel) ne sont pas donnés pour un match dont le score a été saisi après coup.</p>"+
         "<p>Ça ne compte pour rien (ni stats, ni notes des cartes). Une rédac écrite ne bouge plus (exceptions décidées par Kevin : toutes recalculées en v60, celle du 12/11 réécrite avec les textes v61). Les 4 premiers matchs de la saison ont été rattrapés à la main, sans notif : leurs badges arrivent avec une pastille rouge sur Trophées.</p>"+
+        "<p><b>Ordre et flop (v71)</b> : à note égale, le départage se fait dans l'ordre : 1) celui dont l'équipe a perdu passe en dessous, 2) le moins de buts + passes, 3) la carte la plus forte passe en dessous (on attendait plus de lui), 4) le moins de voix reçues (MVP 3 voix par bulletin + podium de la défense). Le patron de la défense n'est jamais le flop.</p>"+
+        "<p><b>Flop partagé (v71.02)</b> : tous ceux qui ont <b>la note la plus basse</b> partagent le flop : l'encart « FLOP PARTAGÉ » fait défiler leurs cartes, le chapô les cite (« X, Y et Z se partagent la moins bonne (2/10) ; Z ferme la marche »). Le départage ci-dessus ne sert plus qu'à l'ordre de la liste et à dire qui <b>ferme la marche</b> : sous son texte, un encadré rouge « 🔻 Ferme la marche » donne la raison (le 1er critère qui le sépare de celui juste au-dessus : équipe perdante, buts + passes, carte plus forte, voix). Égalité parfaite sur tout : pas de phrase, « impossibles à départager ». Les rédacs sorties avant ont été mises à jour une fois (ordre, flop partagé, phrase du flop dans le chapô) : notes et textes des joueurs n'ont pas bougé.</p>"+
+        "<p><b>Premières fois (v71)</b> : le premier badge de la saison (pour tout le groupe) et le tout premier CSC sont mis en avant dans le texte du joueur et dans le chapô ; un badge que le joueur n'avait pas encore cette saison peut aussi être signalé. De temps en temps (environ 1 joueur sur 3), un clin d'œil à un badge déjà gagné, et une phrase d'ouverture variée.</p>"+
+        "<p><b>📰 Revoir la rédac (orgas, v71.02)</b> : dans le match, onglet <b>Rédac</b>, tout en bas, à côté de « 🗑️ Supprimer ce match ». La rédac relit sa copie et te propose : seuls les joueurs <b>concernés</b> (buts, passes ou CSC corrigés, patron de la défense changé, joueur ajouté) prennent une nouvelle note et un nouveau texte ; les autres gardent tout, mot pour mot (les moyennes du match restent celles d'avant la correction : un arrondi ne fait bouger personne). Tout s'ouvre en <b>brouillon</b> : en haut le résumé (avant → après, top et flop), les concernés encadrés en jaune. Tu gardes la main : coche et réécris ce que tu veux, puis « ✅ Enregistrer et publier » (double validation), puis la notif au choix : 📣 tout le groupe, 🎯 seulement les concernés (avec leur nouvelle note), ou rien. Rien à corriger : c'est dit, tu peux quand même réécrire des textes et publier. Après « ✏️ Corriger les buts », la relecture s'ouvre toute seule.</p>"+
+        "<p><b>Préparer, publier une rédac (orgas, v71)</b> : autre entrée : Admin › Événements et notifications › Après le match › La rédac › <b>📝 Préparer</b> : tu choisis n'importe quel match terminé (📰 publiée, 💾 version enregistrée, ⏳ pas encore sortie) — idéal pour voir la rédac du lendemain en avance. (« 🎬 Animation » à côté = seulement l'aperçu de l'animation des badges.) Tu vois d'abord la version actuelle (publiée, ou enregistrée, ou calculée), en <b>brouillon</b> que personne d'autre ne voit. Coche des joueurs (🔄) puis « 🔄 Réécrire » pour leur donner d'autres textes (sans case cochée : tout est réécrit), autant de fois que tu veux ; les notes ne bougent pas. Pas encore sortie : « 💾 Enregistrer » (double validation) → c'est cette version qui sortira à l'heure prévue (ou avec « 🚀 Publier », lui aussi en double validation). Déjà sortie : « ✅ Enregistrer et publier » (double validation) remplace la version en ligne pour tout le monde, puis l'appli te demande si elle envoie la notif « 📰 La rédac revoit sa copie » (avec la date et le score du match), pour n'importe quel match.</p>"+
+        "<p><b>Détail des votes (v71)</b> : dans le détail d'un match, « Détail » (souligné) sous le MVP montre les votes reçus par chacun ; sous le patron de la défense, le podium complet (bulletins et points : 1er = 3, 2e = 2, 3e = 1). Jamais qui a voté pour qui. « Changer » reste réservé aux orgas.</p>"+
+        "<p><b>La notif de la rédac</b> lance toujours l'animation des badges, une seule fois, que l'appli soit fermée, en arrière-plan ou ouverte (elle recharge d'abord les données) ; en revenant sur l'appli sans toucher la notif, l'animation part aussi si ta rédac n'a pas été vue.</p>"+
         "<p>Orgas : « 🚀 Publier maintenant » dans Réglages › Événements publie tout de suite la rédac du dernier match.</p>"+
-        "<p><b>✏️ La rédac revoit sa copie</b> (v63) : une passe oubliée, un buteur inversé ? Dans le détail d'un match terminé, « ✏️ Corriger les buts » (orgas) change le buteur, le passeur ou la minute (l'équipe qui marque ne change pas). Stats, fiches et Hall of Fame pas encore tombé suivent tout de suite. Si la rédac est déjà sortie, l'appli montre pour qui ça change et propose « 📰 Renvoyer la rédac » : <b>seuls les joueurs dont quelque chose change</b> (buts, passes, CSC, note, badges) sont réécrits et reçoivent « 📰 La rédac a revu sa copie » ; les autres gardent leur note et leur texte mot pour mot. Le MVP ne bouge pas ; le top et le flop peuvent changer. « Plus tard » : le bouton « 📰 Revoir la rédac » reste dans le match (il sert aussi après une correction des gardiens ou un changement de patron). Avant la sortie de la rédac, rien à renvoyer : elle partira avec les bons chiffres.</p>"],
+        "<p><b>✏️ La rédac revoit sa copie</b> (v63 ; depuis la v71.02 : « 📰 Revoir la rédac » ci-dessus) : une passe oubliée, un buteur inversé ? Dans le détail d'un match terminé, « ✏️ Corriger les buts » (orgas) change le buteur, le passeur ou la minute (l'équipe qui marque ne change pas). Stats, fiches et Hall of Fame pas encore tombé suivent tout de suite. Si la rédac est déjà sortie, l'appli montre pour qui ça change et propose « 📰 Renvoyer la rédac » : <b>seuls les joueurs dont quelque chose change</b> (buts, passes, CSC, note, badges) sont réécrits et reçoivent « 📰 La rédac a revu sa copie » ; les autres gardent leur note et leur texte mot pour mot. Le MVP ne bouge pas ; le top et le flop peuvent changer. « Plus tard » : le bouton « 📰 Revoir la rédac » reste dans le match (il sert aussi après une correction des gardiens ou un changement de patron). Avant la sortie de la rédac, rien à renvoyer : elle partira avec les bons chiffres.</p>"],
       ["carte","🎨","Ta carte","Fonds gagnés, icônes de prestige",
         "<p><b>Le fond de ta carte</b> : par défaut, ta dernière récompense. ⭐ <b>MVP</b> du dernier match : carte noire jusqu'au match suivant (21 jours au plus). 🏛️ <b>Hall of Fame</b> : carte Hall of Fame jusqu'au Hall of Fame suivant. 🏆 <b>Team of the Season</b> : jusqu'à la reprise de septembre. Le <b>Joueur de la saison</b> garde la carte Team of the Season avec la médaille N°1 (pas de choix). Rien n'apparaît avant la révélation sur ton téléphone (pas de spoil). Les thèmes de saison ne changent que les cartes or.</p>"+
         "<p><b>🎨 Personnaliser ma carte</b> (petit bouton rond en haut à droite de « Ma carte », sur l'accueil ; il faut avoir fait « C'est moi ») : 1) le fond parmi ceux que tu as gagnés et encore valables (carte or toujours ; MVP et Hall of Fame grisés « à gagner » tant que tu ne les as pas) ; 2) depuis la v67, <b>les icônes de prestige</b> (🏆 Team of the Season, 🏛️ Hall of Fame, ⭐ MVP, flot des mentions) : coche celles à afficher sous ta note et range-les avec ▲ ▼ (par défaut : Team of the Season, Hall of Fame, MVP). La flèche de forme et le cœur restent toujours. « Enregistrer » : tout le groupe voit ta carte ainsi (fiches, compos, images partagées).</p>"],
@@ -10442,6 +10808,15 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p><b>Où la voir</b> : en touchant la notif (fermer = retour à l'accueil), ou avec le bouton <b>🎥 Gazette</b> sous l'heure et la date de l'affiche du match. <b>Ce bouton n'apparaît, pour tout le monde (orgas compris), qu'une fois la notif de la Gazette vraiment partie</b> (le script note l'envoi) et seulement pour le match le plus proche : avant, rien sur le match, pas de spoil. Les orgas ont l'aperçu dans Admin › Événements et notifications › 🎬 La Gazette (👁 Aperçu), toujours sur le match le plus proche avec les chiffres du moment. Pendant la vidéo : le <b>lecteur commun</b> (v70, le même pour toutes les vidéos) : pendant la lecture, juste un trait fin de progression en bas ; 1 toucher = les commandes (son en haut à gauche, « Passer » ou ✕ en haut à droite, ❚❚ au centre, curseur en bas pour aller où on veut), la vidéo continue ; elles se cachent seules après 3 s ou au toucher suivant ; en pause elles restent, un toucher les cache (écran figé) et un autre les fait revenir ; double toucher à gauche / à droite = −10 s / +10 s. Avant chaque vidéo, un écran de chargement attend les photos, les stats et les sons.</p>"+
         "<p><b>Figée pour chaque match (v69)</b> : jusqu'au coup d'envoi, la Gazette suit les changements (compo, forme, votes). Chaque fois que quelqu'un la regarde après sa sortie, la version vue est enregistrée dans l'onglet « Gazettes » du Google Sheet (la dernière vue avant le match gagne : chiffres et textes, les cartes sont redessinées avec leurs notes de l'époque). Une fois le match commencé puis terminé, le bouton 🎥 Gazette reste sous le titre du match (onglet Détail) et rejoue exactement celle-là. Les matchs d'avant la v69 n'en ont pas.</p>"+
         "<p><b>Au lancement</b> : un écran « Chargement… » le temps que l'appli recharge les données, attende les photos et que la vidéo charge tous ses sons, puis <b>la vidéo part toute seule</b> (pas de bouton à toucher, contrairement à la soirée de la Team of the Season, plus longue). Ouverte par la notif sans toucher l'écran, il arrive que le téléphone bloque le son : l'image part quand même et un bandeau « 🔊 Touche pour le son » branche le son au bon moment. Le ✕ en haut ferme à tout moment ; à la fin : « ↺ Revoir » ou « Fermer ».</p>"],
+      ["highlights","🎬","Les highlights du match","La vidéo des temps forts, commentée",
+        '<p class="cn-rd">« Je crois qu\'après avoir vu ça, on peut mourir tranquille. » Thierry Roland</p>'+
+        "<p><b>C'est quoi</b> (v71.03) : une vidéo d'environ 1 min 30 fabriquée par l'appli pour chaque match terminé : l'affiche et les deux équipes, puis tous les buts dans l'ordre avec le chrono, le score et la courbe du match. Les <b>moments clés</b> passent en grand (carte du buteur, passeur, une phrase écrite et la voix d'un commentateur) ; les autres buts défilent « au fil du match », 4 par page, avec la foule, les tribunes ou une phrase générale. Fin : 3 coups de sifflet, le score et l'équipe qui gagne, puis le tableau final (⭐ MVP en grand, 🧤 meilleur gardien, 🛡️ patron de la défense ; s'il en manque un, le meilleur buteur), puis le logo, sur la phrase de Thierry Roland.</p>"+
+        "<p><b>Les moments clés</b> : chaque but reçoit des points (ouverture du score 4, égalisation, prise d'avance 4 à 5, but de la victoire 6, remontada 6, triplé et plus 3 à 5, CSC 3, 3 ou 4 buts en 6 min 2, fin d'une série de 5 buts ou plus 5 à 6, « Enfin ! » quand l'autre équipe casse une série de 5 4, dernier but 2). Nombre de moments clés : environ 1 but sur 5 (entre 3 et 7), 2 au plus par type, un seul triplé par joueur. Le tournant du match (but de la victoire, sinon remontada, sinon la dernière prise d'avance ou égalisation, sinon le plus gros triplé) dure un peu plus longtemps.</p>"+
+        "<p><b>Les voix</b> : de vrais extraits de commentateurs (Thierry Gilardi, Thierry Roland, Omar Da Fonseca, François Marchal, Jean-Charles Sabatier, Paul Tchoukriel, top 10 des commentateurs), <b>jamais avec un nom de joueur</b> : chaque extrait a été réécouté par transcription. Chaque moment a sa famille de phrases (coup d'envoi, premier but, 1-1, cri de but, beau but, tournant, CSC, série de 5, « ça va trop vite pour les Blancs » pour une série des Couleurs, 3-4 buts en une minute, remontada, dernières minutes, but de la victoire, phrases générales et « blabla » pour le fil du match, mot de la fin). L'appli prend la phrase la moins sortie, puis <b>le commentateur le moins entendu</b> : les voix se relaient (medley). La musique baisse pendant chaque voix.</p>"+
+        "<p><b>La musique</b> : deux musiques épiques (Tunetank et Blesksound), <b>en alternance un match sur deux</b> (dans l'ordre des matchs terminés). Les animations tombent sur les temps de la musique.</p>"+
+        "<p><b>Quand elle sort</b> : après la révélation du MVP (vote terminé ou MVP choisi par un orga), au délai réglé dans Admin › Événements et notifications › Après le match › 🎬 Les highlights (tout de suite, 15 min, 30 min (par défaut), 1 h, 2 h ou 4 h après), avec une notif à tous (interrupteur « Notif de sortie »). « 🚀 Sortir + notif » la sort tout de suite. Avant sa sortie, seuls les orgas la voient. Les matchs d'avant la v71.03 sont sortis sans notif, sauf le dernier (10/12), que les orgas sortent à la main.</p>"+
+        "<p><b>Où la voir</b> : en touchant la notif (le match s'ouvre, puis la vidéo), ou dans le match, onglet <b>🎬 Média</b> (avec « Revoir la Gazette » juste en dessous). Même lecteur que la Gazette : un toucher pour les commandes, double toucher à gauche ou à droite pour reculer ou avancer de 10 s, ✕ pour fermer. À la fin, « ↺ Revoir » et « Fermer » sont dans une barre à part, en bas.</p>"+
+        "<p><b>Orgas</b> (Admin › Événements › Après le match › 🎬 Les highlights) : choisis le match, puis <b>👁 Aperçu</b> : la vidéo, même avant le MVP (MVP et patron en encarts grisés « À désigner »). <b>🎙️ Phrases</b> : la liste des moments (coup d'envoi, chaque moment clé, les pages du fil qui ont une voix, mot de la fin) avec la phrase prévue ; ▶ pour l'écouter, une autre phrase dans la liste (d'abord celles de la même famille, puis toutes les autres), « 👁 Aperçu avec ces phrases », puis 💾 Enregistrer (en or : choisie par un orga ; « ↺ Phrases automatiques » revient au choix de l'appli). <b>🎧 Catalogue</b> : toutes les phrases rangées par usage, avec le commentateur et la durée, et « ▶ Tout écouter » par famille. Pour le 10/12, le 1er CSC est déjà réglé sur « Oh non… pas ça » de Thierry Gilardi, et Omar passe au moins une fois (réglable).</p>"],
       ["tots","🏆","La Team of the Season","Les 10 meilleurs de la saison",
         "<p>En fin de saison (juin), les 10 meilleurs de la saison (sept → juin) sur le terrain.</p>"+'<p class="cn-sec">📋 1. Qui est choisi et comment on compte</p>'+
         '<p class="cn-f">Score = 3 par but + 2 par passe déc. + 6 par titre de MVP + 1 par match + 🛡️ podium de la défense (patron 6, 2e 4, 3e 2, cité 1) + 2 par but évité au goal + points décisifs (but de la victoire 3, sa passe 2, égalisation ou avantage 1, sa passe 1)</p>'+
@@ -10488,7 +10863,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p><b>Les notifs</b> (interrupteur « 🔮 Pronos ») : ouverture avec la convocation, rappel avant le coup d'envoi si tu n'as pas tout voté (3 h avant par défaut, réglable dans Admin › Événements et notifications), et tes points + ta place dans la notif de la rédac.</p>"+
         "<p><b>Les saisons</b> : le compteur repart à zéro à chaque saison (septembre à septembre, comme les stats). Les votes restent gardés. À la fin de la saison, le podium entre au Palmarès (colonne 🔮 dans Trophées), recalculé à partir des votes de l'onglet Pronos et les anciennes saisons restent consultables avec le bouton « Autres saisons » : un bloc par saison avec son podium, et le classement complet en le touchant.</p>"],
       ["notifs","🔔","Les notifs","Qui reçoit quoi",
-        table(["Notif","Pour qui"],[["🎬 La Gazette d'avant-match (v67)","Tous les abonnés, au moment réglé par les orgas (une fois par match)"],["🔮 Pronos ouverts (v65)","Les convoqués (dans la convocation), les autres joueurs identifiés (notif à part)"],["🔮 Rappel des pronos, 3 h avant par défaut (v65)","Les joueurs identifiés qui n'ont pas répondu aux 3 questions"],["🔮 Tes points aux pronos (v65)","Dans la notif de la rédac, pour ceux qui ont voté"],["Convocation, transfert, match annulé","Les concernés"],["Rappel de la veille (18 h) et rappel juste avant (2 h avant) : horaires par défaut","Les convoqués"],["But en direct, « Coup d'envoi refait »","Tous (coupé par défaut)"],["La rédac a revu sa copie","Seulement les joueurs concernés"],["Compte rendu, révélation MVP, Hall of Fame, thèmes","Tous"],["Vote du MVP et du patron de la défense","Identifiés de la compo"],["Tes notes ont évolué, réponse photo","Le joueur"],["Photo à valider, « C'est moi », votes, MVP manquant","Les orgas"],["Tout ce qui touche un 🧪 match d'essai","Les orgas seulement (titre 🧪)"]])+
+        table(["Notif","Pour qui"],[["🎬 La Gazette d'avant-match (v67)","Tous les abonnés, au moment réglé par les orgas (une fois par match)"],["🎬 Les highlights (v71.03)","Tous les abonnés, après la révélation du MVP, au délai réglé par les orgas (une fois par match)"],["🔮 Pronos ouverts (v65)","Les convoqués (dans la convocation), les autres joueurs identifiés (notif à part)"],["🔮 Rappel des pronos, 3 h avant par défaut (v65)","Les joueurs identifiés qui n'ont pas répondu aux 3 questions"],["🔮 Tes points aux pronos (v65)","Dans la notif de la rédac, pour ceux qui ont voté"],["Convocation, transfert, match annulé","Les concernés"],["Rappel de la veille (18 h) et rappel juste avant (2 h avant) : horaires par défaut","Les convoqués"],["But en direct, « Coup d'envoi refait »","Tous (coupé par défaut)"],["La rédac a revu sa copie","Seulement les joueurs concernés"],["Compte rendu, révélation MVP, Hall of Fame, thèmes","Tous"],["Vote du MVP et du patron de la défense","Identifiés de la compo"],["Tes notes ont évolué, réponse photo","Le joueur"],["Photo à valider, « C'est moi », votes, MVP manquant","Les orgas"],["Tout ce qui touche un 🧪 match d'essai","Les orgas seulement (titre 🧪)"]])+
         "<p><b>Admin › Événements et notifications (v68, rangé par sujet en v69).</b> Trois onglets. <b>Avant le match</b> : 📣 Convocation et compo (convocation, changement d'équipe, match annulé, alerte orgas « joueurs pas prévenus »), ⏰ Rappels du match (veille, juste avant), 🎬 La Gazette (sortie, notif, aperçu), 🔮 Pronos, ⚽ Pendant le match (score en direct). <b>Après le match</b> : 🏁 Fin du match (compte rendu, mon match, paliers), ⭐ MVP du match (durée du vote, vote, votes reçus, MVP à désigner, révélation), 📰 La rédac, ⚖️ Notes des cartes (ajustements). <b>Saison</b> : 🏛️ Hall of Fame, 🏆 Team of the Season (et les mentions du lendemain). Dans chaque carte : le réglage du sujet, ses notifs avec <b>qui les reçoit</b>, <b>quand elles partent</b> et un <b>interrupteur qui la coupe pour tout le monde</b> (chez les joueurs elle apparaît grisée « 🔕 Coupée pour tout le monde par les orgas »). Un seul bouton « 💾 Enregistrer » pour tout. Horaires réglables : rappel de la veille (jour J, veille ou 2 jours avant ; défaut la veille 18 h), rappel juste avant (1 à 4 h ; défaut 2 h), rappel des pronos (1, 2, 3, 4 ou 6 h ; défaut 3 h), alerte « joueurs pas prévenus » (défaut la veille 18 h), alerte « MVP à désigner » (le lendemain ; défaut 12 h), mentions de la soirée TOTS (le lendemain ; défaut 12 h). Les textes des notifs s'adaptent (Jour J, J-2, H-1…). Le rappel de la veille ne part pas s'il reste moins que « juste avant + 1 h ». Depuis la v69, le Hall of Fame et la Team of the Season ont leur propre interrupteur (avant : celui de « Révélation du MVP » ; un joueur qui l'avait coupé les garde coupés). Les thèmes de saison restent dans Admin › Thèmes ; les notifs de cartes et de photos ne se coupent que chez chaque joueur.</p>"+
         "<p>Le script passe toutes les 15 min (une notif peut donc arriver jusqu'à 15 min après l'heure). Une notif n'arrive que sur les téléphones qui les ont acceptées : pour toucher tout le monde, WhatsApp reste utile.</p>"],
       ["maj","🛠️","Le vestiaire technique","Où trouver l'appli, et toutes ses versions",
@@ -10584,7 +10959,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       sel.value=String(d.heure); $("#evSave").hidden=!evDraft;
     }
     const nh=hofDone().length; $("#evHofSee").disabled=!nh; $("#evHofRes").disabled=!nh; $("#evMvpSee").disabled=!matches.some(m=>m.mvp);
-    try{ renderTotsEv(); }catch(e){} try{ renderRedacEv(); }catch(e){} try{ renderGzEv(); }catch(e){} try{ v654EvStatus(); }catch(e){} try{ v68Notifs(); }catch(e){}
+    try{ renderTotsEv(); }catch(e){} try{ renderRedacEv(); }catch(e){} try{ renderGzEv(); }catch(e){} try{ renderHlEv(); }catch(e){} try{ v654EvStatus(); }catch(e){} try{ v68Notifs(); }catch(e){}
     rgSum("evBox",srv?(d.moment==="fin"?"Dernier jour":"Le 1er")+" à "+d.heure+" h":"Aperçus");
   }
   document.querySelectorAll("#evHofMoment button").forEach(b=>b.addEventListener("click",()=>{
@@ -10796,7 +11171,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 70.2 · 10 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 71.03 · 13 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 

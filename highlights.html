@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les highlights du match</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Les highlights du match (proposition 13/12, démo) — même moteur et même lecteur que la Gazette (v70) ===== */
+html,body{margin:0;height:100%;background:#03061a;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#14306f 0%,#0a1538 45%,#03061a 100%)}
+#wrap:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 64px)}
+#st{position:relative;width:1080px;height:1920px;flex:none;overflow:hidden;color:#fff;font-family:Barlow,system-ui,sans-serif}
+#in{position:absolute;left:var(--ex,0px);top:var(--ey,0px);width:1080px;height:1920px}
+.a{position:absolute;opacity:0}
+.a.on{will-change:transform,opacity}
+.c{left:0;right:0;text-align:center}
+.bc{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+.gold{color:#e8c46a}
+.big{font:900 italic 150px/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-2px;text-transform:uppercase;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.kick{display:inline-block;font:900 italic 44px 'Barlow Condensed',sans-serif;letter-spacing:4px;color:#081232;background:#e8c46a;padding:10px 30px 8px;transform:skew(-10deg)}
+.kick.r{background:#d6322b;color:#fff}.kick.w{background:#f5f7fc;color:#0c1a45}
+.kick>span{display:inline-block;transform:skew(10deg)}
+#black{position:absolute;inset:calc(-1px - var(--ey,0px)) calc(-1px - var(--ex,0px));background:#000}
+#flash{position:absolute;inset:calc(-1px - var(--ey,0px)) calc(-1px - var(--ex,0px));background:#fff;opacity:0;pointer-events:none}
+.wash{position:absolute;inset:calc(-1px - var(--ey,0px)) calc(-1px - var(--ex,0px));opacity:0;pointer-events:none}
+.wash.rouge{background:radial-gradient(70% 50% at 50% 45%,rgba(214,50,43,.55),rgba(214,50,43,0) 70%)}
+.wash.blanc{background:radial-gradient(70% 50% at 50% 45%,rgba(220,232,255,.42),rgba(220,232,255,0) 70%)}
+.beam{position:absolute;top:-200px;width:520px;height:2400px;background:linear-gradient(rgba(255,240,200,.5),rgba(255,240,200,0) 75%);filter:blur(18px);transform-origin:50% 0;mix-blend-mode:screen;opacity:0}
+/* bandes de cinéma */
+.lb{position:absolute;left:calc(-1px - var(--ex,0px));right:calc(-1px - var(--ex,0px));height:170px;background:#000;z-index:6}
+#lbT{top:calc(-170px - var(--ey,0px))}#lbB{bottom:calc(-170px - var(--ey,0px))}
+/* habillage télé */
+#hud{position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;align-items:stretch;gap:0;z-index:5}
+#hud .clk{background:#e8c46a;color:#081232;font:900 48px/1 'Barlow Condensed',sans-serif;padding:16px 22px 12px;min-width:92px;text-align:center;border-radius:14px 0 0 14px}
+#hud .sc{display:flex;align-items:center;gap:18px;background:rgba(6,12,40,.9);border:2px solid rgba(232,196,106,.55);border-left:0;padding:8px 26px 6px;border-radius:0 14px 14px 0;font:800 40px/1 'Barlow Condensed',sans-serif;letter-spacing:2px}
+#hud .sc b{font:900 italic 64px/1 'Barlow Condensed',sans-serif;min-width:62px;text-align:center;display:inline-block}
+#hud .sc i{width:44px;height:44px;display:inline-block}#hud .sc i svg{width:100%;height:100%}
+#hud .sc em{font-style:normal;color:#9fb0d6;font-size:44px}
+.bump{animation:bump .45s cubic-bezier(.2,1.6,.4,1)}@keyframes bump{0%{transform:scale(1.7);color:#e8c46a}100%{transform:scale(1)}}
+/* courbe du match */
+#mom{position:absolute;left:90px;right:90px;bottom:120px;height:150px;z-index:4}
+#mom svg{width:100%;height:100%;overflow:visible}
+#mom .lab{position:absolute;left:0;top:-36px;font:800 26px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#9fb0d6}
+/* buts */
+.card{width:300px}.card img{width:100%;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
+.hero{left:240px;width:600px;top:420px}
+.hero img{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.but{font:900 italic 330px/.8 'Barlow Condensed',sans-serif;letter-spacing:-8px;text-transform:uppercase;color:transparent;-webkit-text-stroke:5px #e8c46a;
+  background:linear-gradient(180deg,#fff7d6 0%,#e8c46a 50%,#9c7318 100%);-webkit-background-clip:text;background-clip:text}
+.who{font:900 italic 120px/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 8px 0 rgba(0,0,0,.4)}
+.min{display:inline-block;margin-top:14px;font:800 48px 'Barlow Condensed',sans-serif;letter-spacing:2px;padding:6px 22px;border-radius:30px;background:rgba(255,255,255,.12)}
+.ast{font:700 44px 'Barlow Condensed',sans-serif;color:#e8c46a;letter-spacing:1px;margin-top:12px}
+.com{left:70px;right:70px;text-align:center;font:800 italic 58px/1.15 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+.com:before{content:"🎙️ ";font-style:normal}.com.q:before{content:""}
+/* rafale */
+.raf{left:0;right:0;text-align:center}
+.tile{position:absolute;width:300px;text-align:center}
+.tile img{width:250px;display:block;margin:0 auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.tile b{display:block;font:900 italic 46px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+.tile span{display:inline-block;margin-top:6px;font:800 32px 'Barlow Condensed',sans-serif;padding:2px 14px;border-radius:20px}
+.tile span.rouge{background:#d6322b}.tile span.blanc{background:#f5f7fc;color:#0c1a45}
+/* au fil du match */
+.fr{display:flex;align-items:center;gap:22px;height:220px;padding:0 26px;border-radius:26px;background:rgba(8,16,48,.82);border:2px solid rgba(255,255,255,.12)}
+.fr .fm{min-width:120px;text-align:center;font:900 italic 64px/1 'Barlow Condensed',sans-serif;color:#081232;background:#e8c46a;border-radius:16px;padding:10px 0 6px}
+.fr .fm.rouge{background:#d6322b;color:#fff}.fr .fm.blanc{background:#f5f7fc;color:#0c1a45}
+.fr img{width:130px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.fr .fn{flex:1;min-width:0}.fr .fn b{display:block;font:900 italic 58px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .frun{display:inline-block;font:800 30px 'Barlow Condensed',sans-serif;font-style:normal;color:#ffae2b;margin-top:6px}
+.fr .fn small{display:block;margin-top:8px;font:700 38px 'Barlow Condensed',sans-serif;color:#e8c46a}
+.fr .fs2{font:900 italic 64px/1 'Barlow Condensed',sans-serif;color:#9fb0d6;white-space:nowrap}.fr .fs2 i{font-style:normal}.fr .fs2 i.hi{color:#fff}
+/* fin */
+.fs{font:900 italic 300px/.85 'Barlow Condensed',sans-serif;letter-spacing:-6px}
+.fs em{font-style:normal;color:#9fb0d6;font-size:200px}
+.row5{display:flex;justify-content:center;gap:14px}.row5 img{width:190px;display:block;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+.stile{position:absolute;left:90px;right:90px;display:flex;align-items:center;gap:30px;padding:22px 30px;border-radius:26px;background:rgba(8,16,48,.85);border:2px solid rgba(232,196,106,.5)}
+.stile img{width:150px}
+.ph{margin:6px auto 0;border-radius:22px;border:4px dashed rgba(180,190,215,.45);background:linear-gradient(160deg,#3a4254,#1c2230);display:flex;align-items:center;justify-content:center;font:900 140px 'Barlow Condensed',sans-serif;color:rgba(200,208,228,.5);flex:0 0 auto}
+.stile .ph{margin:0;border-width:3px;border-radius:12px;font-size:70px}.stile.pend{filter:grayscale(1);opacity:.6}
+.stile .k{font:800 34px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e8c46a;text-transform:uppercase}
+.stile .n{font:900 italic 74px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.stile .v{margin-left:auto;font:900 italic 96px/1 'Barlow Condensed',sans-serif;color:#e8c46a}
+.mvpw{font:900 italic 260px/.8 'Barlow Condensed',sans-serif;letter-spacing:-6px;color:transparent;-webkit-text-stroke:4px #e8c46a;background:linear-gradient(180deg,#fff3c4,#e9c76a 45%,#9c7318);-webkit-background-clip:text;background-clip:text}
+/* lecture (hors appli) */
+#go{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(3,6,26,.86);color:#fff;font:800 28px 'Barlow Condensed',sans-serif;letter-spacing:2px;z-index:9;text-transform:uppercase}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:#e8c46a;width:0;z-index:8}
+#xClose{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:10;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:700 20px/40px system-ui,sans-serif;cursor:pointer}
+#sndChip{position:fixed;left:calc(50% - 120px);width:240px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:11;border:0;border-radius:30px;padding:12px 0;background:#e8c46a;color:#081232;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+/* v72 : Revoir / Fermer dans une barre à part, tout en bas, sur fond sombre : plus jamais à cheval sur un texte */
+#end{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;justify-content:center;align-items:center;z-index:9;padding:46px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(4,8,24,0),rgba(4,8,24,.94) 42%,#040818)}
+#end button{border:0;border-radius:30px;padding:13px 26px;min-width:130px;font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer;background:#e8c46a;color:#081232;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+#end button[data-a="x"]{background:rgba(255,255,255,.14);color:#fff}
+body.fpx #bar,body.fpx #xClose,body.fpx #go{display:none!important}
+</style></head>
+<body>
+<div id="wrap"><div id="st"><div id="in"></div></div></div>
+<div id="bar"></div>
+<script>
+/* Données : window.FUT5V5_HL_DATA (calculées par l'appli : hlData). Tout est une fonction du temps t → render(t) ; horloge = la musique.
+   Les coupes tombent sur les temps de la musique (grille de temps D.beat = {per, off}). */
+const D=(()=>{ try{ if(window.parent&&window.parent!==window&&window.parent.FUT5V5_HL_DATA)return window.parent.FUT5V5_HL_DATA; }catch(e){} return window.FUT5V5_HL_DATA; })(), STO=document.getElementById("st"), ST=document.getElementById("in");
+const E=(h,cls,css,par)=>{ const d=document.createElement("div"); d.className="a "+(cls||""); if(css)d.style.cssText=css; d.innerHTML=h||""; (par||ST).appendChild(d); return d; };
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EZ={lin:x=>x,out:x=>1-Math.pow(1-x,3),in:x=>x*x*x,io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back:x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}};
+const TR=[]; const T=(el,t0,dur,p,ez)=>{ TR.push({el,t0,dur,p,ez:EZ[ez||"out"]}); return el; };
+const FN=[]; const at=fn=>FN.push(fn);
+function render(t){
+  const S=new Map();
+  for(const k of TR){ let st=S.get(k.el); if(!st){ st={}; S.set(k.el,st); }
+    for(const q in k.p){ const [a,b]=k.p[q]; if(t<k.t0){ if(!(q in st))st[q]={v:a,t0:-1e9,pre:true}; continue; }
+      const u=k.dur>0?Math.min(1,(t-k.t0)/k.dur):1, v=a+(b-a)*k.ez(u); if(!st[q]||st[q].pre||k.t0>=st[q].t0)st[q]={v,t0:k.t0}; } }
+  S.forEach((st,el)=>{ const g=q=>st[q]?st[q].v:null;
+    const o=g("o"); if(o!=null){ const ov=Math.round(o*1000)/1000; if(el._o!==ov){ el._o=ov; el.style.opacity=ov; el.style.visibility=ov<=0?"hidden":""; if(el.classList)el.classList.toggle("on",ov>0); } }
+    const x=g("x")||0,y=g("y")||0,s=g("s"),r=g("r")||0;
+    const tf="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)"+(r?" rotate("+r.toFixed(2)+"deg)":"")+(s!=null?" scale("+s.toFixed(4)+")":"");
+    if(el._tf!==tf){ el._tf=tf; el.style.transform=tf; }
+    const gr=g("gr"); if(gr!=null){ const f="grayscale("+gr.toFixed(2)+")"; if(el._f!==f){ el._f=f; el.style.filter=f; } } });
+  FN.forEach(f=>f(t));
+}
+const SFX=[]; const S=(t,k,o)=>SFX.push(Object.assign({t,k},o||{}));
+/* v4 : voix des commentateurs (extraits sans nom de joueur : Gilardi, top 10, Thierry Roland 98) = une seule source, rangée par usage.
+   Chaque vidéo pioche sans répéter (graine = le match), la musique baisse le temps de la voix. */
+const VD={"g-but":1.04,"g-cest-parti":1.35,"g-dedans":3.69,"g-exceptionnel":3.01,"g-extraordinaire":2.81,"g-incroyable":1.85,"g-inspiration":2.59,"g-oh-non":4.42,"g-scenario-ideal":4.01,
+  "t-boom":2.27,"t-cest-le-but":3.3,"t-incroyable":4.83,"t-magnifique":1.69,"t-quelle-maniere":1.97,"r-vous-le-croyez":1.65,"r-mourir-tranquille":6.38,"r-superbe":1.27,"r-quel-pied":1.95,
+  "m-oh-pas-ca":1.42,"m-incroyable-erreur":1.58,"m-un-partout":0.96,"m-but-extraordinaire":1.6,"m-provoque":1.48,"m-la-frappe":1.2,"m-espace":2.24,"m-tir-foudroyant":1.74,"m-frappe-furieuse":1.72,"o-decider":5.86,"o-il-y-est":1.6,"o-pyjama":3.16,"o-incroyable":2.4,
+  "r-remarquablement":2.08,"r-extraordinaire":1.94,"r-pas-possible":1.72,"r-magistral":1.92,"r-bien-joue":1.42,"r-quel-but-action":2.2,"r-magnifique":1.48,"r-allez-allez":1.48,"r-derniere-seconde":2.74,"r-irresistible":3.12,"r-but-en-or":1.68,"s-remise":1.94,"s-du-monde":2.04,"s-enorme":2.46,"s-bien-vu":2.52,"s-profondeur":1.74,"s-une-minute":3.68,"s-folie":1.62,"s-trop-vite-blancs":2.2,
+  "p-tres-bien-joue":0.96,"p-dingue":1.68,"p-vivre-moment":1.76,"p-capables":1.8,"p-talent":2.0,"p-but-exceptionnel":2.92,"p-garcon-different":2.1,"p-quelle-planete":2.78,"p-oui-oui":2.06,"p-daccord":1.66,"p-beaucoup-ballons":3.48,"p-coup-de-canon":1.86,"o-liberte":6.64,"o-par-dessus":4.42,"o-la-foudre":1.3,"o-magnifico":2.47,"o-pied-gauche-droit":2.84,"o-choisit-moment":1.96};
+const VCAT={envoi:["g-cest-parti"],premier:["g-scenario-ideal","r-magistral"],unpartout:["m-un-partout"],
+  cri:["g-but","t-cest-le-but","t-boom","o-il-y-est","m-tir-foudroyant","m-frappe-furieuse","m-la-frappe","r-quel-but-action","p-oui-oui","p-coup-de-canon","o-la-foudre"],
+  beau:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-but-extraordinaire","o-incroyable",
+    "r-remarquablement","r-extraordinaire","r-pas-possible","r-magnifique","r-irresistible","s-enorme","p-talent","p-but-exceptionnel","p-garcon-different","p-quelle-planete","o-magnifico"],
+  tournant:["g-dedans","t-incroyable","o-decider"],csc:["g-oh-non","m-oh-pas-ca","m-incroyable-erreur"],
+  avalanche:["r-vous-le-croyez","o-pyjama","s-folie","p-dingue","p-capables"],tropvite:["s-trop-vite-blancs"],streak:["s-une-minute"],remontada:["s-folie"],
+  derniere:["r-derniere-seconde"],victoire:["r-but-en-or"],
+  /* pendant le fil du match, des phrases générales (jamais « but ») */
+  serie:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-provoque","m-espace","o-incroyable",
+    "r-extraordinaire","r-pas-possible","r-magnifique","r-bien-joue","r-allez-allez","s-remise","s-du-monde","s-bien-vu","s-profondeur","p-tres-bien-joue","p-talent","p-garcon-different","o-magnifico","o-choisit-moment","o-pied-gauche-droit"],
+  /* v72 : du « blabla » de commentateur, pour les longues pages du fil */
+  blabla:["o-liberte","o-par-dessus","o-choisit-moment","o-pied-gauche-droit","p-daccord","p-beaucoup-ballons","p-vivre-moment"],
+  mot:["r-mourir-tranquille"]};
+/* v72 : textes des phrases (pour l'Admin : aperçu, correction, catalogue) */
+const VLAB={"g-but":"BUUUT !","g-cest-parti":"C'est parti !","g-dedans":"Est-ce qu'elle est dedans ? Oui, elle est dedans !","g-exceptionnel":"C'est exceptionnel !","g-extraordinaire":"C'était extraordinaire !","g-incroyable":"C'est incroyable !","g-inspiration":"Une inspiration extraordinaire !","g-oh-non":"Oh non… pas ça, pas aujourd'hui","g-scenario-ideal":"1-0, c'est le scénario idéal !",
+  "t-boom":"… et c'est le BOOOM !","t-cest-le-but":"C'est le but !","t-incroyable":"Ah ! Ah ! Ah ! Incroyable !","t-magnifique":"Magnifique ! Magnifique !","t-quelle-maniere":"Et de quelle manière","r-vous-le-croyez":"Vous le croyez, ça ?","r-mourir-tranquille":"Je crois qu'après avoir vu ça, on peut mourir tranquille…","r-superbe":"Ah, c'est superbe !","r-quel-pied":"Quel pied !",
+  "m-oh-pas-ca":"Oh, pas ça !","m-incroyable-erreur":"Incroyable erreur !","m-un-partout":"Un partout !","m-but-extraordinaire":"Un but extraordinaire !","m-provoque":"Provoque de nouveau la défense !","m-la-frappe":"La frappe !","m-espace":"Avec de l'espace, avec de la place !","m-tir-foudroyant":"À ce tir foudroyant !","m-frappe-furieuse":"Frappe furieuse !",
+  "o-decider":"Quand il faut décider, quand il faut mettre le cerveau, le corps et le courage !","o-il-y-est":"Voilà, il y est !","o-pyjama":"Sortez le pyjama et allez vous coucher tout de suite !","o-incroyable":"C'est incroyable !",
+  "r-remarquablement":"Remarquablement joué, ce coup !","r-extraordinaire":"C'est extraordinaire !","r-pas-possible":"Mais c'est pas possible !","r-magistral":"Magistral, et ouvre le score !","r-bien-joue":"Allez, bien joué !","r-quel-but-action":"Oh, quel but ! Quelle action !","r-magnifique":"Magnifique !","r-allez-allez":"Allez, allez !","r-derniere-seconde":"À la dernière seconde !","r-irresistible":"C'est incroyable, c'est irrespirable !","r-but-en-or":"Mais c'est le but en or !",
+  "s-remise":"Intelligent, avec la remise !","s-du-monde":"Il y a du monde dans la surface de réparation !","s-enorme":"C'est énorme !","s-bien-vu":"C'est plutôt bien vu.","s-profondeur":"Ballon dans la profondeur !","s-une-minute":"Incroyable ! Incroyable, en l'espace d'une minute !","s-folie":"C'est de la folie ici !","s-trop-vite-blancs":"Ça va trop vite pour les Blancs !",
+  "p-tres-bien-joue":"C'est bien, c'est bien joué !","p-dingue":"Ça va être dingue, ça va être dingue !","p-vivre-moment":"On va encore vivre un moment…","p-capables":"Ils sont capables !","p-talent":"Ce talent-là est au-dessus","p-but-exceptionnel":"Un but exceptionnel !","p-garcon-different":"Ce garçon est différent","p-quelle-planete":"Mais de quelle planète est-il venu ?","p-oui-oui":"Oui, oui, oui, oui !","p-daccord":"Oui, c'est vrai, je suis d'accord.","p-beaucoup-ballons":"Il a touché beaucoup de ballons dans les 20 premières minutes.","p-coup-de-canon":"… en sortant un coup de canon !",
+  "o-liberte":"On lui a donné la liberté, tout ce que vous voulez… conduite, maestria !","o-par-dessus":"Voilà, il y a personne, tout le monde croit qu'il va la mettre par-dessus","o-la-foudre":"La foudre a frappé !","o-magnifico":"Magico ! Magnifico !","o-pied-gauche-droit":"Le pied gauche, le pied droit…","o-choisit-moment":"C'est lui qui choisit le moment",};
+const VWHO={g:"Thierry Gilardi",t:"Top 10 des commentateurs",r:"Thierry Roland",m:"François Marchal",o:"Omar Da Fonseca",s:"Jean-Charles Sabatier",p:"Paul Tchoukriel"};
+const VCATN={envoi:"Coup d'envoi",premier:"Premier but",unpartout:"1-1",cri:"Cri de but",beau:"Beau but",tournant:"Tournant du match",csc:"Contre son camp",avalanche:"Série de 5 buts ou plus",tropvite:"Série des Couleurs",streak:"3-4 buts en peu de temps",remontada:"Remontada",derniere:"Dernières minutes",victoire:"But de la victoire",serie:"Au fil du match (général)",blabla:"Au fil du match (blabla)",mot:"Mot de la fin"};
+/* les phrases écartées à la vérification ne sont jamais proposées */
+Object.keys(VCAT).forEach(c=>{ VCAT[c]=VCAT[c].filter(x=>VD[x]); });
+/* catégorie rare (une seule phrase) : si elle est déjà sortie, on prend la catégorie de secours */
+const vcat=(c,fb)=>(VCAT[c]||[]).some(x=>!VUSED[x])?c:fb;
+const VUSED={}, VSPK={}; let VSEED=0; for(const c of String(D.id||""))VSEED=(VSEED*31+c.charCodeAt(0))>>>0;
+const spk=x=>String(x).split("-")[0];
+const vuse=x=>{ if(!x)return x; VUSED[x]=(VUSED[x]||0)+1; VSPK[spk(x)]=(VSPK[spk(x)]||0)+1; return x; };
+/* v72 : le medley : la phrase la moins sortie, puis le commentateur le moins entendu (Gilardi, Roland, Omar, Marchal, Sabatier, Tchoukriel… se relaient) */
+const vpick=cat=>{ const L=VCAT[cat]||[]; if(!L.length)return null; const sc=x=>(VUSED[x]||0)*100+(VSPK[spk(x)]||0); const min=Math.min(...L.map(sc)); const C=L.filter(x=>sc(x)===min);
+  return vuse(C[(VSEED+(VUSED._n=(VUSED._n||0)+1))%C.length]); };
+/* v72 : choix des orgas (Admin › Événements › Highlights) : { créneau: phrase }, plus « _csc1 » (la phrase du 1er CSC) et « _omar » (Omar au moins une fois) */
+const OV=(D.vox&&typeof D.vox==="object")?D.vox:{}; let NEED_O=!!(OV._omar&&OV._omar!=="0"), CSCN=0;
+const PLAN=[]; window.HL_PLAN=PLAN;
+const vsel=(slot,cat,lab,t)=>{ let x=null, how="auto";
+  if(OV[slot]&&VD[OV[slot]]){ x=vuse(OV[slot]); how="orga"; }
+  else if(NEED_O&&cat!=="envoi"&&cat!=="mot"){ const L=(VCAT[cat]||[]).filter(c=>spk(c)==="o"&&!VUSED[c]); if(L.length){ x=vuse(L[VSEED%L.length]); how="omar"; } }
+  if(!x)x=vpick(cat); if(x&&spk(x)==="o")NEED_O=false;
+  PLAN.push({slot,cat,clip:x,lab,t:Math.round(t*10)/10,how}); return x; };
+const DUCK=[]; let KN=0, FILP=0;
+const voice=(t,clip,g)=>{ if(!clip)return; S(t,"vx",{f:clip,g:g||2.1}); DUCK.push([t-.12,t+(VD[clip]||2)+.35]); };
+/* grille des temps de la musique */
+const P=(D.beat&&D.beat.per)||.6, OFF=(D.beat&&D.beat.off)||0;
+const Q=t=>OFF+Math.ceil((t-OFF)/P-1e-6)*P;   /* prochain temps */
+const NM=id=>(D.names&&D.names[id])||"?", IMG=id=>(D.cards&&D.cards[id])||"";
+const img=id=>IMG(id)?'<img src="'+IMG(id)+'" alt="">':'';
+const kick=(txt,top,cls)=>E('<span class="kick '+(cls||"")+'"><span>'+txt+'</span></span>',"c","top:"+top+"px");
+
+/* ---------- décor ---------- */
+const beams=[0,1,2].map(i=>{ const b=document.createElement("div"); b.className="beam"; b.style.left=(i*360-40)+"px"; ST.appendChild(b); return b; });
+let BEAM=[]; at(t=>{ let on=0; BEAM.forEach(([a,b])=>{ if(t>a&&t<b)on=Math.max(on,Math.min(1,(t-a)/.6,(b-t)/.6)); });
+  beams.forEach((b,i)=>{ b.style.opacity=on*(.5+.3*Math.sin(t*2+i)); b.style.transform="rotate("+(Math.sin(t*.9+i*2.1)*22+(i-1)*8)+"deg)"; }); });
+const washR=E("","wash rouge"), washW=E("","wash blanc");
+const black=document.createElement("div"); black.id="black"; ST.appendChild(black);
+const fl=document.createElement("div"); fl.id="flash"; ST.appendChild(fl);
+const flash=(t0,o)=>{ T(fl,t0,.04,{o:[0,o||1]},"lin"); T(fl,t0+.06,.45,{o:[o||1,0]},"out"); };
+const lbT=document.createElement("div"); lbT.className="lb"; lbT.id="lbT"; ST.appendChild(lbT);
+const lbB=document.createElement("div"); lbB.className="lb"; lbB.id="lbB"; ST.appendChild(lbB);
+const cinema=(a,b)=>{ T(lbT,a,.4,{y:[0,170]}); T(lbB,a,.4,{y:[0,-170]}); T(lbT,b,.35,{y:[170,0]},"in"); T(lbB,b,.35,{y:[-170,0]},"in"); };
+
+/* ---------- 0. Ouverture ---------- */
+T(black,0,0,{o:[1,1]});
+const date=E('<div class="bc" style="font:800 56px \'Barlow Condensed\',sans-serif;letter-spacing:10px;color:#c5d1f2;text-transform:uppercase"></div>',"c","top:780px;z-index:3");
+const dTxt=(D.jour+" · "+D.heure).toUpperCase();
+T(date,.25,.2,{o:[0,1]}); at(t=>{ const n=Math.max(0,Math.min(dTxt.length,Math.floor((t-.3)/1.2*dTxt.length))); const s=dTxt.slice(0,n); if(date._s!==s){ date._s=s; date.firstChild.textContent=s; } });
+const t1=Q(1.9);
+T(date,t1-.05,.2,{o:[1,0]},"in");
+T(black,t1,.35,{o:[1,0]},"lin"); flash(t1,.9); S(t1,"boom",{g:.7}); S(0,"amb",{g:.32}); S(t1,"eclair",{g:.6}); BEAM.push([t1,t1+5.4]);
+const ttl=E('<div class="bc" style="font:800 60px \'Barlow Condensed\',sans-serif;letter-spacing:16px;color:#e8c46a">LES</div><div class="big" style="font-size:150px;letter-spacing:-3px">HIGHLIGHTS</div><div class="bc" style="font:800 46px \'Barlow Condensed\',sans-serif;letter-spacing:8px;color:#c5d1f2;margin-top:6px">DU MATCH</div>',"c","top:640px;z-index:3");
+T(ttl,t1,.45,{o:[0,1],s:[1.9,1]},"back"); T(ttl,t1+.5,1.4,{s:[1,1.06]},"lin");
+const t2=Q(t1+1.9);
+T(ttl,t2,.4,{y:[0,-430],s:[1.06,.62]},"io");
+/* les équipes */
+const teamRow=(side,top)=>{ const L=(D.teams&&D.teams[side])||[]; return E('<div class="row5">'+L.map(x=>'<div style="text-align:center">'+img(x.id)+'<div class="bc" style="font:800 30px \'Barlow Condensed\',sans-serif;margin-top:6px;white-space:nowrap">'+esc(x.name)+'</div></div>').join("")+'</div>',"c","top:"+top+"px"); };
+const tw=teamRow("blanc",560), tr=teamRow("rouge",1180);
+const tlab=(txt,top,cls)=>kick(txt,top,cls);
+const kw=tlab("BLANC",480,"w"), kr=tlab("COULEURS",1100,"r");
+const vs=E('<div class="big gold" style="font-size:170px">VS</div>',"c","top:900px");
+T(tw,t2+.15,.5,{o:[0,1],x:[-1100,0]},"back"); T(kw,t2+.15,.4,{o:[0,1],x:[-600,0]}); S(t2+.15,"whoosh"); S(t2+.1,"ftap",{g:.45});
+T(tr,t2+.45,.5,{o:[0,1],x:[1100,0]},"back"); T(kr,t2+.45,.4,{o:[0,1],x:[600,0]}); S(t2+.45,"whoosh");
+const t3=Q(t2+1.2); T(vs,t3,.3,{o:[0,1],s:[3,1]},"back"); S(t3,"clang",{g:.6}); flash(t3,.35);
+const t4=Q(t3+1.6);
+[tw,tr,kw,kr,vs,ttl].forEach((e,i)=>T(e,t4,.3,{o:[1,0],s:[1,1.15]},"in")); S(t4,"swoosh");
+const ko=kick("COUP D'ENVOI",880); T(ko,t4+.2,.3,{o:[0,1],s:[1.6,1]},"back"); S(t4+.2,"sifC",{g:.75}); voice(t4+.75,vsel("envoi","envoi","Coup d'envoi",t4+.75)); T(ko,Q(t4+1.1),.2,{o:[1,0]},"in");
+
+/* ---------- habillage : chrono, score, courbe ---------- */
+const hud=E('<div id="hud" style="position:static;display:flex;justify-content:center"><div class="clk">0\'</div><div class="sc"><i>'+(D.jw||"")+'</i><b class="sb">0</b><em>–</em><b class="sr">0</b><i>'+(D.jr||"")+'</i></div></div>',"c","top:70px;z-index:5");
+const clk=hud.querySelector(".clk"), sbB=hud.querySelector(".sb"), sbR=hud.querySelector(".sr");
+const mom=E('<div class="lab">LE MATCH</div><svg viewBox="0 0 900 150" preserveAspectRatio="none"><line x1="0" y1="75" x2="900" y2="75" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="8 8"/><polyline fill="none" stroke="#e8c46a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points=""/><circle r="10" fill="#e8c46a" cx="0" cy="75"/></svg>',"","left:90px;right:90px;bottom:110px;height:150px;z-index:4");
+const pl=mom.querySelector("polyline"), dot=mom.querySelector("circle");
+const G=D.goals||[], DUR_M=Math.max(D.dur||60,...G.map(g=>g.min||0)), maxD=Math.max(3,...G.map(g=>Math.abs(g.b-g.r)));
+const px=m=>Math.max(0,Math.min(900,m/DUR_M*900)), py=d=>75-d/maxD*66;   /* au-dessus : BLANC devant, en dessous : COULEURS */
+/* ---------- 1. Le film du match : moments clés (séquence complète) et rafales (un temps par but) ---------- */
+/* v2 (retour Kevin) : plus lisible, quitte à dépasser 60 s : moments clés de 8 temps (~4,8 s), les autres buts « au fil du match », 2 temps chacun */
+const F0=Q(t4+1.4), keys=(D.keys||[]).map(k=>k.i), K=new Set(keys);
+const nk=keys.length, nr=G.length-nk; let kd=8, rb=2;
+if(nk*kd+nr*rb>130){ rb=1.5; } if(nk*kd+nr*rb>150){ kd=7; rb=1.25; }
+const gT=[]; let cur=F0;
+const KEYOF={}; (D.keys||[]).forEach(k=>KEYOF[k.i]=k);
+/* rafales : on regroupe les buts entre deux moments clés */
+const groups=[]; let grp=null;
+G.forEach((g,i)=>{ if(K.has(i)){ grp=null; groups.push({k:i}); } else { if(!grp){ grp={r:[]}; groups.push(grp); } grp.r.push(i); } });
+groups.forEach(gr=>{
+  if(gr.k!=null){ const i=gr.k, g=G[i], k=KEYOF[i], t0=cur, kk=k&&k.turn?kd+2:kd; gT[i]=t0+.05; keySeq(i,g,k,t0,kk*P); cur=t0+kk*P; }   /* le tournant a 2 temps de plus (phrase plus longue) */
+  else { const t0=cur; rafale(gr.r,t0); cur=t0+(gr.r.length*rb+(gr.r.length>=2?1:0))*P; } });
+const F1=cur;
+/* chrono, score et courbe suivent les buts */
+at(t=>{ let n=-1; for(let i=0;i<G.length;i++){ if(gT[i]!=null&&t>=gT[i])n=i; }
+  const g=n>=0?G[n]:null, b=g?g.b:0, r=g?g.r:0;
+  let mn; if(t<F0)mn=0; else if(t>=F1)mn=DUR_M; else { const nx=G[n+1], ta=n>=0?gT[n]:F0, tb=nx&&gT[n+1]!=null?gT[n+1]:F1, ma=g?g.min:0, mb=nx?nx.min:DUR_M; mn=Math.round(ma+(mb-ma)*Math.max(0,Math.min(1,(t-ta)/Math.max(.01,tb-ta)))); }
+  const ck=mn+"'"; if(clk._s!==ck){ clk._s=ck; clk.textContent=ck; }
+  if(sbB._v!==b){ const up=sbB._v!=null; sbB._v=b; sbB.textContent=b; if(up){ sbB.classList.remove("bump"); void sbB.offsetWidth; sbB.classList.add("bump"); } }
+  if(sbR._v!==r){ const up=sbR._v!=null; sbR._v=r; sbR.textContent=r; if(up){ sbR.classList.remove("bump"); void sbR.offsetWidth; sbR.classList.add("bump"); } }
+  const pts=["0,75"]; let d=0; for(let i=0;i<=n;i++){ const x=px(G[i].min); pts.push(x.toFixed(1)+","+py(d).toFixed(1)); d=G[i].b-G[i].r; pts.push(x.toFixed(1)+","+py(d).toFixed(1)); }
+  const xe=px(mn); pts.push(xe.toFixed(1)+","+py(d).toFixed(1)); const ps=pts.join(" "); if(pl._s!==ps){ pl._s=ps; pl.setAttribute("points",ps); dot.setAttribute("cx",xe); dot.setAttribute("cy",py(d)); } });
+T(hud,F0-.3,.35,{o:[0,1],y:[-60,0]}); T(mom,F0-.3,.35,{o:[0,1],y:[60,0]}); T(hud,F1+.1,.3,{o:[1,0]},"in"); T(mom,F1+.1,.3,{o:[1,0]},"in");
+
+function keySeq(i,g,k,t0,len){
+  const side=g.side, own=!!g.own, wash=side==="rouge"?washR:washW, turn=!!(k&&k.turn);
+  flash(t0,.95); S(t0,"tir",{g:.6}); S(t0+.05,"boom",{g:.55});
+  if(own){ S(t0+.05,"fchoc",{g:.7}); S(t0+1.1,"fdec",{g:.7}); } else { S(t0+.05,"fb"+(1+(KN%3)),{g:.6}); KN++; }
+  { const ty=(k&&k.type)||"", turn0=!!(k&&k.turn); let cat;
+    if(own)cat="csc"; else if(ty==="runmax")cat=g.side==="rouge"?vcat("tropvite","avalanche"):"avalanche"; else if(ty==="remo")cat=vcat("remontada","beau"); else if(ty==="enfin")cat="beau";
+    else if(turn0)cat="tournant"; else if(i===0&&g.b+g.r===1)cat="premier"; else if(ty==="streak")cat=vcat("streak","beau");
+    else if(ty==="last"&&g.min>=(D.dur||60)-3)cat=vcat("derniere","beau"); else if(ty==="win")cat=vcat("victoire","cri"); else if(/hat|last/.test(ty))cat="beau"; else cat=(KN%2?"cri":"beau");
+    if(ty==="egal"&&g.b===1&&g.r===1&&!own)cat="unpartout";
+    let pre=null; if(own){ CSCN++; if(CSCN===1&&OV._csc1&&VD[OV._csc1]&&!OV["g"+i])pre=OV._csc1; }
+    const lab=g.min+"' "+(own?"CSC de "+NM(g.pid):(ty==="runmax"?g.run+" d'affilée · ":ty==="enfin"?"Enfin · ":"But de ")+NM(g.pid))+(k&&k.tag?" — "+k.tag:"");
+    if(pre){ vuse(pre); PLAN.push({slot:"g"+i,cat,clip:pre,lab,t:Math.round((t0+.7)*10)/10,how:"orga"}); voice(t0+.7,pre); }
+    else if(cat)voice(t0+(own?.7:.95),vsel("g"+i,cat,lab,t0+(own?.7:.95))); else S(t0+.6,"stade"+(1+KN%4),{g:.7});   /* « enfin », remontada : la foule seule */ } T(wash,t0,.1,{o:[0,1]},"lin"); T(wash,t0+.4,len-.5,{o:[1,.35]},"lin"); T(wash,t0+len-.25,.25,{o:[.35,0]},"in");
+  const ty0=(k&&k.type)||"", btT=own?"CSC":ty0==="runmax"?g.run+" D'AFFILÉE":ty0==="enfin"?"ENFIN !":"BUT !";
+  const bt=E('<div class="but"'+(btT.length>7?' style="font-size:'+(btT.length>11?150:190)+'px;letter-spacing:-4px"':'')+'>'+btT+'</div>',"c","top:"+(btT.length>7?430:360)+"px;z-index:3");
+  T(bt,t0,.28,{o:[0,1],s:[2.4,1]},"back"); T(bt,t0+.28,.7,{s:[1,1.05]},"lin"); T(bt,t0+.95,.22,{o:[1,0],s:[1.05,1.5]},"in");
+  if(turn){ cinema(t0+.5,t0+len-.15); }
+  const tag=k&&k.tag?kick(esc(k.tag),300,turn?"":side==="rouge"?"r":"w"):null;
+  if(tag){ T(tag,t0+.7,.3,{o:[0,1],x:[-300,0]},"back"); T(tag,t0+len-.25,.2,{o:[1,0]},"in"); }
+  const pid=g.pid, hero=E(img(pid),"hero","z-index:2");
+  T(hero,t0+.85,.45,{o:[0,1],s:[1.35,1],gr:[1,1]},"out"); T(hero,t0+1.3,.6,{gr:[1,0]},"lin"); T(hero,t0+1.05,len-1.3,{s:[1,turn?1.12:1.07],r:[0,turn?-1.5:1]},"lin");
+  T(hero,t0+len-.25,.25,{o:[1,0],x:[0,-900]},"in"); S(t0+.62,"whoosh",{g:.7}); S(t0+len-.25,"swoosh",{g:.6});
+  const nm=E('<div class="who">'+esc(own?NM(pid)||"Contre son camp":NM(pid))+'</div><span class="min">'+(own?"CSC · ":"⚽ ")+g.min+'\'</span>'+(g.ast&&!own?'<div class="ast">🅰️ '+esc(k&&k.astTxt||("Passe de "+NM(g.ast)))+'</div>':''),"c","top:1270px;z-index:3");
+  T(nm,t0+1.15,.35,{o:[0,1],y:[50,0]},"back"); T(nm,t0+len-.25,.2,{o:[1,0]},"in"); S(t0+.9,"impact",{g:.6});
+  if(k&&k.com){ const cm=E('<span></span>',"com","top:1520px;z-index:3"), txt=k.com; T(cm,t0+1.7,.15,{o:[0,1]}); T(cm,t0+len-.25,.2,{o:[1,0]},"in");
+    at(t=>{ const n=Math.max(0,Math.min(txt.length,Math.floor((t-t0-1.7)/1.5*txt.length))); const s=txt.slice(0,n); if(cm._s!==s){ cm._s=s; cm.firstChild.textContent=s; } }); }
+  if(k&&k.turn){ S(t0+.35,"tourn",{g:.45}); }
+}
+function rafale(L,t0){ return fil(L,t0); }
+/* les autres buts, « au fil du match » : une ligne par but (minute, carte, buteur, passeur, score), 4 lignes par page */
+function fil(L,t0){
+  let t=t0; const g0=G[L[0]], g1=G[L[L.length-1]], len=(L.length*rb+(L.length>=2?1:0))*P;
+  if(L.length>=2){ const hd=E('<div class="kick"><span>AU FIL DU MATCH</span></div><div class="bc" style="font:800 42px \'Barlow Condensed\',sans-serif;letter-spacing:3px;color:#c5d1f2;margin-top:16px">'+L.length+' BUTS · DE LA '+g0.min+'<sup>E</sup> À LA '+g1.min+'<sup>E</sup> MINUTE</div>',"c","top:280px;z-index:3");
+    T(hd,t,.3,{o:[0,1],y:[-40,0]},"back"); T(hd,t0+len-.25,.25,{o:[1,0]},"in"); S(t,"whoosh",{g:.6}); t+=P; }
+  let page=[];
+  L.forEach((i,j)=>{ const g=G[i], tt=t+j*rb*P, slot=j%4, own=!!g.own, my=g.side==="rouge";
+    if(slot===0&&page.length){ page.forEach(e=>T(e,tt-.22,.22,{o:[1,0],x:[0,-200]},"in")); page=[]; }
+    const el=E('<div class="fr"><span class="fm">'+g.min+'\'</span>'+img(g.pid)+'<div class="fn"><b>'+esc(own?NM(g.pid)+" (csc)":NM(g.pid))+'</b>'+(g.run>=3?'<em class="frun">🔥 '+g.run+' d\'affilée</em>':'')+''+(g.ast&&!own?'<small>🅰️ '+esc(NM(g.ast))+'</small>':own?'<small>contre son camp</small>':'')+'</div><span class="fs2"><i class="'+(my?"":"hi")+'">'+g.b+'</i>–<i class="'+(my?"hi":"")+'">'+g.r+'</i></span></div>',"","left:70px;right:70px;top:"+(470+slot*250)+"px;z-index:2");
+    el.querySelector(".fm").classList.add(my?"rouge":"blanc");
+    gT[i]=tt+.02; T(el,tt,.3,{o:[0,1],x:[260,0]},"back"); S(tt,"pop",{i:j%6,g:.6}); S(tt,"tir",{g:.2}); page.push(el);
+    if(slot===1&&L.length-j>=2){ const pg=FILP++, mode=pg%3;   /* v5 : une voix générale, la foule, les tribunes, ou rien */
+      const fl="Au fil du match · "+G[L[Math.max(0,j-1)]].min+"'–"+G[L[Math.min(L.length-1,j+2)]].min+"'", fs="f"+pg;
+      if(OV[fs]&&VD[OV[fs]])voice(tt+.25,vsel(fs,"serie",fl,tt+.25));
+      else if(mode===0)voice(tt+.25,vsel(fs,(pg/3|0)%2&&(L.length-j)*rb*P>=4.5?"blabla":"serie",fl,tt+.25)); else if(mode===1)S(tt+.1,"stade"+(1+pg%4),{g:.8}); else if(mode===2){ S(tt+.1,"tapes2",{g:.75}); S(tt+.6,"stade"+(1+(pg+1)%4),{g:.5}); } } });
+  const tEnd=t0+len; page.forEach(e=>T(e,tEnd-.22,.22,{o:[1,0]},"in"));
+}
+function rafaleOld(L,t0){
+  const many=L.length>=3; let t=t0;
+  if(many){ const g0=G[L[0]], g1=G[L[L.length-1]];
+    const hd=E('<div class="kick"><span>LA RAFALE</span></div><div class="bc" style="font:800 44px \'Barlow Condensed\',sans-serif;letter-spacing:3px;color:#c5d1f2;margin-top:16px">'+L.length+' BUTS ENTRE LA '+g0.min+'<sup>E</sup> ET LA '+g1.min+'<sup>E</sup> MINUTE</div>',"c","top:300px;z-index:3");
+    T(hd,t,.3,{o:[0,1],s:[1.4,1]},"back"); T(hd,t+(L.length*rb+1)*P-.2,.2,{o:[1,0]},"in"); S(t,"riser",{d:.9,g:.4}); t+=P; }
+  const slots=[[120,520],[660,520],[120,960],[660,960]], cells=[];
+  L.forEach((i,j)=>{ const g=G[i], tt=t+j*rb*P, [x,y]=many?slots[j%4]:[390,640], own=!!g.own;
+    const el=E(img(g.pid)+'<b>'+esc(own?"CSC":NM(g.pid))+'</b><span class="'+(g.side==="rouge"?"rouge":"blanc")+'">'+g.min+'\'</span>',"tile","left:"+x+"px;top:"+y+"px;z-index:2"+(many?"":";transform-origin:50% 50%"));
+    if(!many)el.style.width="300px";
+    gT[i]=tt+.02; T(el,tt,.22,{o:[0,1],s:[many?1.6:1.9,many?1:1.25],r:[j%2?8:-8,0]},"back"); S(tt,"pop",{i:j%6}); S(tt,"tir",{g:.35});
+    const prev=cells[j%4]; if(prev)T(prev,tt,.15,{o:[1,0],s:[1,.8]},"in"); cells[j%4]=el;
+    flash(tt,.18); });
+  const tEnd=t+L.length*rb*P; cells.forEach(c=>{ if(c)T(c,tEnd-.18,.18,{o:[1,0]},"in"); });
+}
+
+/* ---------- 2. Fin (v6) : sifflet, puis la phrase de Thierry Roland porte les 3 derniers plans :
+   le score et l'équipe qui gagne → le tableau final (MVP, meilleur gardien, patron de la défense) → le logo, avec un petit blanc à la fin ---------- */
+const f0=Q(F1+.2);
+S(f0-.45,"sifF",{g:1.1}); DUCK.push([f0-.6,f0+.9]); S(f0+.1,"boom",{g:.6}); S(f0+.5,"ffin",{g:.5}); BEAM.push([f0,f0+3]);
+const mot=vsel("fin","mot","Mot de la fin",f0+.95), tm=f0+.95, dd=VD[mot]||6.4; voice(tm,mot,2.2);
+const fA=tm+1.75, fB=tm+dd-1.55, DUR=tm+dd+1.4;
+const fk=kick("TERMINÉ",330); const fsc=E('<div class="fs">'+D.sc.blanc+'<em> – </em>'+D.sc.rouge+'</div>',"c","top:470px");
+const wn=D.sc.rouge>D.sc.blanc?"rouge":D.sc.blanc>D.sc.rouge?"blanc":null;
+const fw=E('<div class="big" style="font-size:96px">'+(wn?"VICTOIRE "+(wn==="rouge"?"DES COULEURS":"DES BLANCS"):"MATCH NUL")+'</div>',"c","top:800px");
+const frow=wn?teamRow(wn,980):null;
+T(fk,f0,.3,{o:[0,1],y:[-60,0]}); T(fsc,f0+.1,.35,{o:[0,1],s:[2.4,1]},"back"); flash(f0+.1,.7);
+T(fw,f0+.45,.3,{o:[0,1],y:[40,0]}); if(frow){ T(frow,f0+.7,.4,{o:[0,1],y:[200,0]},"back"); S(f0+.7,"whoosh",{g:.6}); }
+[fk,fsc,fw,frow].forEach(e=>{ if(e)T(e,fA,.25,{o:[1,0],s:[1,.92]},"in"); });
+/* le tableau final */
+const bk=kick("LES HOMMES DU MATCH",250);
+/* v72 : aperçu des orgas avant le vote : MVP (et patron) en encart grisé */
+const PH=(w,h,txt)=>'<div class="ph" style="width:'+w+'px;height:'+h+'px">'+txt+'</div>';
+const bm=D.mvp?E('<div class="mvpw" style="font-size:150px'+(D.mvp.pending?';filter:grayscale(1);opacity:.55':'')+'">MVP</div>'+(D.mvp.pending?PH(330,462,"?"):img(D.mvp.id)).replace('<img','<img style="width:330px;display:block;margin:6px auto 0;filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))"')+'<div class="who" style="font-size:84px;margin-top:8px'+(D.mvp.pending?';color:#7d869e':'')+'">'+esc(D.mvp.pending?"À DÉSIGNER":NM(D.mvp.id))+'</div><div class="bc" style="font:700 34px \'Barlow Condensed\',sans-serif;color:#c5d1f2;letter-spacing:2px">'+esc(D.mvp.txt||"")+'</div>',"c","top:370px"):null;
+const tiles=(D.board||[]).map((x,j)=>E((x.pending?PH(110,154,"?"):img(x.id))+'<div><div class="k">'+esc(x.k)+'</div><div class="n">'+esc(x.pending?"À désigner":NM(x.id))+'</div></div><div class="v">'+esc(x.v)+'</div>',"stile"+(x.pending?" pend":""),"top:"+(1120+j*205)+"px;padding:14px 26px"));
+tiles.forEach(e=>{ const im=e.querySelector("img"); if(im)im.style.width="110px"; const n=e.querySelector(".n"); if(n)n.style.cssText="font-size:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px"; });
+T(bk,fA+.15,.3,{o:[0,1],y:[-40,0]}); if(bm){ T(bm,fA+.2,.4,{o:[0,1],s:[.7,1]},"back"); S(fA+.2,"boom",{g:.5}); }
+tiles.forEach((e,j)=>{ const tt=fA+.6+j*.3; T(e,tt,.3,{o:[0,1],x:[900,0]},"back"); S(tt,"impact",{g:.4}); });
+[bk,bm].concat(tiles).forEach(e=>{ if(e)T(e,fB,.25,{o:[1,0]},"in"); });
+/* le logo, et le blanc de la fin */
+const lg=E('<div class="bc" style="font:900 italic 150px/.9 \'Barlow Condensed\',sans-serif;letter-spacing:-2px">FUT <span style="color:#4d74ff">5V5</span></div><div class="bc" style="font:800 46px \'Barlow Condensed\',sans-serif;letter-spacing:12px;color:#e8c46a;margin-top:10px">HIGHLIGHTS</div><div class="bc" style="font:700 36px \'Barlow Condensed\',sans-serif;letter-spacing:3px;color:#9fb0d6;margin-top:40px">'+(D.redac?"📰 LA RÉDAC EST SORTIE":"📰 LA RÉDAC SORT DEMAIN MATIN")+'</div>',"c","top:640px");
+T(lg,fB+.25,.4,{o:[0,1],s:[1.3,1]},"back"); S(fB+.25,"clang",{g:.3});
+/* la citation, en bas, tout le long de la phrase */
+{ const txt="« Je crois qu'après avoir vu ça, on peut mourir tranquille. Enfin, le plus tard possible… mais on peut. »", cap=E('<span></span><div class="bc" style="font:700 28px \'Barlow Condensed\',sans-serif;letter-spacing:3px;color:#9fb0d6;margin-top:14px;font-style:normal">THIERRY ROLAND · 12 JUILLET 1998</div>',"com q","top:1560px;font-size:42px;z-index:4");
+  cap.id="hlCap"; T(cap,tm,.3,{o:[0,1]}); at(t=>{ const n=Math.max(0,Math.min(txt.length,Math.floor((t-tm)/dd*txt.length))); const x=txt.slice(0,n); if(cap._s!==x){ cap._s=x; cap.firstChild.textContent=x; } }); } T(black,DUR-1.1,1,{o:[0,1]},"lin");
+window.HL_DUR=DUR; window.HL_SFX=SFX;
+/* ---------- mise à l'échelle + lecture (même moteur que la Gazette) ---------- */
+function fit(){ const k=Math.min(innerWidth/1080,innerHeight/1920), ex=Math.ceil(Math.max(0,(innerWidth/k-1080)/2)), ey=Math.ceil(Math.max(0,(innerHeight/k-1920)/2));
+  STO.style.width=(1080+2*ex)+"px"; STO.style.height=(1920+2*ey)+"px"; STO.style.zoom=k; STO.style.setProperty("--ex",ex+"px"); STO.style.setProperty("--ey",ey+"px"); }
+fit(); addEventListener("resize",fit);
+window.seek=t=>render(t); render(0);
+/* v72 : mode « plan » (Admin) : on renvoie le plan des voix et le catalogue, sans charger les sons */
+const PLANONLY=(()=>{ try{ return window.parent!==window&&!!window.parent.FUT5V5_HL_PLANONLY; }catch(e){ return false; } })();
+if(PLANONLY){ try{ parent.postMessage({fut5v5teaser:"plan",hl:{plan:PLAN,vcat:VCAT,vd:VD,vlab:VLAB,vwho:VWHO,vcatn:VCATN,dur:DUR}},"*"); }catch(e){} }
+else if(!window.HL_CAPTURE){
+  const FPP=(()=>{ try{ return window.parent!==window&&window.parent.FUT5V5_PLAYER||null; }catch(e){ return null; } })();
+  if(FPP)document.body.classList.add("fpx");
+  const SRCW=(()=>{ try{ return (window.parent&&window.parent!==window&&window.parent.FUT5V5_HL_SRC)||window.FUT5V5_HL_SRC||{}; }catch(e){ return window.FUT5V5_HL_SRC||{}; } })();
+  const FILE={stade1:"highlights/stade-1",stade2:"highlights/stade-2",stade3:"highlights/stade-3",stade4:"highlights/stade-4",tapes2:"highlights/tribune-tapes",amb:"highlights/ambiance",fb1:"highlights/foule-but-1",fb2:"highlights/foule-but-2",fb3:"highlights/foule-but-3",fchoc:"highlights/foule-choc",fdec:"highlights/foule-deception",ftap:"highlights/foule-tapes",tourn:"highlights/tournant",ffin:"highlights/foule-fin",sifC:"highlights/sifflet-court",sifF:"highlights/sifflet-fin",tir:"sons-hof/tir",boom:"gazette/boom",eclair:"gazette/eclair",whoosh:"gazette/whoosh",swoosh:"gazette/swoosh",clang:"gazette/clang",pop:"gazette/pop",impact:"gazette/impact",bellK:"gazette/cloche",riser:"gazette/riser",riserC:"gazette/riser-court"};
+  const fileOf=e=>e.k==="vx"?"highlights/voix/"+e.f:e.k==="riser"?((e.d||2)>1.6?FILE.riser:FILE.riserC):FILE[e.k];
+  const MUS="highlights/musique-"+(D.music||"tunetank");
+  const need=[MUS].concat(SFX.map(fileOf)).filter((v,i,a)=>v&&a.indexOf(v)===i); window.HL_NEED=need;
+  const toApp=a=>{ try{ parent.postMessage({fut5v5teaser:a},"*"); }catch(e){} };
+  let AC=null; try{ AC=(window.parent&&window.parent!==window&&window.parent.FUT5V5_GZ_AC)||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e2){} }
+  const BUF={}; window.HL_BUF=BUF; window.HL_NEED=null;
+  const getBytes=async n=>{ const d=SRCW[n]; if(d&&/^data:/.test(d)){ const bin=atob(d.split(",")[1]), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return u.buffer; }
+    const r=await fetch(n+".mp3"); if(!r.ok)throw new Error(n); return await r.arrayBuffer(); };
+  const decode=ab=>new Promise((res,rej)=>{ try{ const p=AC.decodeAudioData(ab,res,rej); if(p&&p.then)p.then(res,rej); }catch(e){ rej(e); } });
+  const go=document.createElement("div"); go.id="go"; go.innerHTML='<div class="big" style="font-size:64px">HIGHLIGHTS</div><span id="goTxt">Chargement… 0 %</span>'; document.body.appendChild(go);
+  const x=document.createElement("button"); x.id="xClose"; x.type="button"; x.setAttribute("aria-label","Fermer"); x.textContent="✕"; document.body.appendChild(x);
+  x.addEventListener("click",e=>{ e.stopPropagation(); stopAll(); toApp("close"); });
+  let done=0; const step=()=>{ done++; const pc=Math.round(done/(need.length+2)*100), t=document.getElementById("goTxt"); if(t)t.textContent="Chargement… "+pc+" %"; toApp("p:"+pc); };
+  const imgs=[...ST.querySelectorAll("img")].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve());
+  const ready=Promise.all([Promise.all(imgs).then(step),
+    (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))]):Promise.resolve()).then(step),
+    ...need.map(n=>AC?getBytes(n).then(decode).then(b=>{ BUF[n]=b; step(); }).catch(()=>step()):Promise.resolve(step()))]);
+  let a0=null, t0p=null, live=[], ended=false, raf=0, chip=null, snd=false, paused=false, pos=0, started=false;
+  const M=AC?AC.createGain():null, CMP=AC&&AC.createDynamicsCompressor?AC.createDynamicsCompressor():null;
+  if(AC){ M.gain.value=.7; if(CMP){ CMP.threshold.value=-10; CMP.ratio.value=4; M.connect(CMP); CMP.connect(AC.destination); } else M.connect(AC.destination); }
+  const play=(n,at,gain,o)=>{ const b=BUF[n]; if(!b||!AC)return null; const now=AC.currentTime; if(now-at>b.duration/((o&&o.rate)||1))return null; const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=gain; s.connect(g); g.connect(M);
+    if(o&&o.rate)s.playbackRate.value=o.rate; s.start(Math.max(AC.currentTime,at),Math.max(0,AC.currentTime-at)*((o&&o.rate)||1)); live.push(s); return {s,g}; };
+  function stopAll(){ live.forEach(s=>{ try{ s.stop(); }catch(e){} }); live=[]; cancelAnimationFrame(raf); }
+  function schedule(){ if(!AC||a0==null)return;
+    const mu=play(MUS,a0,1); if(mu){ const g=mu.g.gain, n0=AC.currentTime, r=Math.max(0,n0-a0), BASE=.7, LOW=.16;
+      const inDuck=x=>DUCK.some(([a,b])=>x>=a&&x<b), vol=x=>(x<DUR-2.5?1:Math.max(0,(DUR-x)/2.5))*(inDuck(x)?LOW:BASE);
+      g.setValueAtTime(vol(r),Math.max(n0,a0));
+      DUCK.forEach(([a,b])=>{ if(b<=r||b>DUR-2.5)return; if(a>r)g.setTargetAtTime(LOW,a0+a,.05); g.setTargetAtTime(BASE,a0+b,.18); });   /* v2 : la musique baisse pendant la voix du commentateur */
+      if(r<DUR-2.5)g.setTargetAtTime(0,a0+DUR-2.5,.8); }
+    SFX.forEach(e=>{ const n=fileOf(e); if(!n)return; const o={}; if(e.k==="riser"){ const L=n===FILE.riser?2.4:1.1; o.rate=L/(e.d||L); } if(e.k==="pop")o.rate=1+(e.i||0)*.06;
+      play(n,a0+e.t,.75*(e.g||1),o); }); }
+  const now=()=>paused||ended?pos:Math.min(clock(),DUR);
+  function ui(){ const b=document.getElementById("bar"); if(b)b.style.width=Math.min(100,now()/DUR*100)+"%"; }
+  function playFrom(t){ stopAll(); t=Math.max(0,Math.min(t,DUR-.05)); ended=false; paused=false; const E2=document.getElementById("end"); if(E2)E2.remove(); { const c=document.getElementById("hlCap"); if(c)c.style.top="1560px"; }
+    if(snd&&AC){ try{ AC.resume(); }catch(e){} a0=AC.currentTime+.05-t; try{ schedule(); }catch(e){ console.warn("son",e); } } else a0=null;
+    t0p=performance.now()-t*1000; pos=t; loop(); }
+  function pause(){ if(paused||ended||!started)return; pos=Math.min(clock(),DUR); stopAll(); paused=true; render(pos); ui(); }
+  function seekTo(t){ t=Math.max(0,Math.min(t,DUR)); if(paused){ pos=Math.min(t,DUR-.05); render(pos); ui(); } else playFrom(t); }
+  document.addEventListener("click",e=>{ if(FPP||!started||chip||e.target.closest("#xClose,#end,#sndChip,#go"))return; if(ended)playFrom(0); else if(paused)playFrom(pos); else pause(); });
+  if(FPP){ FPP(document,document.body,{dur:()=>DUR*1000,time:()=>now()*1000,seek:ms=>seekTo(ms/1000),paused:()=>paused||ended,
+      setPaused:b=>{ if(b)pause(); else if(ended)playFrom(0); else if(paused)playFrom(pos); },
+      muted:()=>!!(M&&M.gain.value<.01), setMuted:b=>{ if(M)M.gain.value=b?0:.7; },
+      top:{txt:"✕",fn:()=>{ stopAll(); toApp("close"); }}, active:()=>started&&!document.getElementById("go"), ignore:"button,#end,#sndChip"}); }
+  async function start(){ stopAll(); if(chip){ chip.remove(); chip=null; }
+    let ok=false; if(AC){ try{ await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,350))]); }catch(e){} ok=AC.state==="running"; }
+    snd=ok; started=true;
+    if(!ok&&AC){ chip=document.createElement("button"); chip.type="button"; chip.id="sndChip"; chip.textContent="🔊 Touche pour le son"; document.body.appendChild(chip);
+      const on=e=>{ document.removeEventListener("pointerdown",on,true); AC.resume().then(()=>{ snd=true; setTimeout(()=>{ if(chip){ chip.remove(); chip=null; } },0); if(!paused&&!ended)playFrom(clock()); }).catch(()=>{}); };
+      document.addEventListener("pointerdown",on,true); }
+    toApp("seen"); playFrom(0); }
+  const clock=()=>a0!=null&&AC&&AC.state!=="closed"?Math.max(0,AC.currentTime-a0):(performance.now()-t0p)/1000;
+  function loop(){ const t=clock(); render(Math.min(t,DUR)); ui(); if(t<DUR+.2)raf=requestAnimationFrame(loop); else finish(); }
+  function finish(){ if(ended)return; ended=true; pos=DUR; stopAll(); ui(); { const c=document.getElementById("hlCap"); if(c)c.style.top="1290px"; }   /* v71.03 : la citation remonte, la barre Revoir / Fermer ne la touche jamais */ const e=document.createElement("div"); e.id="end";
+    e.innerHTML='<button type="button" data-a="re">↺ Revoir</button><button type="button" data-a="x">Fermer</button>'; document.body.appendChild(e);
+    e.querySelector('[data-a="re"]').addEventListener("click",ev=>{ ev.stopPropagation(); playFrom(0); }); e.querySelector('[data-a="x"]').addEventListener("click",ev=>{ ev.stopPropagation(); stopAll(); toApp("close"); }); }
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden)pause(); });
+  ready.then(()=>{ go.remove(); start(); });
+}
+</script>
+</body></html>
