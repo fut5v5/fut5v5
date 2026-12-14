@@ -40,6 +40,17 @@ html,body{margin:0;height:100%;background:#03061a;overflow:hidden;-webkit-tap-hi
 #mom{position:absolute;left:90px;right:90px;bottom:120px;height:150px;z-index:4}
 #mom svg{width:100%;height:100%;overflow:visible}
 #mom .lab{position:absolute;left:0;top:-36px;font:800 26px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#9fb0d6}
+/* v72 : qui mène : BLANC au-dessus (blanc), COULEURS en dessous (rouge) ; 📺 VAR, 🩹 blessé, 🔁 remplacement sur la ligne */
+#mom .tw,#mom .tr{position:absolute;right:0;font:800 24px 'Barlow Condensed',sans-serif;letter-spacing:3px}
+#mom .tw{top:-36px;color:#f5f7fc}#mom .tr{bottom:-36px;color:#ff6a60}
+#mom .ev{position:absolute;top:75px;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#0c1a3d;border:3px solid #6ff5dc;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;opacity:0;transform:scale(.3);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+#mom .ev.var{border-color:#ff9f43}#mom .ev.inj{border-color:#ff6a60}
+.injv{position:absolute;left:calc(-1*var(--ex,0px));right:calc(-1*var(--ex,0px));top:calc(-1*var(--ey,0px));bottom:calc(-1*var(--ey,0px));opacity:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(229,38,30,0) 35%,rgba(229,38,30,.55) 100%)}
+.injx{position:absolute;width:200px;height:200px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #e5261e,0 20px 50px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;opacity:0}
+.injx span{font:900 170px/1 system-ui,sans-serif;color:#e5261e;margin-top:-8px}
+.min.injm{background:#e5261e!important;color:#fff!important}
+#mom .ev.hard{background:#fff;color:#e5261e;font:900 34px/1 system-ui,sans-serif;border-color:#e5261e}
+#mom .ev.on{opacity:1;transform:scale(1)}
 /* buts */
 .card{width:300px}.card img{width:100%;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
 .hero{left:240px;width:600px;top:420px}
@@ -118,51 +129,58 @@ function render(t){
 const SFX=[]; const S=(t,k,o)=>SFX.push(Object.assign({t,k},o||{}));
 /* v4 : voix des commentateurs (extraits sans nom de joueur : Gilardi, top 10, Thierry Roland 98) = une seule source, rangée par usage.
    Chaque vidéo pioche sans répéter (graine = le match), la musique baisse le temps de la voix. */
-const VD={"g-but":1.04,"g-cest-parti":1.35,"g-dedans":3.69,"g-exceptionnel":3.01,"g-extraordinaire":2.81,"g-incroyable":1.85,"g-inspiration":2.59,"g-oh-non":4.42,"g-scenario-ideal":4.01,
-  "t-boom":2.27,"t-cest-le-but":3.3,"t-incroyable":4.83,"t-magnifique":1.69,"t-quelle-maniere":1.97,"r-vous-le-croyez":1.65,"r-mourir-tranquille":6.38,"r-superbe":1.27,"r-quel-pied":1.95,
-  "m-oh-pas-ca":1.42,"m-incroyable-erreur":1.58,"m-un-partout":0.96,"m-but-extraordinaire":1.6,"m-provoque":1.48,"m-la-frappe":1.2,"m-espace":2.24,"m-tir-foudroyant":1.74,"m-frappe-furieuse":1.72,"o-decider":5.86,"o-il-y-est":1.6,"o-pyjama":3.16,"o-incroyable":2.4,
-  "r-remarquablement":2.08,"r-extraordinaire":1.94,"r-pas-possible":1.72,"r-magistral":1.92,"r-bien-joue":1.42,"r-quel-but-action":2.2,"r-magnifique":1.48,"r-allez-allez":1.48,"r-derniere-seconde":2.74,"r-irresistible":3.12,"r-but-en-or":1.68,"s-remise":1.94,"s-du-monde":2.04,"s-enorme":2.46,"s-bien-vu":2.52,"s-profondeur":1.74,"s-une-minute":3.68,"s-folie":1.62,"s-trop-vite-blancs":2.2,
-  "p-tres-bien-joue":0.96,"p-dingue":1.68,"p-vivre-moment":1.76,"p-capables":1.8,"p-talent":2.0,"p-but-exceptionnel":2.92,"p-garcon-different":2.1,"p-quelle-planete":2.78,"p-oui-oui":2.06,"p-daccord":1.66,"p-beaucoup-ballons":3.48,"p-coup-de-canon":1.86,"o-liberte":6.64,"o-par-dessus":4.42,"o-la-foudre":1.3,"o-magnifico":2.47,"o-pied-gauche-droit":2.84,"o-choisit-moment":1.96};
-const VCAT={envoi:["g-cest-parti"],premier:["g-scenario-ideal","r-magistral"],unpartout:["m-un-partout"],
-  cri:["g-but","t-cest-le-but","t-boom","o-il-y-est","m-tir-foudroyant","m-frappe-furieuse","m-la-frappe","r-quel-but-action","p-oui-oui","p-coup-de-canon","o-la-foudre"],
+const VD={"b-but-merveilleux": 2.19, "b-merveille": 2.72, "g-but": 1.07, "g-cest-parti": 1.38, "g-dedans": 3.74, "g-exceptionnel": 3.06, "g-extraordinaire": 2.85, "g-incroyable": 2.04, "g-inspiration": 2.09, "g-oh-non": 4.26, "g-scenario-ideal": 4.05, "k-cest-beau": 0.81, "k-elle-est-belle": 1.62, "k-ouverture": 3.29, "m-but-extraordinaire": 1.65, "m-espace": 2.27, "m-frappe-furieuse": 1.75, "m-incroyable-erreur": 1.62, "m-la-frappe": 1.23, "m-oh-pas-ca": 1.46, "m-provoque": 1.52, "m-tir-foudroyant": 1.54, "m-un-partout": 0.99, "o-choisit-moment": 1.52, "o-decider": 5.9, "o-il-y-est": 1.65, "o-incroyable": 2.43, "o-la-foudre": 1.78, "o-liberte": 6.69, "o-magnifico": 2.51, "o-par-dessus": 4.47, "o-pied-gauche-droit": 2.87, "o-pyjama": 2.32, "p-beaucoup-ballons": 3.53, "p-but-exceptionnel": 2.95, "p-coup-de-canon": 1.46, "p-daccord": 1.7, "p-delicieux": 1.93, "p-dingue": 2.09, "p-eclair-genie": 2.38, "p-exceptionnel": 1.75, "p-garcon-different": 2.14, "p-oui-oui": 2.09, "p-quelle-planete": 2.66, "p-relances": 3.63, "p-surface": 2.85, "p-talent": 2.04, "p-tres-bien-joue": 0.91, "p-vivre-moment": 1.8, "r-allez-allez": 1.52, "r-bien-joue": 1.46, "r-but-en-or": 1.72, "r-derniere-seconde": 2.77, "r-extraordinaire": 1.99, "r-irresistible": 3.16, "r-magistral": 2.01, "r-mourir-tranquille": 6.35, "r-quel-but-action": 2.25, "r-quel-pied": 1.91, "r-remarquablement": 2.01, "r-superbe": 1.07, "r-vous-le-croyez": 1.7, "s-bien-vu": 2.56, "s-du-monde": 2.09, "s-enorme": 1.83, "s-folie": 1.67, "s-profondeur": 1.78, "s-remise": 1.99, "s-trop-vite-blancs": 2.09, "s-une-minute": 3.55, "t-boom": 2.3, "t-cest-le-but": 2.95, "t-incroyable": 4.86, "t-magnifique": 1.72, "t-quelle-maniere": 2.01, "y-bout-du-bout": 1.99, "y-catastrophe": 2.9, "y-cest-dedans": 1.28, "y-cest-parti": 3.68, "y-cette-fois": 2.95, "y-egalisation": 4.13, "y-il-est-passe": 3.63, "y-incroyable": 2.04, "y-oh-non": 2.53, "y-on-y-est": 3.29, "y-pas-possible": 5.43, "y-redonner-avantage": 2.14};
+const VCAT={envoi:["g-cest-parti","y-cest-parti","y-on-y-est"],premier:["g-scenario-ideal","r-magistral","k-ouverture"],unpartout:["m-un-partout"],
+  /* v72 : égalisation (tout score), prise d'avance, « enfin ! », blessure */
+  egalisation:["b-merveille","y-egalisation","p-relances"],lead:["y-redonner-avantage"],enfin:["y-cette-fois"],blessure:["y-oh-non","y-catastrophe"],
+  cri:["g-but","t-cest-le-but","t-boom","o-il-y-est","m-tir-foudroyant","m-frappe-furieuse","m-la-frappe","r-quel-but-action","p-oui-oui","p-coup-de-canon","o-la-foudre","k-cest-beau","y-il-est-passe","y-cest-dedans"],
   beau:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-but-extraordinaire","o-incroyable",
-    "r-remarquablement","r-extraordinaire","r-pas-possible","r-magnifique","r-irresistible","s-enorme","p-talent","p-but-exceptionnel","p-garcon-different","p-quelle-planete","o-magnifico"],
-  tournant:["g-dedans","t-incroyable","o-decider"],csc:["g-oh-non","m-oh-pas-ca","m-incroyable-erreur"],
-  avalanche:["r-vous-le-croyez","o-pyjama","s-folie","p-dingue","p-capables"],tropvite:["s-trop-vite-blancs"],streak:["s-une-minute"],remontada:["s-folie"],
-  derniere:["r-derniere-seconde"],victoire:["r-but-en-or"],
+    "r-remarquablement","r-extraordinaire","r-irresistible","s-enorme","p-talent","p-but-exceptionnel","p-garcon-different","p-quelle-planete","o-magnifico","b-merveille","b-but-merveilleux","k-elle-est-belle","p-delicieux","p-eclair-genie","p-exceptionnel","y-incroyable"],
+  tournant:["g-dedans","t-incroyable","o-decider","p-eclair-genie"],csc:["g-oh-non","m-incroyable-erreur"],
+  avalanche:["r-vous-le-croyez","o-pyjama","s-folie","p-dingue","y-incroyable","y-catastrophe"],tropvite:["s-trop-vite-blancs","y-catastrophe"],streak:["s-une-minute"],remontada:["s-folie","y-pas-possible"],
+  derniere:["r-derniere-seconde","y-bout-du-bout"],victoire:["r-but-en-or"],
   /* pendant le fil du match, des phrases générales (jamais « but ») */
   serie:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-provoque","m-espace","o-incroyable",
-    "r-extraordinaire","r-pas-possible","r-magnifique","r-bien-joue","r-allez-allez","s-remise","s-du-monde","s-bien-vu","s-profondeur","p-tres-bien-joue","p-talent","p-garcon-different","o-magnifico","o-choisit-moment","o-pied-gauche-droit"],
+    "r-extraordinaire","r-bien-joue","r-allez-allez","s-remise","s-du-monde","s-bien-vu","s-profondeur","p-tres-bien-joue","p-talent","p-garcon-different","o-magnifico","o-choisit-moment","o-pied-gauche-droit","p-delicieux","p-eclair-genie","p-exceptionnel","y-incroyable"],
   /* v72 : du « blabla » de commentateur, pour les longues pages du fil */
-  blabla:["o-liberte","o-par-dessus","o-choisit-moment","o-pied-gauche-droit","p-daccord","p-beaucoup-ballons","p-vivre-moment"],
+  blabla:["o-liberte","o-par-dessus","o-choisit-moment","o-pied-gauche-droit","p-daccord","p-beaucoup-ballons","p-vivre-moment","p-surface"],
   mot:["r-mourir-tranquille"]};
 /* v72 : textes des phrases (pour l'Admin : aperçu, correction, catalogue) */
 const VLAB={"g-but":"BUUUT !","g-cest-parti":"C'est parti !","g-dedans":"Est-ce qu'elle est dedans ? Oui, elle est dedans !","g-exceptionnel":"C'est exceptionnel !","g-extraordinaire":"C'était extraordinaire !","g-incroyable":"C'est incroyable !","g-inspiration":"Une inspiration extraordinaire !","g-oh-non":"Oh non… pas ça, pas aujourd'hui","g-scenario-ideal":"1-0, c'est le scénario idéal !",
-  "t-boom":"… et c'est le BOOOM !","t-cest-le-but":"C'est le but !","t-incroyable":"Ah ! Ah ! Ah ! Incroyable !","t-magnifique":"Magnifique ! Magnifique !","t-quelle-maniere":"Et de quelle manière","r-vous-le-croyez":"Vous le croyez, ça ?","r-mourir-tranquille":"Je crois qu'après avoir vu ça, on peut mourir tranquille…","r-superbe":"Ah, c'est superbe !","r-quel-pied":"Quel pied !",
+  "t-boom":"… et c'est le BOOOM !","t-cest-le-but":"C'est le but ! C'est le but ! C'est le but ! C'est le but !","t-incroyable":"Ah ! Ah ! Ah ! Incroyable !","t-magnifique":"Magnifique ! Magnifique !","t-quelle-maniere":"Et de quelle manière","r-vous-le-croyez":"Vous le croyez, ça ?","r-mourir-tranquille":"Je crois qu'après avoir vu ça, on peut mourir tranquille… enfin, le plus tard possible, mais on peut.","r-superbe":"Ah, c'est superbe !","r-quel-pied":"Quel pied !",
   "m-oh-pas-ca":"Oh, pas ça !","m-incroyable-erreur":"Incroyable erreur !","m-un-partout":"Un partout !","m-but-extraordinaire":"Un but extraordinaire !","m-provoque":"Provoque de nouveau la défense !","m-la-frappe":"La frappe !","m-espace":"Avec de l'espace, avec de la place !","m-tir-foudroyant":"À ce tir foudroyant !","m-frappe-furieuse":"Frappe furieuse !",
   "o-decider":"Quand il faut décider, quand il faut mettre le cerveau, le corps et le courage !","o-il-y-est":"Voilà, il y est !","o-pyjama":"Sortez le pyjama et allez vous coucher tout de suite !","o-incroyable":"C'est incroyable !",
-  "r-remarquablement":"Remarquablement joué, ce coup !","r-extraordinaire":"C'est extraordinaire !","r-pas-possible":"Mais c'est pas possible !","r-magistral":"Magistral, et ouvre le score !","r-bien-joue":"Allez, bien joué !","r-quel-but-action":"Oh, quel but ! Quelle action !","r-magnifique":"Magnifique !","r-allez-allez":"Allez, allez !","r-derniere-seconde":"À la dernière seconde !","r-irresistible":"C'est incroyable, c'est irrespirable !","r-but-en-or":"Mais c'est le but en or !",
-  "s-remise":"Intelligent, avec la remise !","s-du-monde":"Il y a du monde dans la surface de réparation !","s-enorme":"C'est énorme !","s-bien-vu":"C'est plutôt bien vu.","s-profondeur":"Ballon dans la profondeur !","s-une-minute":"Incroyable ! Incroyable, en l'espace d'une minute !","s-folie":"C'est de la folie ici !","s-trop-vite-blancs":"Ça va trop vite pour les Blancs !",
-  "p-tres-bien-joue":"C'est bien, c'est bien joué !","p-dingue":"Ça va être dingue, ça va être dingue !","p-vivre-moment":"On va encore vivre un moment…","p-capables":"Ils sont capables !","p-talent":"Ce talent-là est au-dessus","p-but-exceptionnel":"Un but exceptionnel !","p-garcon-different":"Ce garçon est différent","p-quelle-planete":"Mais de quelle planète est-il venu ?","p-oui-oui":"Oui, oui, oui, oui !","p-daccord":"Oui, c'est vrai, je suis d'accord.","p-beaucoup-ballons":"Il a touché beaucoup de ballons dans les 20 premières minutes.","p-coup-de-canon":"… en sortant un coup de canon !",
-  "o-liberte":"On lui a donné la liberté, tout ce que vous voulez… conduite, maestria !","o-par-dessus":"Voilà, il y a personne, tout le monde croit qu'il va la mettre par-dessus","o-la-foudre":"La foudre a frappé !","o-magnifico":"Magico ! Magnifico !","o-pied-gauche-droit":"Le pied gauche, le pied droit…","o-choisit-moment":"C'est lui qui choisit le moment",};
-const VWHO={g:"Thierry Gilardi",t:"Top 10 des commentateurs",r:"Thierry Roland",m:"François Marchal",o:"Omar Da Fonseca",s:"Jean-Charles Sabatier",p:"Paul Tchoukriel"};
-const VCATN={envoi:"Coup d'envoi",premier:"Premier but",unpartout:"1-1",cri:"Cri de but",beau:"Beau but",tournant:"Tournant du match",csc:"Contre son camp",avalanche:"Série de 5 buts ou plus",tropvite:"Série des Couleurs",streak:"3-4 buts en peu de temps",remontada:"Remontada",derniere:"Dernières minutes",victoire:"But de la victoire",serie:"Au fil du match (général)",blabla:"Au fil du match (blabla)",mot:"Mot de la fin"};
+  "r-remarquablement":"Remarquablement joué, ce coup !","r-extraordinaire":"C'est extraordinaire !","r-pas-possible":"C'est pas possible !","r-magistral":"Magistral, et ouvre le score !","r-bien-joue":"Allez, bien joué !","r-quel-but-action":"Oh, quel but ! Quelle action !","r-magnifique":"Magnifique !","r-allez-allez":"Allez, allez !","r-derniere-seconde":"À la dernière seconde !","r-irresistible":"C'est incroyable, c'est irrespirable !","r-but-en-or":"Mais c'est le but en or !",
+  "s-remise":"Intelligent, avec la remise !","s-du-monde":"Il y a du monde dans la surface de réparation !","s-enorme":"C'est énorme !","s-bien-vu":"C'est plutôt bien vu.","s-profondeur":"Ballon dans la profondeur !","s-une-minute":"Incroyable ! Incroyable, en l'espace d'une minute !","s-folie":"C'est de la folie ici !","s-trop-vite-blancs":"Ça va trop vite pour les Blancs, ça va trop vite pour les Blancs !",
+  "p-tres-bien-joue":"Très bien, très bien joué !","p-dingue":"Ça va être dingue, ça va être dingue !","p-vivre-moment":"On va encore vivre un moment…","p-capables":"Ils sont capables !","p-talent":"Ce talent-là est au-dessus","p-but-exceptionnel":"Un but exceptionnel !","p-garcon-different":"Ce garçon est différent","p-quelle-planete":"Mais de quelle planète est-il venu ?","p-oui-oui":"Oui, oui, oui, oui !","p-daccord":"Oui, c'est vrai, je suis d'accord.","p-beaucoup-ballons":"Il a touché beaucoup de ballons dans les 20 premières minutes.","p-coup-de-canon":"… en sortant un coup de canon !",
+  "o-liberte":"On lui a donné la liberté, tout ce que vous voulez… et encore une fois, conduite !","o-par-dessus":"Voilà, il y a personne, tout le monde croit qu'il va la mettre par-dessus","o-la-foudre":"La foudre a frappé !","o-magnifico":"Magico ! Magnifico !","o-pied-gauche-droit":"Le pied gauche, le pied droit…","o-choisit-moment":"C'est lui qui choisit le moment",
+  "b-merveille":"Oh la merveille ! Oh le génie !","b-but-merveilleux":"Quel but merveilleux !","y-pas-possible":"C'est pas possible, c'est pas possible !","y-incroyable":"C'est incroyable, c'est incroyable !","y-catastrophe":"Et ça commence à ressembler à une catastrophe…","y-oh-non":"Oh non ! C'est pas possible !",
+  "k-cest-beau":"Oh, c'est beau !","k-elle-est-belle":"Oh, celle-là, elle est belle !","k-ouverture":"L'ouverture du score, au meilleur moment possible !","p-delicieux":"Absolument délicieux !","p-eclair-genie":"L'éclair du génie est arrivé !","p-surface":"Allez, il faut du monde dans la surface… il n'y a personne !",
+  "p-relances":"Ils ont été relancés ! Et là, ça va être très, très dur !","p-exceptionnel":"Il est exceptionnel !","y-egalisation":"Il n'y a pas de hors-jeu, il n'y a pas de hors-jeu : l'égalisation !","y-cette-fois":"Cette fois, c'est la bonne ! Cette fois, c'est la bonne !","y-il-est-passe":"Il est passé ! Il est passé ! Et il a marqué !",
+  "y-bout-du-bout":"Au bout du bout du bout du bout !","y-cest-dedans":"Et c'est dedans !","y-redonner-avantage":"Qui vient redonner l'avantage !","y-cest-parti":"C'est parti pour 90 minutes d'un immense bonheur !","y-on-y-est":"On y est : une nouvelle merveilleuse soirée de football nous attend !"};
+const VWHO={b:"Julien Brun",y:"Stéphane Guy",k:"Grégoire Margotton",g:"Thierry Gilardi",t:"Top 10 des commentateurs",r:"Thierry Roland",m:"François Marchal",o:"Omar Da Fonseca",s:"Jean-Charles Sabatier",p:"Paul Tchoukriel"};
+const VCATN={envoi:"Coup d'envoi",premier:"Premier but",unpartout:"1-1",cri:"Cri de but",beau:"Beau but",tournant:"Tournant du match",csc:"Contre son camp",avalanche:"Série de 4 buts ou plus",tropvite:"Série des Couleurs",streak:"3 buts en peu de temps",remontada:"Remontada",derniere:"Dernières minutes",victoire:"But de la victoire",serie:"Au fil du match (général)",blabla:"Au fil du match (blabla)",mot:"Mot de la fin",egalisation:"Égalisation",lead:"Prise d'avance",enfin:"« Enfin ! » (fin d'une série)",blessure:"✚ Blessé qui sort"};
 /* les phrases écartées à la vérification ne sont jamais proposées */
 Object.keys(VCAT).forEach(c=>{ VCAT[c]=VCAT[c].filter(x=>VD[x]); });
+/* v72 : catalogue complet (pour l'Admin), puis les phrases retirées par les orgas ne sont plus jamais tirées */
+const VCAT_ALL=JSON.parse(JSON.stringify(VCAT)), VOFF=Array.isArray(D.off)?D.off:[];
+Object.keys(VCAT).forEach(c=>{ VCAT[c]=VCAT[c].filter(x=>VOFF.indexOf(x)<0); });
+/* v72 : 1er but : les phrases « Premier but » ET toutes les phrases de but (cri, beau but) */
+const POOL=c=>c==="premier"?[...new Set([].concat(VCAT.premier||[],VCAT.cri||[],VCAT.beau||[]))]:c==="unpartout"?[...new Set([].concat(VCAT.unpartout||[],VCAT.egalisation||[]))]:(VCAT[c]||[]);
 /* catégorie rare (une seule phrase) : si elle est déjà sortie, on prend la catégorie de secours */
-const vcat=(c,fb)=>(VCAT[c]||[]).some(x=>!VUSED[x])?c:fb;
+const vcat=(c,fb)=>POOL(c).some(x=>!VUSED[x])?c:fb;
 const VUSED={}, VSPK={}; let VSEED=0; for(const c of String(D.id||""))VSEED=(VSEED*31+c.charCodeAt(0))>>>0;
 const spk=x=>String(x).split("-")[0];
 const vuse=x=>{ if(!x)return x; VUSED[x]=(VUSED[x]||0)+1; VSPK[spk(x)]=(VSPK[spk(x)]||0)+1; return x; };
 /* v72 : le medley : la phrase la moins sortie, puis le commentateur le moins entendu (Gilardi, Roland, Omar, Marchal, Sabatier, Tchoukriel… se relaient) */
-const vpick=cat=>{ const L=VCAT[cat]||[]; if(!L.length)return null; const sc=x=>(VUSED[x]||0)*100+(VSPK[spk(x)]||0); const min=Math.min(...L.map(sc)); const C=L.filter(x=>sc(x)===min);
+const vpick=cat=>{ const L=POOL(cat); if(!L.length)return null; const sc=x=>(VUSED[x]||0)*100+(VSPK[spk(x)]||0); const min=Math.min(...L.map(sc)); const C=L.filter(x=>sc(x)===min);
   return vuse(C[(VSEED+(VUSED._n=(VUSED._n||0)+1))%C.length]); };
 /* v72 : choix des orgas (Admin › Événements › Highlights) : { créneau: phrase }, plus « _csc1 » (la phrase du 1er CSC) et « _omar » (Omar au moins une fois) */
 const OV=(D.vox&&typeof D.vox==="object")?D.vox:{}; let NEED_O=!!(OV._omar&&OV._omar!=="0"), CSCN=0;
 const PLAN=[]; window.HL_PLAN=PLAN;
 const vsel=(slot,cat,lab,t)=>{ let x=null, how="auto";
   if(OV[slot]&&VD[OV[slot]]){ x=vuse(OV[slot]); how="orga"; }
-  else if(NEED_O&&cat!=="envoi"&&cat!=="mot"){ const L=(VCAT[cat]||[]).filter(c=>spk(c)==="o"&&!VUSED[c]); if(L.length){ x=vuse(L[VSEED%L.length]); how="omar"; } }
+  else if(NEED_O&&cat!=="envoi"&&cat!=="mot"){ const L=POOL(cat).filter(c=>spk(c)==="o"&&!VUSED[c]); if(L.length){ x=vuse(L[VSEED%L.length]); how="omar"; } }
   if(!x)x=vpick(cat); if(x&&spk(x)==="o")NEED_O=false;
   PLAN.push({slot,cat,clip:x,lab,t:Math.round(t*10)/10,how}); return x; };
 const DUCK=[]; let KN=0, FILP=0;
@@ -179,6 +197,7 @@ const beams=[0,1,2].map(i=>{ const b=document.createElement("div"); b.className=
 let BEAM=[]; at(t=>{ let on=0; BEAM.forEach(([a,b])=>{ if(t>a&&t<b)on=Math.max(on,Math.min(1,(t-a)/.6,(b-t)/.6)); });
   beams.forEach((b,i)=>{ b.style.opacity=on*(.5+.3*Math.sin(t*2+i)); b.style.transform="rotate("+(Math.sin(t*.9+i*2.1)*22+(i-1)*8)+"deg)"; }); });
 const washR=E("","wash rouge"), washW=E("","wash blanc");
+const redv=E("","injv");   /* v72 : voile rouge de l'infirmerie */
 const black=document.createElement("div"); black.id="black"; ST.appendChild(black);
 const fl=document.createElement("div"); fl.id="flash"; ST.appendChild(fl);
 const flash=(t0,o)=>{ T(fl,t0,.04,{o:[0,o||1]},"lin"); T(fl,t0+.06,.45,{o:[o||1,0]},"out"); };
@@ -214,10 +233,19 @@ const ko=kick("COUP D'ENVOI",880); T(ko,t4+.2,.3,{o:[0,1],s:[1.6,1]},"back"); S(
 /* ---------- habillage : chrono, score, courbe ---------- */
 const hud=E('<div id="hud" style="position:static;display:flex;justify-content:center"><div class="clk">0\'</div><div class="sc"><i>'+(D.jw||"")+'</i><b class="sb">0</b><em>–</em><b class="sr">0</b><i>'+(D.jr||"")+'</i></div></div>',"c","top:70px;z-index:5");
 const clk=hud.querySelector(".clk"), sbB=hud.querySelector(".sb"), sbR=hud.querySelector(".sr");
-const mom=E('<div class="lab">LE MATCH</div><svg viewBox="0 0 900 150" preserveAspectRatio="none"><line x1="0" y1="75" x2="900" y2="75" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="8 8"/><polyline fill="none" stroke="#e8c46a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points=""/><circle r="10" fill="#e8c46a" cx="0" cy="75"/></svg>',"","left:90px;right:90px;bottom:110px;height:150px;z-index:4");
-const pl=mom.querySelector("polyline"), dot=mom.querySelector("circle");
+const mom=E('<div class="lab">LE MATCH</div><div class="tw">▲ BLANC</div><div class="tr">▼ COULEURS</div><svg viewBox="0 0 900 150" preserveAspectRatio="none"><defs><clipPath id="mcW"><rect x="-20" y="-40" width="940" height="115"/></clipPath><clipPath id="mcR"><rect x="-20" y="75" width="940" height="115"/></clipPath></defs>'+
+  '<rect x="0" y="0" width="900" height="75" fill="rgba(245,247,252,.07)"/><rect x="0" y="75" width="900" height="75" fill="rgba(214,50,43,.14)"/>'+
+  '<line x1="0" y1="75" x2="900" y2="75" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="8 8"/>'+
+  '<polyline class="pw" clip-path="url(#mcW)" fill="none" stroke="#f5f7fc" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points=""/><polyline class="pr" clip-path="url(#mcR)" fill="none" stroke="#ff4a40" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points=""/><circle r="10" fill="#e8c46a" cx="0" cy="75"/></svg>',"","left:90px;right:90px;bottom:110px;height:150px;z-index:4");
+mom.id="mom";   /* v72 : le style #mom (titre, BLANC / COULEURS, incidents) s'applique enfin */
+const pl=mom.querySelector(".pw"), plR=mom.querySelector(".pr"), dot=mom.querySelector("circle");
 const G=D.goals||[], DUR_M=Math.max(D.dur||60,...G.map(g=>g.min||0)), maxD=Math.max(3,...G.map(g=>Math.abs(g.b-g.r)));
 const px=m=>Math.max(0,Math.min(900,m/DUR_M*900)), py=d=>75-d/maxD*66;   /* au-dessus : BLANC devant, en dessous : COULEURS */
+/* v72 : incidents du match sur la courbe (apparaissent quand le chrono passe leur minute) */
+const EVM=(D.ev||[]).filter(e=>e&&/^(var|inj|sub)$/.test(e.k)).slice().sort((a,b)=>a.min-b.min).map(e=>{ const el=document.createElement("div"); el.className="ev "+e.k+(e.k==="inj"&&e.hard?" hard":""); el.textContent=e.k==="var"?"📺":e.k==="inj"?(e.hard?"✚":"🩹"):"🔁";
+  el.style.left=(px(e.min)/9).toFixed(2)+"%"; mom.appendChild(el); return {min:e.min,el}; });
+/* incidents à la même minute (ou presque) : on les décale au-dessus / en dessous de la ligne pour qu'ils restent visibles */
+EVM.forEach((o,i)=>{ let k=0; for(let j=i-1;j>=0&&o.min-EVM[j].min<=3;j--)k++; if(k)o.el.style.top=(k%2?22:128)+"px"; });
 /* ---------- 1. Le film du match : moments clés (séquence complète) et rafales (un temps par but) ---------- */
 /* v2 (retour Kevin) : plus lisible, quitte à dépasser 60 s : moments clés de 8 temps (~4,8 s), les autres buts « au fil du match », 2 temps chacun */
 const F0=Q(t4+1.4), keys=(D.keys||[]).map(k=>k.i), K=new Set(keys);
@@ -227,9 +255,14 @@ const gT=[]; let cur=F0;
 const KEYOF={}; (D.keys||[]).forEach(k=>KEYOF[k.i]=k);
 /* rafales : on regroupe les buts entre deux moments clés */
 const groups=[]; let grp=null;
-G.forEach((g,i)=>{ if(K.has(i)){ grp=null; groups.push({k:i}); } else { if(!grp){ grp={r:[]}; groups.push(grp); } grp.r.push(i); } });
+/* v72 : ✚ blessé qui quitte le match : sa propre séquence, à sa place dans le fil (après les buts de sa minute) ; les autres incidents restent sur la courbe */
+const INJ=(D.ev||[]).filter(e=>e&&e.k==="inj"&&e.hard&&e.pid).slice().sort((a,b)=>a.min-b.min); let ij=0; var INJN=0;
+G.forEach((g,i)=>{ while(ij<INJ.length&&INJ[ij].min<g.min){ grp=null; groups.push({inj:INJ[ij++]}); }
+  if(K.has(i)){ grp=null; groups.push({k:i}); } else { if(!grp){ grp={r:[]}; groups.push(grp); } grp.r.push(i); } });
+while(ij<INJ.length)groups.push({inj:INJ[ij++]});
 groups.forEach(gr=>{
-  if(gr.k!=null){ const i=gr.k, g=G[i], k=KEYOF[i], t0=cur, kk=k&&k.turn?kd+2:kd; gT[i]=t0+.05; keySeq(i,g,k,t0,kk*P); cur=t0+kk*P; }   /* le tournant a 2 temps de plus (phrase plus longue) */
+  if(gr.inj){ const t0=cur; injSeq(gr.inj,t0,kd*P); cur=t0+kd*P; }
+  else if(gr.k!=null){ const i=gr.k, g=G[i], k=KEYOF[i], t0=cur, kk=k&&k.turn?kd+2:kd; gT[i]=t0+.05; keySeq(i,g,k,t0,kk*P); cur=t0+kk*P; }   /* le tournant a 2 temps de plus (phrase plus longue) */
   else { const t0=cur; rafale(gr.r,t0); cur=t0+(gr.r.length*rb+(gr.r.length>=2?1:0))*P; } });
 const F1=cur;
 /* chrono, score et courbe suivent les buts */
@@ -240,7 +273,8 @@ at(t=>{ let n=-1; for(let i=0;i<G.length;i++){ if(gT[i]!=null&&t>=gT[i])n=i; }
   if(sbB._v!==b){ const up=sbB._v!=null; sbB._v=b; sbB.textContent=b; if(up){ sbB.classList.remove("bump"); void sbB.offsetWidth; sbB.classList.add("bump"); } }
   if(sbR._v!==r){ const up=sbR._v!=null; sbR._v=r; sbR.textContent=r; if(up){ sbR.classList.remove("bump"); void sbR.offsetWidth; sbR.classList.add("bump"); } }
   const pts=["0,75"]; let d=0; for(let i=0;i<=n;i++){ const x=px(G[i].min); pts.push(x.toFixed(1)+","+py(d).toFixed(1)); d=G[i].b-G[i].r; pts.push(x.toFixed(1)+","+py(d).toFixed(1)); }
-  const xe=px(mn); pts.push(xe.toFixed(1)+","+py(d).toFixed(1)); const ps=pts.join(" "); if(pl._s!==ps){ pl._s=ps; pl.setAttribute("points",ps); dot.setAttribute("cx",xe); dot.setAttribute("cy",py(d)); } });
+  const xe=px(mn); pts.push(xe.toFixed(1)+","+py(d).toFixed(1)); const ps=pts.join(" "); if(pl._s!==ps){ pl._s=ps; pl.setAttribute("points",ps); plR.setAttribute("points",ps); dot.setAttribute("cx",xe); dot.setAttribute("cy",py(d)); dot.setAttribute("fill",d>0?"#f5f7fc":d<0?"#ff4a40":"#e8c46a"); }
+  EVM.forEach(o=>{ const on=t>=F0&&mn>=o.min; if(o.el._on!==on){ o.el._on=on; o.el.classList.toggle("on",on); if(on&&!o.snd&&t<F1){ o.snd=1; } } }); });
 T(hud,F0-.3,.35,{o:[0,1],y:[-60,0]}); T(mom,F0-.3,.35,{o:[0,1],y:[60,0]}); T(hud,F1+.1,.3,{o:[1,0]},"in"); T(mom,F1+.1,.3,{o:[1,0]},"in");
 
 function keySeq(i,g,k,t0,len){
@@ -248,9 +282,10 @@ function keySeq(i,g,k,t0,len){
   flash(t0,.95); S(t0,"tir",{g:.6}); S(t0+.05,"boom",{g:.55});
   if(own){ S(t0+.05,"fchoc",{g:.7}); S(t0+1.1,"fdec",{g:.7}); } else { S(t0+.05,"fb"+(1+(KN%3)),{g:.6}); KN++; }
   { const ty=(k&&k.type)||"", turn0=!!(k&&k.turn); let cat;
-    if(own)cat="csc"; else if(ty==="runmax")cat=g.side==="rouge"?vcat("tropvite","avalanche"):"avalanche"; else if(ty==="remo")cat=vcat("remontada","beau"); else if(ty==="enfin")cat="beau";
+    if(own)cat="csc"; else if(ty==="runmax")cat=g.side==="rouge"?vcat("tropvite","avalanche"):"avalanche"; else if(ty==="remo")cat=vcat("remontada","beau"); else if(ty==="enfin")cat=vcat("enfin","beau");
     else if(turn0)cat="tournant"; else if(i===0&&g.b+g.r===1)cat="premier"; else if(ty==="streak")cat=vcat("streak","beau");
-    else if(ty==="last"&&g.min>=(D.dur||60)-3)cat=vcat("derniere","beau"); else if(ty==="win")cat=vcat("victoire","cri"); else if(/hat|last/.test(ty))cat="beau"; else cat=(KN%2?"cri":"beau");
+    else if(ty==="last"&&g.min>=(D.dur||60)-3)cat=vcat("derniere","beau"); else if(ty==="win")cat=vcat("victoire","cri"); else if(/hat|last/.test(ty))cat="beau";
+    else if(ty==="egal")cat=vcat("egalisation",KN%2?"cri":"beau"); else if(ty==="lead")cat=vcat("lead",KN%2?"cri":"beau"); else cat=(KN%2?"cri":"beau");
     if(ty==="egal"&&g.b===1&&g.r===1&&!own)cat="unpartout";
     let pre=null; if(own){ CSCN++; if(CSCN===1&&OV._csc1&&VD[OV._csc1]&&!OV["g"+i])pre=OV._csc1; }
     const lab=g.min+"' "+(own?"CSC de "+NM(g.pid):(ty==="runmax"?g.run+" d'affilée · ":ty==="enfin"?"Enfin · ":"But de ")+NM(g.pid))+(k&&k.tag?" — "+k.tag:"");
@@ -270,6 +305,23 @@ function keySeq(i,g,k,t0,len){
   if(k&&k.com){ const cm=E('<span></span>',"com","top:1520px;z-index:3"), txt=k.com; T(cm,t0+1.7,.15,{o:[0,1]}); T(cm,t0+len-.25,.2,{o:[1,0]},"in");
     at(t=>{ const n=Math.max(0,Math.min(txt.length,Math.floor((t-t0-1.7)/1.5*txt.length))); const s=txt.slice(0,n); if(cm._s!==s){ cm._s=s; cm.firstChild.textContent=s; } }); }
   if(k&&k.turn){ S(t0+.35,"tourn",{g:.45}); }
+}
+/* v72 : ✚ l'infirmerie : flash, coup de sifflet, la foule déçue, « BLESSURE », la carte du joueur qui pâlit avec la croix rouge, la minute et la suite (4 contre 4, à 4, match arrêté) */
+function injSeq(e,t0,len){
+  const pid=e.pid, side=e.side==="rouge"?"rouge":"blanc", TM=side==="rouge"?"COULEURS":"BLANC", OT=side==="rouge"?"BLANC":"COULEURS";
+  const four=(D.ev||[]).some(x=>x&&x.k==="sub"&&x.out&&!x.in&&x.side!==side&&Math.abs(x.min-e.min)<=1);
+  const after=e.stop?"Le match s'arrête là":four?OT+" sort un joueur : 4 contre 4":TM+" finit à 4 contre 5";
+  flash(t0,.7); S(t0,"sifC",{g:.8}); S(t0+.3,"fdec",{g:.8});
+  T(redv,t0,.35,{o:[0,1]},"lin"); T(redv,t0+len-.4,.4,{o:[1,0]},"in");
+  const kk=kick("✚ BLESSURE",330,"r"); T(kk,t0+.1,.32,{o:[0,1],s:[1.7,1]},"back"); T(kk,t0+len-.25,.2,{o:[1,0]},"in");
+  const hero=E(img(pid),"hero inj","z-index:2");
+  T(hero,t0+.45,.45,{o:[0,1],s:[1.3,1],gr:[0,0]},"out"); T(hero,t0+1.2,.9,{gr:[0,.75]},"lin"); T(hero,t0+1,len-1.25,{s:[1,1.05],r:[0,-1.2]},"lin");
+  T(hero,t0+len-.25,.25,{o:[1,0],y:[0,500]},"in"); S(t0+.5,"whoosh",{g:.6});
+  /* la croix rouge à part (le gris de la carte ne la touche pas) */
+  const x=E('<span>✚</span>',"injx","left:690px;top:370px;z-index:3"); T(x,t0+1.05,.4,{o:[0,1],s:[3,1]},"back"); T(x,t0+len-.25,.25,{o:[1,0],y:[0,500]},"in"); S(t0+1.05,"impact",{g:.6});
+  const nm=E('<div class="who">'+esc(NM(pid))+'</div><span class="min injm">✚ '+e.min+"' · sort sur blessure</span><div class=\"ast\">"+esc(after)+'</div>',"c","top:1270px;z-index:3");
+  T(nm,t0+1.3,.35,{o:[0,1],y:[50,0]},"back"); T(nm,t0+len-.25,.2,{o:[1,0]},"in");
+  const lab=e.min+"' ✚ Blessure de "+NM(pid), slot="i"+(INJN++), vt=t0+1.6, c=vsel(slot,"blessure",lab,vt); if(c)voice(vt,c,2.2); else S(t0+1.6,"stade"+(1+INJN%4),{g:.5});
 }
 function rafale(L,t0){ return fil(L,t0); }
 /* les autres buts, « au fil du match » : une ligne par but (minute, carte, buteur, passeur, score), 4 lignes par page */
@@ -341,7 +393,7 @@ fit(); addEventListener("resize",fit);
 window.seek=t=>render(t); render(0);
 /* v72 : mode « plan » (Admin) : on renvoie le plan des voix et le catalogue, sans charger les sons */
 const PLANONLY=(()=>{ try{ return window.parent!==window&&!!window.parent.FUT5V5_HL_PLANONLY; }catch(e){ return false; } })();
-if(PLANONLY){ try{ parent.postMessage({fut5v5teaser:"plan",hl:{plan:PLAN,vcat:VCAT,vd:VD,vlab:VLAB,vwho:VWHO,vcatn:VCATN,dur:DUR}},"*"); }catch(e){} }
+if(PLANONLY){ try{ parent.postMessage({fut5v5teaser:"plan",hl:{plan:PLAN,vcat:VCAT,vcatAll:VCAT_ALL,vd:VD,vlab:VLAB,vwho:VWHO,vcatn:VCATN,dur:DUR}},"*"); }catch(e){} }
 else if(!window.HL_CAPTURE){
   const FPP=(()=>{ try{ return window.parent!==window&&window.parent.FUT5V5_PLAYER||null; }catch(e){ return null; } })();
   if(FPP)document.body.classList.add("fpx");
