@@ -132,20 +132,16 @@ const SFX=[]; const S=(t,k,o)=>SFX.push(Object.assign({t,k},o||{}));
 const VD={"r-combo-superbe": 3.24, "p-combo-planete": 4.91, "p-combo-talent": 5.12, "y-combo-incroyable": 4.91, "b-but-merveilleux": 2.19, "b-merveille": 2.72, "d-cest-blessure": 2.14, "d-image-moche": 1.57, "d-medecins": 2.14, "d-ralentis": 2.43, "d-regarder": 3.27, "g-but": 1.07, "g-cest-parti": 1.38, "g-dedans": 3.74, "g-exceptionnel": 3.06, "g-extraordinaire": 2.85, "g-incroyable": 2.04, "g-inspiration": 2.09, "g-oh-non": 4.26, "g-scenario-ideal": 4.05, "k-cest-beau": 0.81, "k-elle-est-belle": 1.62, "k-ouverture": 3.29, "m-but-extraordinaire": 1.65, "m-espace": 2.27, "m-etoile": 4.96, "m-frappe-furieuse": 1.75, "m-incroyable-erreur": 1.62, "m-la-frappe": 1.23, "m-oh-pas-ca": 1.46, "m-provoque": 1.52, "m-tir-foudroyant": 1.54, "m-un-partout": 0.99, "o-choisit-moment": 1.52, "o-decider": 5.9, "o-il-y-est": 1.65, "o-incroyable": 2.43, "o-la-foudre": 1.78, "o-liberte": 6.69, "o-magnifico": 2.51, "o-par-dessus": 4.47, "o-pied-gauche-droit": 2.87, "o-pyjama": 2.32, "p-beaucoup-ballons": 3.53, "p-but-exceptionnel": 2.95, "p-cest-fini": 9.72, "p-coup-de-canon": 1.46, "p-daccord": 1.7, "p-delicieux": 1.93, "p-dingue": 2.09, "p-eclair-genie": 2.38, "p-exceptionnel": 1.75, "p-garcon-different": 2.14, "p-il-est-passe": 1.93, "p-oui-oui": 2.09, "p-premier-but": 2.69, "p-quelle-planete": 2.66, "p-relances": 3.63, "p-rester-en-vie": 2.01, "p-surface": 2.85, "p-talent": 2.04, "p-tres-bien-joue": 0.91, "p-un-partout": 1.15, "p-vivre-moment": 1.8, "r-allez-allez": 1.52, "r-bien-joue": 1.46, "r-but-en-or": 1.72, "r-derniere-seconde": 2.77, "r-extraordinaire": 1.99, "r-irresistible": 3.16, "r-magistral": 2.01, "r-mourir-tranquille": 6.35, "r-quel-but-action": 2.25, "r-quel-pied": 1.91, "r-remarquablement": 2.01, "r-superbe": 1.07, "r-vous-le-croyez": 1.7, "s-bien-vu": 2.56, "s-du-monde": 2.09, "s-enorme": 1.83, "s-folie": 1.67, "s-profondeur": 1.78, "s-remise": 1.99, "s-trop-vite-blancs": 2.09, "s-une-minute": 3.55, "t-boom": 2.3, "t-cest-le-but": 2.95, "t-incroyable": 4.86, "t-magnifique": 1.72, "t-quelle-maniere": 2.01, "y-bout-du-bout": 1.99, "y-catastrophe": 2.9, "y-cest-dedans": 1.28, "y-cest-parti": 3.68, "y-cette-fois": 2.95, "y-egalisation": 4.13, "y-il-est-passe": 3.63, "y-incroyable": 2.04, "y-oh-non": 2.53, "y-on-y-est": 3.29, "y-pas-possible": 5.43, "y-redonner-avantage": 2.14};
 const VCAT={envoi:["g-cest-parti","y-cest-parti","y-on-y-est"],premier:["g-scenario-ideal","r-magistral","k-ouverture","p-premier-but"],unpartout:["m-un-partout","p-un-partout"],
   /* v72 : égalisation (tout score), prise d'avance, « enfin ! », blessure */
-  egalisation:["b-merveille","y-egalisation","p-relances","p-rester-en-vie"],lead:["y-redonner-avantage"],enfin:["y-cette-fois"],blessure:["y-oh-non","y-catastrophe","d-medecins","d-image-moche","d-regarder","d-ralentis","d-cest-blessure"],
+  egalisation:["b-merveille","y-egalisation","p-relances"],lead:["y-redonner-avantage"],enfin:["y-cette-fois"],blessure:["y-oh-non","y-catastrophe","d-medecins","d-image-moche","d-regarder","d-ralentis","d-cest-blessure"],
   cri:["g-but","t-cest-le-but","t-boom","o-il-y-est","m-tir-foudroyant","m-frappe-furieuse","m-la-frappe","r-quel-but-action","p-oui-oui","p-coup-de-canon","o-la-foudre","k-cest-beau","y-il-est-passe","y-cest-dedans","p-il-est-passe"],
-  beau:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-but-extraordinaire","o-incroyable",
-    "r-remarquablement","r-extraordinaire","r-irresistible","s-enorme","p-talent","p-but-exceptionnel","p-garcon-different","p-quelle-planete","o-magnifico","b-merveille","b-but-merveilleux","k-elle-est-belle","p-delicieux","p-eclair-genie","p-exceptionnel","y-incroyable",
-    /* v72.04 : combos (2 phrases du même commentateur montées en un seul fichier) */
-    "r-combo-superbe","p-combo-planete","p-combo-talent"],
+  beau:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","m-but-extraordinaire","r-remarquablement","r-extraordinaire","r-irresistible","s-enorme","p-talent","p-but-exceptionnel","p-garcon-different","p-quelle-planete","o-magnifico","b-merveille","b-but-merveilleux","k-elle-est-belle","p-delicieux","p-eclair-genie","p-exceptionnel","r-combo-superbe","p-combo-planete","p-combo-talent"],
   tournant:["g-dedans","t-incroyable","o-decider","p-eclair-genie","y-combo-incroyable"],csc:["g-oh-non","m-incroyable-erreur"],
-  avalanche:["r-vous-le-croyez","o-pyjama","s-folie","p-dingue","y-incroyable","y-catastrophe"],tropvite:["s-trop-vite-blancs","y-catastrophe"],streak:["s-une-minute"],remontada:["s-folie","y-pas-possible","p-rester-en-vie","y-combo-incroyable"],
+  avalanche:["r-vous-le-croyez","o-pyjama","s-folie","p-dingue","y-catastrophe"],tropvite:["s-trop-vite-blancs","y-catastrophe"],streak:["s-une-minute"],remontada:["s-folie","y-pas-possible","y-combo-incroyable"],
   derniere:["r-derniere-seconde","y-bout-du-bout"],victoire:["r-but-en-or","m-etoile"],
   /* pendant le fil du match, des phrases générales (jamais « but ») */
-  serie:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-provoque","m-espace","o-incroyable",
-    "r-extraordinaire","r-bien-joue","r-allez-allez","s-remise","s-du-monde","s-bien-vu","s-profondeur","p-tres-bien-joue","p-talent","p-garcon-different","o-magnifico","o-choisit-moment","o-pied-gauche-droit","p-delicieux","p-eclair-genie","p-exceptionnel","y-incroyable"],
+  serie:["g-extraordinaire","g-incroyable","g-exceptionnel","g-inspiration","t-magnifique","t-quelle-maniere","r-superbe","r-quel-pied","m-provoque","m-espace","r-bien-joue","r-allez-allez","s-remise","s-du-monde","s-bien-vu","s-profondeur","p-tres-bien-joue","o-magnifico","o-choisit-moment","o-pied-gauche-droit","p-delicieux","p-exceptionnel","y-incroyable"],
   /* v72 : du « blabla » de commentateur, pour les longues pages du fil */
-  blabla:["o-liberte","o-par-dessus","o-choisit-moment","o-pied-gauche-droit","p-daccord","p-beaucoup-ballons","p-vivre-moment","p-surface"],
+  blabla:["o-liberte","o-par-dessus","o-choisit-moment","o-pied-gauche-droit","p-daccord","p-beaucoup-ballons","p-surface"],
   mot:["r-mourir-tranquille","p-cest-fini"]};
 /* v72 : textes des phrases (pour l'Admin : aperçu, correction, catalogue) */
 const VLAB={"r-combo-superbe":"Ah, c'est superbe ! Quel pied ! Ah, quel pied !","p-combo-planete":"Ce garçon est différent… Mais de quelle planète est-il venu ?","p-combo-talent":"Un but exceptionnel ! Ce talent-là est au-dessus !","y-combo-incroyable":"C'est incroyable, c'est incroyable ! C'est pas possible, c'est pas possible !","g-but":"BUUUT !","g-cest-parti":"C'est parti !","g-dedans":"Est-ce qu'elle est dedans ? Oui, elle est dedans !","g-exceptionnel":"C'est exceptionnel !","g-extraordinaire":"C'était extraordinaire !","g-incroyable":"C'est incroyable !","g-inspiration":"Une inspiration extraordinaire !","g-oh-non":"Oh non… pas ça, pas aujourd'hui","g-scenario-ideal":"1-0, c'est le scénario idéal !",
@@ -170,23 +166,31 @@ Object.keys(VCAT).forEach(c=>{ VCAT[c]=VCAT[c].filter(x=>VOFF.indexOf(x)<0); });
 /* v72 : 1er but : les phrases « Premier but » ET toutes les phrases de but (cri, beau but) */
 const POOL=c=>c==="premier"?[...new Set([].concat(VCAT.premier||[],VCAT.cri||[],VCAT.beau||[]))]:c==="unpartout"?[...new Set([].concat(VCAT.unpartout||[],VCAT.egalisation||[]))]:(VCAT[c]||[]);
 /* catégorie rare (une seule phrase) : si elle est déjà sortie, on prend la catégorie de secours */
-const vcat=(c,fb)=>POOL(c).some(x=>!VUSED[x])?c:fb;
+const vcat=(c,fb)=>POOL(c).some(x=>!VUSED[x]&&!VRES[x])?c:fb;
 const VUSED={}, VSPK={}; let VSEED=0; for(const c of String(D.id||""))VSEED=(VSEED*31+c.charCodeAt(0))>>>0;
 const spk=x=>String(x).split("-")[0];
 const vuse=x=>{ if(!x)return x; VUSED[x]=(VUSED[x]||0)+1; VSPK[spk(x)]=(VSPK[spk(x)]||0)+1; return x; };
 /* v72 : le medley : la phrase la moins sortie, puis le commentateur le moins entendu (Gilardi, Roland, Omar, Marchal, Sabatier, Tchoukriel… se relaient) */
-const vpick=cat=>{ const L=POOL(cat); if(!L.length)return null; const sc=x=>(VUSED[x]||0)*100+(VSPK[spk(x)]||0); const min=Math.min(...L.map(sc)); const C=L.filter(x=>sc(x)===min);
+/* v72.06 : jamais 2 fois la même phrase dans une vidéo, même si elle est rangée dans plusieurs catégories :
+   on ne tire que des phrases pas encore sorties ET pas réservées par un orga pour un autre moment ; si la famille est épuisée,
+   on prend un cri de but encore libre (moments de but), sinon pas de voix (la foule ou les tribunes jouent à la place) */
+const GOALCAT={premier:1,unpartout:1,egalisation:1,lead:1,enfin:1,cri:1,beau:1,tournant:1,avalanche:1,tropvite:1,streak:1,remontada:1,derniere:1,victoire:1};
+const vfree=L=>L.filter(x=>!VUSED[x]&&!VRES[x]);
+const vpick=cat=>{ let L=vfree(POOL(cat)); if(!L.length&&GOALCAT[cat])L=vfree(POOL("cri")); if(!L.length)return null;
+  const sc=x=>VSPK[spk(x)]||0; const min=Math.min(...L.map(sc)); const C=L.filter(x=>sc(x)===min);
   return vuse(C[(VSEED+(VUSED._n=(VUSED._n||0)+1))%C.length]); };
 /* v72 : choix des orgas (Admin › Événements › Highlights) : { créneau: phrase }, plus « _csc1 » (la phrase du 1er CSC) et « _omar » (Omar au moins une fois) */
 const OV=(D.vox&&typeof D.vox==="object")?D.vox:{}; let NEED_O=!!(OV._omar&&OV._omar!=="0"), CSCN=0;
+/* v72.06 : les phrases choisies par un orga sont réservées à leur moment (un tirage automatique plus tôt dans la vidéo ne les prend pas) */
+const VRES={}; Object.keys(OV).forEach(k=>{ if(k.charAt(0)!=="_"&&VD[OV[k]])VRES[OV[k]]=1; });
 const PLAN=[]; window.HL_PLAN=PLAN;
 const vsel=(slot,cat,lab,t)=>{ let x=null, how="auto";
   if(OV[slot]&&VD[OV[slot]]){ x=vuse(OV[slot]); how="orga"; }
-  else if(NEED_O&&cat!=="envoi"&&cat!=="mot"){ const L=POOL(cat).filter(c=>spk(c)==="o"&&!VUSED[c]); if(L.length){ x=vuse(L[VSEED%L.length]); how="omar"; } }
+  else if(NEED_O&&cat!=="envoi"&&cat!=="mot"){ const L=vfree(POOL(cat)).filter(c=>spk(c)==="o"); if(L.length){ x=vuse(L[VSEED%L.length]); how="omar"; } }
   if(!x)x=vpick(cat); if(x&&spk(x)==="o")NEED_O=false;
   PLAN.push({slot,cat,clip:x,lab,t:Math.round(t*10)/10,how}); return x; };
 const DUCK=[]; let KN=0, FILP=0;
-const voice=(t,clip,g)=>{ if(!clip)return; S(t,"vx",{f:clip,g:g||2.1}); DUCK.push([t-.12,t+(VD[clip]||2)+.35]); };
+const voice=(t,clip,g)=>{ if(!clip)return; S(t,"vx",{f:clip,g:g||2.1}); DUCK.push([t-.12,t+(VD[clip]||2)+.35,1]); };
 /* grille des temps de la musique */
 const P=(D.beat&&D.beat.per)||.6, OFF=(D.beat&&D.beat.off)||0;
 const Q=t=>OFF+Math.ceil((t-OFF)/P-1e-6)*P;   /* prochain temps */
@@ -230,7 +234,7 @@ T(tr,t2+.45,.5,{o:[0,1],x:[1100,0]},"back"); T(kr,t2+.45,.4,{o:[0,1],x:[600,0]})
 const t3=Q(t2+1.2); T(vs,t3,.3,{o:[0,1],s:[3,1]},"back"); S(t3,"clang",{g:.6}); flash(t3,.35);
 const t4=Q(t3+1.6);
 [tw,tr,kw,kr,vs,ttl].forEach((e,i)=>T(e,t4,.3,{o:[1,0],s:[1,1.15]},"in")); S(t4,"swoosh");
-const ko=kick("COUP D'ENVOI",880); T(ko,t4+.2,.3,{o:[0,1],s:[1.6,1]},"back"); S(t4+.2,"sifC",{g:.75}); voice(t4+.75,vsel("envoi","envoi","Coup d'envoi",t4+.75)); T(ko,Q(t4+1.1),.2,{o:[1,0]},"in");
+const ko=kick("COUP D'ENVOI",880); T(ko,t4+.2,.3,{o:[0,1],s:[1.6,1]},"back"); S(t4+.2,"sifC",{g:.75}); const ENVC=vsel("envoi","envoi","Coup d'envoi",t4+.75); voice(t4+.75,ENVC); T(ko,Q(t4+1.1),.2,{o:[1,0]},"in");
 
 /* ---------- habillage : chrono, score, courbe ---------- */
 const hud=E('<div id="hud" style="position:static;display:flex;justify-content:center"><div class="clk">0\'</div><div class="sc"><i>'+(D.jw||"")+'</i><b class="sb">0</b><em>–</em><b class="sr">0</b><i>'+(D.jr||"")+'</i></div></div>',"c","top:70px;z-index:5");
@@ -250,7 +254,8 @@ const EVM=(D.ev||[]).filter(e=>e&&/^(var|inj|sub)$/.test(e.k)).slice().sort((a,b
 EVM.forEach((o,i)=>{ let k=0; for(let j=i-1;j>=0&&o.min-EVM[j].min<=3;j--)k++; if(k)o.el.style.top=(k%2?22:128)+"px"; });
 /* ---------- 1. Le film du match : moments clés (séquence complète) et rafales (un temps par but) ---------- */
 /* v2 (retour Kevin) : plus lisible, quitte à dépasser 60 s : moments clés de 8 temps (~4,8 s), les autres buts « au fil du match », 2 temps chacun */
-const F0=Q(t4+1.4), keys=(D.keys||[]).map(k=>k.i), K=new Set(keys);
+/* v72.06 : le film commence quand la phrase du coup d'envoi est finie (« C'est parti pour 90 minutes… » ne mord plus sur le 1er but) */
+const F0=Q(Math.max(t4+1.4,t4+.75+(VD[ENVC]||0)+.25-.95)), keys=(D.keys||[]).map(k=>k.i), K=new Set(keys);
 const nk=keys.length, nr=G.length-nk; let kd=8, rb=2;
 if(nk*kd+nr*rb>130){ rb=1.5; } if(nk*kd+nr*rb>150){ kd=7; rb=1.25; }
 const gT=[]; let cur=F0;
@@ -292,7 +297,7 @@ function keySeq(i,g,k,t0,len){
     let pre=null; if(own){ CSCN++; if(CSCN===1&&OV._csc1&&VD[OV._csc1]&&!OV["g"+i])pre=OV._csc1; }
     const lab=g.min+"' "+(own?"CSC de "+NM(g.pid):(ty==="runmax"?g.run+" d'affilée · ":ty==="enfin"?"Enfin · ":"But de ")+NM(g.pid))+(k&&k.tag?" — "+k.tag:"");
     if(pre){ vuse(pre); PLAN.push({slot:"g"+i,cat,clip:pre,lab,t:Math.round((t0+.7)*10)/10,how:"orga"}); voice(t0+.7,pre); }
-    else if(cat)voice(t0+(own?.7:.95),vsel("g"+i,cat,lab,t0+(own?.7:.95))); else S(t0+.6,"stade"+(1+KN%4),{g:.7});   /* « enfin », remontada : la foule seule */ } T(wash,t0,.1,{o:[0,1]},"lin"); T(wash,t0+.4,len-.5,{o:[1,.35]},"lin"); T(wash,t0+len-.25,.25,{o:[.35,0]},"in");
+    else if(cat){ const vc=vsel("g"+i,cat,lab,t0+(own?.7:.95)); if(vc)voice(t0+(own?.7:.95),vc); else S(t0+.6,"stade"+(1+KN%4),{g:.7}); } else S(t0+.6,"stade"+(1+KN%4),{g:.7});   /* « enfin », remontada : la foule seule */ } T(wash,t0,.1,{o:[0,1]},"lin"); T(wash,t0+.4,len-.5,{o:[1,.35]},"lin"); T(wash,t0+len-.25,.25,{o:[.35,0]},"in");
   const ty0=(k&&k.type)||"", btT=own?"CSC":ty0==="runmax"?g.run+" D'AFFILÉE":ty0==="enfin"?"ENFIN !":"BUT !";
   const bt=E('<div class="but"'+(btT.length>7?' style="font-size:'+(btT.length>11?150:190)+'px;letter-spacing:-4px"':'')+'>'+btT+'</div>',"c","top:"+(btT.length>7?430:360)+"px;z-index:3");
   T(bt,t0,.28,{o:[0,1],s:[2.4,1]},"back"); T(bt,t0+.28,.7,{s:[1,1.05]},"lin"); T(bt,t0+.95,.22,{o:[1,0],s:[1.05,1.5]},"in");
@@ -340,7 +345,7 @@ function fil(L,t0){
     if(slot===1&&L.length-j>=2){ const pg=FILP++, mode=pg%3;   /* v5 : une voix générale, la foule, les tribunes, ou rien */
       const fl="Au fil du match · "+G[L[Math.max(0,j-1)]].min+"'–"+G[L[Math.min(L.length-1,j+2)]].min+"'", fs="f"+pg;
       if(OV[fs]&&VD[OV[fs]])voice(tt+.25,vsel(fs,"serie",fl,tt+.25));
-      else if(mode===0)voice(tt+.25,vsel(fs,(pg/3|0)%2&&(L.length-j)*rb*P>=4.5?"blabla":"serie",fl,tt+.25)); else if(mode===1)S(tt+.1,"stade"+(1+pg%4),{g:.8}); else if(mode===2){ S(tt+.1,"tapes2",{g:.75}); S(tt+.6,"stade"+(1+(pg+1)%4),{g:.5}); } } });
+      else if(mode===0){ const vc=vsel(fs,(pg/3|0)%2&&(L.length-j)*rb*P>=4.5?"blabla":"serie",fl,tt+.25); if(vc)voice(tt+.25,vc); else S(tt+.1,"stade"+(1+pg%4),{g:.8}); } else if(mode===1)S(tt+.1,"stade"+(1+pg%4),{g:.8}); else if(mode===2){ S(tt+.1,"tapes2",{g:.75}); S(tt+.6,"stade"+(1+(pg+1)%4),{g:.5}); } } });
   const tEnd=t0+len; page.forEach(e=>T(e,tEnd-.22,.22,{o:[1,0]},"in"));
 }
 function rafaleOld(L,t0){
@@ -392,6 +397,28 @@ T(lg,fB+.25,.4,{o:[0,1],s:[1.3,1]},"back"); S(fB+.25,"clang",{g:.3});
   window.HL_MOTCAP=mc;
   const txt=mc[0]?"« "+mc[0]+" »":"", cap=E('<span></span><div class="bc" style="font:700 28px \'Barlow Condensed\',sans-serif;letter-spacing:3px;color:#9fb0d6;margin-top:14px;font-style:normal">'+mc[1]+'</div>',"com q","top:1560px;font-size:42px;z-index:4");
   cap.id="hlCap"; T(cap,tm,.3,{o:[0,1]}); at(t=>{ const n=Math.max(0,Math.min(txt.length,Math.floor((t-tm)/dd*txt.length))); const x=txt.slice(0,n); if(cap._s!==x){ cap._s=x; cap.firstChild.textContent=x; } }); } T(black,DUR-1.1,1,{o:[0,1]},"lin");
+/* v72.06 : jamais 2 voix l'une sur l'autre. Pour chaque voix, la place qu'elle a avant la suivante (0,25 s d'air) :
+   trop longue → une phrase libre de la même famille qui tient ; sinon, si la suivante est une phrase « au fil du match », on l'enlève ;
+   sinon (phrase choisie par un orga) on décale la suivante ; sinon pas de voix ici (la foule). Le plan garde la place de chaque moment (max) pour l'Admin. */
+{ const GAP=.25, isV=e=>e.k==="vx", planOf=e=>{ let b=null, bd=.35; PLAN.forEach(p=>{ if(p.clip===e.f){ const d=Math.abs(p.t-e.t); if(d<bd){ bd=d; b=p; } } }); return b; };
+  const unuse=x=>{ if(!x)return; VUSED[x]=Math.max(0,(VUSED[x]||1)-1); if(!VUSED[x])delete VUSED[x]; VSPK[spk(x)]=Math.max(0,(VSPK[spk(x)]||1)-1); };
+  const fill=e=>{ const i=SFX.indexOf(e); if(i>=0)SFX.splice(i,1); };
+  let guard=0;
+  for(;;){ if(++guard>200)break; const V=SFX.filter(isV).sort((a,b)=>a.t-b.t); let changed=false;
+    for(let i=0;i<V.length-1;i++){ const e=V[i], n=V[i+1], room=n.t-e.t-GAP; if((VD[e.f]||2)<=room+.02)continue;
+      const pe=planOf(e), pn=planOf(n), orga=pe&&pe.how==="orga";
+      if(!orga&&pe){ let L=vfree(POOL(pe.cat)).filter(x=>VD[x]<=room); if(!L.length&&GOALCAT[pe.cat])L=vfree(POOL("cri")).filter(x=>VD[x]<=room);
+        if(L.length){ const sc=x=>(VSPK[spk(x)]||0)*100-VD[x]; L.sort((a,b)=>sc(a)-sc(b)); unuse(e.f); const x=vuse(L[0]); e.f=x; pe.clip=x; pe.how=pe.how==="auto"?"court":pe.how; changed=true; break; } }
+      if(pn&&pn.how!=="orga"&&/^(serie|blabla)$/.test(pn.cat)){ unuse(n.f); fill(n); pn.clip=null; pn.how="place"; S(n.t-.15,"stade"+(1+(FILP++)%4),{g:.8}); changed=true; break; }
+      if(orga||!pe){ const nt=e.t+(VD[e.f]||2)+GAP; n.t=nt; if(pn)pn.t=Math.round(nt*10)/10; changed=true; break; }
+      unuse(e.f); fill(e); pe.clip=null; pe.how="place"; S(e.t-.2,"stade"+(1+(FILP++)%4),{g:.7}); changed=true; break; }
+    if(!changed)break; }
+  /* la musique baisse pendant les voix telles qu'elles sont maintenant */
+  for(let i=DUCK.length-1;i>=0;i--)if(DUCK[i][2])DUCK.splice(i,1);
+  SFX.filter(isV).forEach(e=>DUCK.push([e.t-.12,e.t+(VD[e.f]||2)+.35,1]));
+  /* place de chaque moment avant la voix suivante (pour l'Admin : « trop longue ici ») */
+  const VT=SFX.filter(isV).map(e=>e.t).sort((a,b)=>a-b);
+  PLAN.forEach(p=>{ const nx=VT.find(t=>t>p.t+.3); p.max=nx===undefined?null:Math.round((nx-p.t-GAP)*10)/10; }); }
 window.HL_DUR=DUR; window.HL_SFX=SFX;
 /* ---------- mise à l'échelle + lecture (même moteur que la Gazette) ---------- */
 function fit(){ const k=Math.min(innerWidth/1080,innerHeight/1920), ex=Math.ceil(Math.max(0,(innerWidth/k-1080)/2)), ey=Math.ceil(Math.max(0,(innerHeight/k-1920)/2));
