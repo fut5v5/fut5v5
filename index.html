@@ -7282,7 +7282,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       setTimeout(()=>{ if(ld.isConnected)ld.remove(); },25000);
     }catch(e){ ld.remove(); GZ_BUSY=false; toast("La Gazette n'a pas pu se charger : réessaie dans un instant."); }
   }
-  const GZ_VER="70.2"; let GZ_HOME=false; const HL_VER="72.02";
+  const GZ_VER="70.2"; let GZ_HOME=false; const HL_VER="72.03";
   /* ===== v72 (démo) : les highlights du match (highlights.html, même moteur et même lecteur que la Gazette) =====
      Après la révélation du MVP. Données calculées ici : buts dans l'ordre avec le score, moments clés (points), phrases de commentaire écrites. */
   const HL_BEAT={tunetank:{per:.5805,off:.255},blesk:{per:.6037,off:.186}}, HL_MUSIC={tunetank:"Musique Tunetank",blesk:"Musique Blesksound"};
@@ -11311,7 +11311,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 72.02 · 16 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 72.03 · 16 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
