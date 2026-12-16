@@ -1717,6 +1717,27 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
 .hf.hf-meas .hf-scene,.hf.hf-meas .mx-fx{visibility:hidden}
 .hf .hf-ld{position:absolute;z-index:5}
 .v72-long{display:block;color:#ffb35c!important;margin-top:4px}
+.sb-warn{background:#3a1520;border:1px solid #7a2b3c;border-radius:12px;padding:10px 12px;color:#ffb3c0}
+#adminPage h4{margin:16px 0 8px;font-size:1.05rem}#adminPage h4 small{font-weight:500;opacity:.65;margin-left:6px}
+.sb-chips{display:flex;flex-wrap:wrap;gap:6px}.sb-chip{border:1px solid var(--tile-line,#2b3760);background:transparent;color:inherit;border-radius:999px;padding:7px 11px;font:600 .92rem inherit}
+.sb-chip.on{background:#3b2a6e;border-color:#9b6bff;color:#fff}
+.sb-mini{padding:4px 10px!important;font-size:.85rem!important;margin-left:8px;vertical-align:middle}
+.sb-teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sb-t{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;border:1px solid #2b3760}
+.sb-t.blanc{background:rgba(245,247,252,.07)}.sb-t.rouge{background:rgba(214,50,43,.14)}.sb-t b{font-size:.8rem;letter-spacing:2px;opacity:.8}
+.sb-seg{display:flex;gap:6px}.sb-seg button{flex:1;border:1px solid #3a4a7a;background:transparent;color:inherit;border-radius:10px;padding:9px 0;font:800 1rem inherit}
+.sb-seg button.on{background:#9b6bff;border-color:#9b6bff;color:#fff}.sb-seg-s button{padding:5px 0;font-size:.85rem;min-width:40px}
+.sb-go{width:100%;margin-top:14px}
+.sb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sb-head .sb-seg{flex:0 0 auto}
+.sb-score{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#2a1d55,#0c1a3d);border:1px solid #6b4fd8;border-radius:16px;padding:12px 18px}
+.sb-score div{text-align:center}.sb-score small{display:block;font-size:.75rem;letter-spacing:2px;opacity:.7}.sb-score b{font-size:2.4rem;font-weight:900}
+.sb-clk{font:800 1.5rem inherit;color:#c9a8ff}
+.sb-acts,.sb-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sb-acts .act,.sb-pick .act{min-height:48px;padding:8px!important;font-size:.98rem!important}
+.sb-goal{background:#1f2d55!important}.sb-goal.r{background:#4a1d22!important}.sb-end{border-color:#e05555!important}
+.sb-step{margin-top:12px;background:rgba(155,107,255,.08);border:1px solid #6b4fd8;border-radius:14px;padding:12px}.sb-step>b{display:block}
+.sb-list{display:flex;flex-direction:column;gap:6px}.sb-list>div{display:flex;gap:10px;align-items:baseline}.sb-list>div>span{min-width:34px;font-weight:800;color:#c9a8ff}
+.sb-list small{opacity:.75}.sb-dev{opacity:.55!important}.sb-close{margin-top:18px}
+#sbBand{display:flex;align-items:center;gap:6px;margin:4px 0 10px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,#3b2a6e,#2a1d55);border:1px solid #9b6bff;color:#fff;text-decoration:none;font-size:.92rem}
+#sbBand span{margin-left:auto;font-weight:800;color:#e3d3ff}
 #evBox #evSave,#evBox #evTotsSave,#evBox #evRedacSave,#evBox #evGzSave,#evBox #evHlSave{display:none!important}
 .v69-rows{margin-top:6px}.v69-rows:empty{display:none}.v69-rows .v68-nr:first-child{border-top:1px solid var(--tile-line)}
 .v68-nf h4{margin:0 0 2px;font:800 1.2rem/1.1 'Barlow Condensed',sans-serif;display:flex;align-items:center;gap:8px}.v68-nf h4 span{font-size:1.2rem}
@@ -2668,7 +2689,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   </section>
   <section id="admin" hidden>
     <div class="bar"><button type="button" class="back" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Admin</h2></div>
-    <div class="v65-adm" id="v65AdmBody"><button type="button" class="act v65-at" data-go="carte"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v24c0 3-4 5-10 8-6-3-10-5-10-8z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.6"/><circle cx="20" cy="15" r="4" fill="#6b4e12"/><path d="M13.5 26q6.5-7 13 0z" fill="#6b4e12"/><circle cx="31" cy="31" r="7" fill="#4d74ff" stroke="#0c1a3d" stroke-width="1.6"/><path d="M28 34l1-3 5-5 2 2-5 5z" fill="#fff"/></svg><span class="t">Créer ou modifier une carte<span class="d">Nouveau joueur ou joueur existant : notes, photo, fond</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="ajust"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M12 34h16" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M7 11h26" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M3 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#4d74ff"/><path d="M29 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#e9c76a"/></svg><span class="t">Ajustements suggérés<span class="d">Notes à revoir d'après les derniers matchs</span></span><span class="v65-cnt" id="v65AdjN" hidden></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-course"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4"/><path d="M12 9H7a4 4 0 0 0 5 6M28 9h5a4 4 0 0 1-5 6" fill="none" stroke="#e9c76a" stroke-width="2"/><path d="M20 22v5M14 34h12l-2-7h-8z" fill="#c9a227"/><path d="M3 36h7M30 36h7" stroke="#4d74ff" stroke-width="2.4" stroke-linecap="round"/></svg><span class="t">Course aux trophées<span class="d">Hall of Fame du bimestre et Team of the Season, en direct</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-pond"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h24M8 20h24M8 30h24" stroke="#9fb0d6" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="10" r="4" fill="#e9c76a"/><circle cx="26" cy="20" r="4" fill="#4d74ff"/><circle cx="18" cy="30" r="4" fill="#1ed760"/></svg><span class="t">Pondération des stats<span class="d">Poids de chaque stat dans la note et l'équilibrage</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-evt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 35l7-20 13 13z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 10l2-5M28 14l6-3M26 20l7 1" stroke="#4d74ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="6" r="2" fill="#ff6a60"/><circle cx="35" cy="26" r="2" fill="#1ed760"/></svg><span class="t">Événements et notifications<span class="d">Gazette, MVP, rédac, Hall of Fame, TOTS, et toutes les notifs</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-themes"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a16 16 0 1 0 0 32c3 0 3-3 1-5s0-5 3-5h5a7 7 0 0 0 7-7C36 11 29 4 20 4z" fill="#f5f7fc" stroke="#9fb0d6" stroke-width="1.4"/><circle cx="12" cy="18" r="3" fill="#d6322b"/><circle cx="18" cy="11" r="3" fill="#e9c76a"/><circle cx="27" cy="12" r="3" fill="#1ed760"/><circle cx="12" cy="27" r="3" fill="#4d74ff"/></svg><span class="t">Thèmes de saison<span class="d">Dates de Noël, Halloween…</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-id"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="#9fb0d6"/><path d="M4 35c1-8 6-12 13-12s12 4 13 12z" fill="#4d74ff"/><circle cx="31" cy="27" r="7.5" fill="#1ed760" stroke="#0c1a3d" stroke-width="1.6"/><path d="M27.5 27.2l2.4 2.4 4.6-4.8" fill="none" stroke="#0c1a3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Joueurs identifiés<span class="d">Qui a touché « C'est moi », qui reçoit les notifs</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="carnet"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a4 4 0 0 1 4 4v26H12a4 4 0 0 1-4-4z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4"/><path d="M8 32a4 4 0 0 1 4-4h20" fill="none" stroke="#8a6a1f" stroke-width="1.4"/><path d="M14 13h12M14 18h9" stroke="#6b4e12" stroke-width="2" stroke-linecap="round"/></svg><span class="t">Le carnet du coach<span class="d">Toutes les règles et les calculs de l'appli</span></span><span class="v65-chev" aria-hidden="true">›</span></button></div>
+    <div class="v65-adm" id="v65AdmBody"><button type="button" class="act v65-at" data-go="carte"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v24c0 3-4 5-10 8-6-3-10-5-10-8z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.6"/><circle cx="20" cy="15" r="4" fill="#6b4e12"/><path d="M13.5 26q6.5-7 13 0z" fill="#6b4e12"/><circle cx="31" cy="31" r="7" fill="#4d74ff" stroke="#0c1a3d" stroke-width="1.6"/><path d="M28 34l1-3 5-5 2 2-5 5z" fill="#fff"/></svg><span class="t">Créer ou modifier une carte<span class="d">Nouveau joueur ou joueur existant : notes, photo, fond</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="ajust"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M12 34h16" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M7 11h26" stroke="#9fb0d6" stroke-width="2.4" stroke-linecap="round"/><path d="M3 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#4d74ff"/><path d="M29 22l4-11 4 11a4 4 0 0 1-8 0z" fill="#e9c76a"/></svg><span class="t">Ajustements suggérés<span class="d">Notes à revoir d'après les derniers matchs</span></span><span class="v65-cnt" id="v65AdjN" hidden></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-course"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4"/><path d="M12 9H7a4 4 0 0 0 5 6M28 9h5a4 4 0 0 1-5 6" fill="none" stroke="#e9c76a" stroke-width="2"/><path d="M20 22v5M14 34h12l-2-7h-8z" fill="#c9a227"/><path d="M3 36h7M30 36h7" stroke="#4d74ff" stroke-width="2.4" stroke-linecap="round"/></svg><span class="t">Course aux trophées<span class="d">Hall of Fame du bimestre et Team of the Season, en direct</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-pond"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h24M8 20h24M8 30h24" stroke="#9fb0d6" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="10" r="4" fill="#e9c76a"/><circle cx="26" cy="20" r="4" fill="#4d74ff"/><circle cx="18" cy="30" r="4" fill="#1ed760"/></svg><span class="t">Pondération des stats<span class="d">Poids de chaque stat dans la note et l'équilibrage</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-evt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 35l7-20 13 13z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 10l2-5M28 14l6-3M26 20l7 1" stroke="#4d74ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="6" r="2" fill="#ff6a60"/><circle cx="35" cy="26" r="2" fill="#1ed760"/></svg><span class="t">Événements et notifications<span class="d">Gazette, MVP, rédac, Hall of Fame, TOTS, et toutes les notifs</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-themes"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a16 16 0 1 0 0 32c3 0 3-3 1-5s0-5 3-5h5a7 7 0 0 0 7-7C36 11 29 4 20 4z" fill="#f5f7fc" stroke="#9fb0d6" stroke-width="1.4"/><circle cx="12" cy="18" r="3" fill="#d6322b"/><circle cx="18" cy="11" r="3" fill="#e9c76a"/><circle cx="27" cy="12" r="3" fill="#1ed760"/><circle cx="12" cy="27" r="3" fill="#4d74ff"/></svg><span class="t">Thèmes de saison<span class="d">Dates de Noël, Halloween…</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-sb"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 4h10M17 4v11L7 33a3 3 0 0 0 2.6 4.5h20.8A3 3 0 0 0 33 33L23 15V4" fill="#2a1d55" stroke="#c9a8ff" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 26h17l3.4 6.5a2 2 0 0 1-1.8 3H10a2 2 0 0 1-1.8-3z" fill="#9b6bff"/><circle cx="18" cy="30" r="1.6" fill="#fff"/><circle cx="23" cy="28" r="1.1" fill="#fff"/></svg><span class="t">Bac à sable<span class="d">Match d'essai avec les montres : rien ne compte</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="adm-id"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="13" r="7" fill="#9fb0d6"/><path d="M4 35c1-8 6-12 13-12s12 4 13 12z" fill="#4d74ff"/><circle cx="31" cy="27" r="7.5" fill="#1ed760" stroke="#0c1a3d" stroke-width="1.6"/><path d="M27.5 27.2l2.4 2.4 4.6-4.8" fill="none" stroke="#0c1a3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Joueurs identifiés<span class="d">Qui a touché « C'est moi », qui reçoit les notifs</span></span><span class="v65-chev" aria-hidden="true">›</span></button><button type="button" class="act v65-at" data-go="carnet"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a4 4 0 0 1 4 4v26H12a4 4 0 0 1-4-4z" fill="#e9c76a" stroke="#8a6a1f" stroke-width="1.4"/><path d="M8 32a4 4 0 0 1 4-4h20" fill="none" stroke="#8a6a1f" stroke-width="1.4"/><path d="M14 13h12M14 18h9" stroke="#6b4e12" stroke-width="2" stroke-linecap="round"/></svg><span class="t">Le carnet du coach<span class="d">Toutes les règles et les calculs de l'appli</span></span><span class="v65-chev" aria-hidden="true">›</span></button></div>
   </section>
   <section id="v65PrS" hidden>
     <div class="bar"><button type="button" class="back" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="v65PrST">Autres saisons</h2></div>
@@ -3072,6 +3093,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const cnSec=document.getElementById("carnet"); cnSec.hidden=route!=="carnet";
     const trSec=document.getElementById("trophees"); trSec.hidden=route!=="trophees";
     ["pronos","admin"].forEach(x=>{ const el=document.getElementById(x); if(el)el.hidden=route!==x; });
+    try{ sbHomeBand(); }catch(e){}   /* v73 */
     const apOn=isAdmin()&&!!V65_AP[route]; document.getElementById("adminPage").hidden=!apOn;
     if(apOn){ home.hidden=true; screen.hidden=true; window.scrollTo(0,0); v65AdminPage(route); return; }
     { const ps=route==="pronos-saisons"||/^pronos-s-\d{4}$/.test(route); document.getElementById("v65PrS").hidden=!ps; if(ps){ home.hidden=true; screen.hidden=true; window.scrollTo(0,0); v65RenderPrS(route); return; } }
@@ -4221,7 +4243,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   }
   async function pollWatch(){
     if(!isAdmin()||!M.id||document.visibilityState!=="visible")return;
-    try{ const r=await api("watchState",ADMIN.code,M.id); applyWatchState(r&&r.match); }catch(e){}
+    try{ const r=await api("watchState",ADMIN.code,M.id,{app:true}); applyWatchState(r&&r.match); }catch(e){}
   }
   $("#watchRelease").addEventListener("click",async()=>{
     const b=$("#watchRelease"); b.disabled=true;
@@ -4454,7 +4476,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     });
   }
   $("#endMatch").addEventListener("click",async()=>{
-    if(onWatch()){ try{ const r=await api("watchState",ADMIN.code,M.id); applyWatchState(r&&r.match); if(r&&r.match&&r.match.statut==="termine")return; }
+    if(onWatch()){ try{ const r=await api("watchState",ADMIN.code,M.id,{app:true}); applyWatchState(r&&r.match); if(r&&r.match&&r.match.statut==="termine")return; }
       catch(e){ toast("Buts de la montre non récupérés ("+errMsg(e)+") : le Google Sheet garde ceux de la montre."); } }
     const tmp={goals:M.goals,team:M.team,present:[...M.present]};
     const pick=()=>pickMvpPatron(tmp,"Fin du match : "+scoreOf("blanc")+" – "+scoreOf("rouge"),(id,pt)=>{M.mvp=id;M.patron=pt;finishMatch();},{later:()=>{M.mvp=null;M.patron=null;finishMatch(true);}});
@@ -4811,7 +4833,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{}; if(d.type==="fut5v5-push"&&d.tag==="live")setTimeout(livePollNow,600); });
 
   /* ================= ACCUEIL : dernier match ================= */
-  function renderHome(){ try{ renderAdjBtn(); }catch(e){}
+  function renderHome(){ try{ renderAdjBtn(); }catch(e){} try{ sbHomeBand(); }catch(e){}
     if(typeof renderPushBar==="function")renderPushBar();
     renderTrophyBtn();
     renderPropBar();
@@ -5862,7 +5884,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ================= CONNEXION À GOOGLE (Apps Script) ================= */
   const API_URL=((window.FUT5V5_CONFIG||{}).apiUrl||"").trim();
   /* v65 : pendant un appel au serveur déclenché par un geste, le logo FUT tourne (après 250 ms, pour ne pas clignoter) */
-  const V65_QUIET=/^(getData|liveNow|votePronos|setMatchBell|getPhotos|watchState|hello|subscribe|unsubscribe|savePlanned|checkAdmin|redacCheck|getIdentified)$/;
+  const V65_QUIET=/^(sbState|getData|liveNow|votePronos|setMatchBell|getPhotos|watchState|hello|subscribe|unsubscribe|savePlanned|checkAdmin|redacCheck|getIdentified)$/;
   let v65BusyN=0, v65BusyT=null;
   /* v65 : toute fabrication d'image (partage, compte rendu…) affiche le palet qui tourne */
   { const wrap=fn=>async function(...a){ v65Busy(1); { const ld=document.getElementById("v65Load"); if(ld)ld.hidden=false; } await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0))); try{ return await fn.apply(this,a); } finally{ v65Busy(-1); } };
@@ -7367,7 +7389,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     try{ if(!window.FUT5V5_GZ_AC)window.FUT5V5_GZ_AC=new (window.AudioContext||window.webkitAudioContext)(); window.FUT5V5_GZ_AC.resume(); }catch(e){}
     const ld=document.createElement("div"); ld.className="gz-load"; ld.innerHTML='<b>HIGHLIGHTS</b><span>Le résumé du match</span><i></i><span class="t">Chargement des données…</span>'; document.body.appendChild(ld);
     try{ if(opt.fresh){ try{ await Promise.race([refreshData(),new Promise(r=>setTimeout(r,8000))]); }catch(e){} }
-      const rec=matches.find(m=>m.id===id); if(!rec||!rec.goals||!rec.goals.length){ ld.remove(); GZ_BUSY=false; toast("Pas de highlights pour ce match."); return; }
+      const rec=opt.rec||matches.find(m=>m.id===id); if(!rec||!rec.goals||!rec.goals.length){ ld.remove(); GZ_BUSY=false; toast("Pas de highlights pour ce match."); return; }   /* v73 : opt.rec = l'essai du bac à sable */
       ld.querySelector(".t").textContent="Chargement des photos…"; try{ await waitPhotos(rec.present,5000); }catch(e){}
       ld.querySelector(".t").textContent="Préparation…"; await new Promise(r=>setTimeout(r,30));
       if(!opt.preview&&!isAdmin()&&!window.FUT5V5_MOCK&&!hlRel(rec)){ ld.remove(); GZ_BUSY=false; toast("Les highlights de ce match ne sont pas encore sortis."); return; }
@@ -9537,6 +9559,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     matches.splice(0,matches.length,...data.matches.map(m=>Object.assign(m,{date:new Date(m.date)})));
     ESSAIS=(data.essais||[]).filter(m=>m.statut==="termine").map(m=>Object.assign(m,{date:new Date(m.date),essai:true}));   /* v64 : matchs d'essai terminés (organisateurs) */
     PENDING=data.pending||0; PENDING_IDS=data.pendingPlayers||[]; SETTINGS=data.settings||null;
+    SB_SUM=data.sandbox||null;   /* v73 : bac à sable (orgas), jamais gardé ailleurs */
     /* le match prévu n'est pas remplacé pendant qu'on l'organise ou qu'on saisit le score */
     const busy=started&&(location.hash==="#match"||!$("#live").hidden||M.pending||syncBusy);
     if(!busy){
@@ -10059,7 +10082,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
     const aff=document.querySelector("#rgAff .rg-body")||document.querySelector("#rgAff"); if(aff)aff.appendChild(row);
     const sw=row.querySelector("input"); sw.checked=v65FxOn(); sw.addEventListener("change",()=>{ try{ localStorage.setItem(V65_FX,sw.checked?"1":"0"); }catch(e){} if(sw.checked)v65Ctx(); }); }
   /* ================= v65 (3) : pages Admin dédiées (avec retour), chargement ================= */
-  const V65_AP={ajust:"Ajustements","adm-pond":"Pondération des stats","adm-evt":"Événements et notifications","adm-themes":"Thèmes de saison","adm-formes":"Formes du moment","adm-course":"Course aux trophées","adm-id":"Joueurs identifiés"};
+  const V65_AP={ajust:"Ajustements","adm-pond":"Pondération des stats","adm-evt":"Événements et notifications","adm-themes":"Thèmes de saison","adm-formes":"Formes du moment","adm-course":"Course aux trophées","adm-id":"Joueurs identifiés","adm-sb":"Bac à sable"};
   const V65_APBOX={"adm-pond":"balBox","adm-evt":"evBox","adm-themes":"seasonBox","adm-id":"idBox"};
   /* v66 (validé avec Thomas) : les 5 titres du bimestre = les 5 postes. Classements complets + écart du 2e et du 3e. */
   /* v66 : points « décisifs » sur une liste de matchs : but de la victoire 3, sa passe 2, but égalisateur ou qui donne l'avantage 1, sa passe 1 */
@@ -10458,10 +10481,126 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
       w.querySelectorAll(".v654-fmr").forEach((b,i)=>{ const v=b.querySelector(".v"); if(v)v.textContent="« "+L[i].r.pl[pid].v+" »";
         b.addEventListener("click",()=>{ closeSheet(); afterSheet(()=>{ location.hash="redac-"+b.dataset.rd; }); }); }); },{nav:true});
   }
-  function v65AdminPage(r){ const B=$("#apBody"), park=$("#v65Park"); $("#apTitle").textContent=V65_AP[r]||""; v65TitleIcon("adminPage",{ajust:"scale","adm-pond":"sliders","adm-evt":"star","adm-themes":"palette","adm-essai":"flask","adm-formes":"star","adm-course":"troph","adm-id":"user"}[r]||"gear");
+  /* ================= v73 : 🧪 BAC À SABLE (matchs d'essai, version 2) =================
+     Admin › Bac à sable. Une session à la fois, rangée à part dans le Sheet (onglets « Bac à sable »), jamais dans la liste des matchs
+     ni dans le téléphone (relue en direct). Le téléphone saisit comme une montre (mêmes fonctions du script) : les montres Pixel et
+     l'Apple Watch passent toutes seules sur l'essai pendant la session. Chrono accéléré x1 à x4. Fin : highlights de l'essai. */
+  var SB_SUM=null; var SB={sum:null,live:null,at:0,timer:0,tick:0,step:null,pick:null,busy:false,sel:null,spd:5,teams:null};
+  const sbDev=()=>"tel-"+String(ADMIN.name||"orga").replace(/[^A-Za-z0-9]+/g,"").slice(0,20);
+  const sbUid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  function sbElapsed(){ const m=SB.live&&SB.live.match; if(!m||!m.start)return 0; const pz=(m.live&&m.live.pauses)||[], last=pz[pz.length-1], open=!!(last&&!last.b), k=(m.sb&&m.sb.speed)||1;
+    const v0=SB.at-m.start-pz.reduce((s,p)=>s+Math.max(0,Math.min(p.b||SB.at,SB.at)-p.a),0);   /* temps affiché au dernier appel du script… */
+    return Math.max(0,v0+(open||m.statut==="termine"?0:k*(Date.now()-SB.at))); }   /* …puis il avance à la vitesse choisie */
+  const sbMin=()=>Math.floor(sbElapsed()/60000)+1;
+  function sbStop(){ clearInterval(SB.timer); clearInterval(SB.tick); SB.timer=0; SB.tick=0; }
+  async function sbLoad(quiet){ if(!isAdmin())return; try{ const r=await api("sbState",ADMIN.code); SB.sum=r.sandbox; SB.live=r.live; SB.at=Date.now(); SB_SUM=r.sandbox; }catch(e){ if(!quiet)toast("Bac à sable : "+errMsg(e)); } }
+  async function sbDo(fn,...args){ if(SB.busy)return; SB.busy=true; try{ const r=await api(fn,ADMIN.code,...args); if(r&&r.match){ SB.live=r; SB.at=Date.now(); } else if(r&&r.live!==undefined){ SB.sum=r.sandbox; SB.live=r.live; SB.at=Date.now(); } if(r&&r.sandbox){ SB.sum=r.sandbox; SB_SUM=r.sandbox; } }
+    catch(e){ toast("Pas enregistré : "+errMsg(e)); } SB.busy=false; SB.step=null; SB.pick=null; sbRender(); }
+  /* compo : les présents du dernier match (sinon les 10 plus actifs), équipes équilibrées (serpent sur la note), meilleur gardien de chaque côté */
+  function sbDefaultSel(){ const last=matches.filter(m=>!m.live&&m.present&&m.present.length).sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+    const ids=(last?last.present:[]).filter(id=>byId(id)); if(ids.length>=4)return ids.slice(0,10); return roster.slice(0,10).map(p=>p.id); }
+  function sbMakeTeams(ids,shuffle){ const L=ids.map(id=>byId(id)).filter(Boolean).map(p=>({p,o:avgStats(p)+(shuffle?Math.random()*6-3:0)})).sort((a,b)=>b.o-a.o);
+    const team={}; L.forEach((x,i)=>{ team[x.p.id]=[0,3].indexOf(i%4)>=0?"blanc":"rouge"; });
+    const layout={}; ["blanc","rouge"].forEach(sd=>{ const T=L.filter(x=>team[x.p.id]===sd).map(x=>x.p).sort((a,b)=>clamp(b.stats.gar)-clamp(a.stats.gar)), pre=sd==="blanc"?"b-":"r-";
+      ["gk","back","l","r","front"].forEach((s,i)=>{ if(T[i])layout[pre+s]=T[i].id; }); });
+    return {team,layout}; }
+  const sbNm=id=>{ const p=byId(id); return p?p.name:"?"; };
+  function sbBench(sd){ const m=SB.live&&SB.live.match; return ((m&&m.bench&&m.bench[sd])||[]); }
+  function sbOnF(sd){ const m=SB.live&&SB.live.match; if(!m)return []; const out=sbBench(sd).map(b=>b.id); return (m.teams[sd]||[]).filter(p=>out.indexOf(p.id)<0); }
+  function sbRender(){ const B=document.getElementById("sbBody"); if(!B)return; const S=SB.sum, m=SB.live&&SB.live.match, E=v65E;
+    if(!S){ B.innerHTML='<p class="rg-status">Chargement…</p>'; return; }
+    if(!S.on){ sbStop();
+      if(!SB.sel){ SB.sel=sbDefaultSel(); SB.teams=sbMakeTeams(SB.sel); }
+      let h='<p class="rg-status">Un faux match pour tester l\'appli, les montres Pixel et l\'Apple Watch, ensemble ou à distance. <b>Rien ne compte</b> (stats, Hall of Fame, rédac, pronos, Gazette, notes), <b>aucune notif aux joueurs</b>. Pendant la session, les montres passent toutes seules sur l\'essai (🧪 ESSAI).</p>';
+      if(S.busy)h+='<p class="sb-warn">⛔ Un vrai match est en cours ou commence dans moins de 3 h : pas de bac à sable maintenant (les montres restent sur le vrai match).</p>';
+      h+='<h4>1. Les joueurs <small>'+SB.sel.length+' choisis</small></h4><div class="sb-chips">'+roster.slice().sort((a,b)=>a.name.localeCompare(b.name,"fr")).map(p=>'<button type="button" class="sb-chip'+(SB.sel.indexOf(p.id)>=0?" on":"")+'" data-sbc="'+p.id+'">'+E(p.name)+'</button>').join("")+'</div>';
+      const T=SB.teams||{team:{},layout:{}}, gk=sd=>T.layout[(sd==="blanc"?"b":"r")+"-gk"];
+      h+='<h4>2. Les équipes <button type="button" class="mvp-replay sb-mini" id="sbMix">🔀 Mélanger</button></h4><div class="sb-teams">'+["blanc","rouge"].map(sd=>'<div class="sb-t '+sd+'"><b>'+(sd==="blanc"?"BLANC":"COULEURS")+'</b>'+SB.sel.filter(id=>T.team[id]===sd).map(id=>'<span>'+(gk(sd)===id?"🧤 ":"")+E(sbNm(id))+'</span>').join("")+'</div>').join("")+'</div>';
+      h+='<h4>3. Vitesse du chrono</h4><div class="sb-seg">'+[1,5,10,20].map(k=>'<button type="button" data-sbk="'+k+'" class="'+(SB.spd===k?"on":"")+'">'+(k===1?"Normal":"x"+k)+'</button>').join("")+'</div><p class="rg-status">x5 : 10 min de jeu en 2 min. Sur les montres, la minute avance par petits sauts.</p>';
+      h+='<button type="button" class="notify-btn sb-go" id="sbNew"'+(S.busy||SB.sel.length<4?" disabled":"")+'>🧪 Lancer la session</button>';
+      B.innerHTML=h;
+      B.querySelectorAll("[data-sbc]").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.sbc, i=SB.sel.indexOf(id); if(i>=0)SB.sel.splice(i,1); else if(SB.sel.length<12)SB.sel.push(id); else { toast("12 joueurs au plus."); return; } SB.teams=sbMakeTeams(SB.sel); sbRender(); }));
+      B.querySelector("#sbMix").addEventListener("click",()=>{ SB.teams=sbMakeTeams(SB.sel,true); sbRender(); });
+      B.querySelectorAll("[data-sbk]").forEach(b=>b.addEventListener("click",()=>{ SB.spd=+b.dataset.sbk; sbRender(); }));
+      B.querySelector("#sbNew").addEventListener("click",async()=>{ const T2=SB.teams; if(SB.busy)return; SB.busy=true;
+        try{ const r=await api("sbCreate",ADMIN.code,{present:SB.sel,team:T2.team,layout:T2.layout,speed:SB.spd}); SB.sum=r.sandbox; SB.live=r.live; SB.at=Date.now(); SB_SUM=r.sandbox; toast("🧪 Session lancée : prévenez les autres orgas !"); }
+        catch(e){ toast("Pas lancé : "+errMsg(e)); } SB.busy=false; sbRender(); sbPoll(); });
+      return; }
+    /* session en cours */
+    if(!m){ B.innerHTML='<p class="rg-status">Chargement de l\'essai…</p>'; return; }
+    const sc=sd=>m.goals.filter(g=>g.side===sd).length, st=m.statut, started=!!m.start, fin=st==="termine", pz=(m.live&&m.live.pauses)||[], paused=!!(pz.length&&!pz[pz.length-1].b), k=(m.sb&&m.sb.speed)||1;
+    let h='<div class="sb-head"><span>🧪 Session de <b>'+E(S.by||"?")+'</b></span>'+(fin?'':'<div class="sb-seg sb-seg-s">'+[1,5,10,20].map(x=>'<button type="button" data-sbsp="'+x+'" class="'+(k===x?"on":"")+'">'+(x===1?"Normal":"x"+x)+'</button>').join("")+'</div>')+'</div>';
+    h+='<div class="sb-score"><div><small>BLANC</small><b>'+sc("blanc")+'</b></div><div class="sb-clk" id="sbClk">'+(fin?"FIN":started?(paused?"❚❚ ":"")+(Math.floor(sbElapsed()/60000))+"'":"--")+'</div><div><small>COULEURS</small><b>'+sc("rouge")+'</b></div></div>';
+    if(fin){ h+='<p class="rg-status">Essai terminé. Vérifiez la vidéo : elle est faite avec les buts et les incidents de l\'essai.</p><div class="v654-ea"><button type="button" class="mvp-replay" data-sbhl="tunetank">🎬 Highlights · musique 1</button><button type="button" class="mvp-replay" data-sbhl="blesk">🎬 Highlights · musique 2</button></div>'; }
+    else if(!started){ h+='<button type="button" class="notify-btn sb-go" id="sbKick">⌚ Coup d\'envoi</button><p class="rg-status">Le coup d\'envoi peut aussi être donné depuis une montre ou l\'Apple Watch.</p>'; }
+    else if(SB.step){ h+=sbStepHtml(m); }
+    else { const subs=["blanc","rouge"].filter(sd=>sbBench(sd).some(b=>b.why!=="inj"));
+      h+='<div class="sb-acts"><button type="button" class="act sb-goal" data-sbg="blanc">⚽ But BLANC</button><button type="button" class="act sb-goal r" data-sbg="rouge">⚽ But COULEURS</button>'+
+        '<button type="button" class="act" data-sbact="gk">🧤 Gardien</button><button type="button" class="act" data-sbact="inj">🩹 Blessé</button>'+(subs.length?'<button type="button" class="act" data-sbact="sub">🔁 Remplacement</button>':'')+
+        '<button type="button" class="act" data-sbact="undo">↶ Annuler mon dernier but</button><button type="button" class="act" data-sbact="pause">'+(paused?"▶ Reprendre":"❚❚ Pause")+'</button><button type="button" class="act sb-end" data-sbact="end">🏁 Terminer</button></div>'; }
+    const lines=m.goals.map(g=>({min:g.min,t:'⚽ '+(g.own?"CSC de "+E(sbNm(g.pid)):E(sbNm(g.pid)))+(g.ast&&!g.own?' <small>🅰️ '+E(sbNm(g.ast))+'</small>':'')+' <small class="sb-'+g.side+'">'+(g.side==="rouge"?"COULEURS":"BLANC")+'</small>'+(g.dev?' <small class="sb-dev">'+E(/^apple/.test(g.dev)?"⌚ Apple":/^tel/.test(g.dev)?"📱 "+g.dev.slice(4):"⌚ "+g.dev.slice(0,10))+'</small>':'')}))
+      .concat(((m.live&&m.live.ev)||[]).map(e=>({min:e.min,t:(e.k==="inj"?(e.hard?"✚ ":"🩹 ")+E(sbNm(e.pid)):e.k==="sub"?"🔁 "+E(sbNm(e.out))+(e.in?" ↔ "+E(sbNm(e.in)):" sort"):"📺 VAR : but de "+E(sbNm(e.pid))+" annulé")}))).sort((a,b)=>b.min-a.min);
+    h+='<h4>Le déroulé</h4>'+(lines.length?'<div class="sb-list">'+lines.map(x=>'<div><span>'+x.min+'\'</span><div>'+x.t+'</div></div>').join("")+'</div>':'<p class="rg-status">Rien pour l\'instant. Les saisies des montres et des autres téléphones arrivent ici toutes seules.</p>');
+    h+='<button type="button" class="bal-reset sb-close" id="sbClose">🗑 Fermer la session (tout effacer)</button>';
+    B.innerHTML=h; sbBind(B,m); }
+  function sbStepHtml(m){ const s=SB.step, E=v65E, T=sd=>sd==="rouge"?"COULEURS":"BLANC", L=(arr,attr)=>'<div class="sb-pick">'+arr.map(p=>'<button type="button" class="act" '+attr+'="'+p.id+'">'+E(p.name)+'</button>').join("")+'</div>';
+    let h='<div class="sb-step"><b>';
+    if(s.k==="goal"&&!s.pid)h+='⚽ But '+T(s.side)+' : qui marque ?</b>'+L(sbOnF(s.side),"data-sbp")+'<div class="sb-pick"><button type="button" class="act" data-sbo="1">🙈 Contre son camp</button></div>';
+    else if(s.k==="own")h+='🙈 Contre son camp : quel joueur '+T(s.side==="rouge"?"blanc":"rouge")+' ?</b>'+L(sbOnF(s.side==="rouge"?"blanc":"rouge"),"data-sbp");
+    else if(s.k==="goal")h+='🅰️ La passe ?</b>'+L(sbOnF(s.side).filter(p=>p.id!==s.pid),"data-sba")+'<div class="sb-pick"><button type="button" class="act" data-sba="">Sans passe</button></div>';
+    else if(s.k==="gk"&&!s.side)h+='🧤 Gardien de quelle équipe ?</b><div class="sb-pick"><button type="button" class="act" data-sbs="blanc">BLANC</button><button type="button" class="act" data-sbs="rouge">COULEURS</button></div>';
+    else if(s.k==="gk")h+='🧤 Nouveau gardien '+T(s.side)+' ?</b>'+L(sbOnF(s.side),"data-sbp");
+    else if(s.k==="inj"&&!s.pid)h+='🩹 Quel joueur est blessé ?</b>'+L(sbOnF("blanc").concat(sbOnF("rouge")),"data-sbp");
+    else if(s.k==="inj")h+='🩹 '+E(sbNm(s.pid))+' :</b><div class="sb-pick"><button type="button" class="act" data-sbh="0">🩹 Il continue</button><button type="button" class="act" data-sbh="1">✚ Il sort</button></div>';
+    else if(s.k==="sub"&&!s.side)h+='🔁 Remplacement de quelle équipe ?</b><div class="sb-pick">'+["blanc","rouge"].filter(sd=>sbBench(sd).some(b=>b.why!=="inj")).map(sd=>'<button type="button" class="act" data-sbs="'+sd+'">'+T(sd)+'</button>').join("")+'</div>';
+    else if(s.k==="sub"&&!s.out)h+='🔁 '+T(s.side)+' : qui sort ?</b>'+L(sbOnF(s.side),"data-sbx");
+    else if(s.k==="sub")h+='🔁 Qui entre ?</b>'+L(sbBench(s.side).filter(b=>b.why!=="inj").map(b=>({id:b.id,name:sbNm(b.id)})),"data-sbi");
+    else if(s.k==="end")h+='🏁 Terminer l\'essai ?</b><div class="sb-pick"><button type="button" class="act sb-end" data-sby="1">Oui, terminer</button></div>';
+    return h+'<button type="button" class="bal-reset" id="sbBack">Annuler</button></div>'; }
+  function sbBind(B,m){ const id=m.id, s=SB.step, min=()=>sbMin(), side=pid=>(m.teams.rouge||[]).some(p=>p.id===pid)?"rouge":"blanc";
+    const q=(sel,fn)=>B.querySelectorAll(sel).forEach(b=>b.addEventListener("click",()=>fn(b)));
+    q("[data-sbsp]",b=>sbDo("sbSpeed",+b.dataset.sbsp));
+    q("[data-sbhl]",b=>sbHighlights(b.dataset.sbhl));
+    q("#sbKick",()=>sbDo("watchTakeOver",id,Date.now()));
+    q("#sbClose",async()=>{ if(!confirmSb())return; await sbDo("sbClose"); SB.sel=null; toast("🗑 Session fermée : tout est effacé."); });
+    q("#sbBack",()=>{ SB.step=null; sbRender(); });
+    q("[data-sbg]",b=>{ SB.step={k:"goal",side:b.dataset.sbg}; sbRender(); });
+    q("[data-sbact]",b=>{ const a=b.dataset.sbact; if(a==="undo"){ const mine=m.goals.filter(g=>g.dev===sbDev()).sort((x,y)=>(x.n||0)-(y.n||0)), g=mine[mine.length-1]; if(!g){ toast("Aucun but saisi depuis ce téléphone."); return; } sbDo("watchUndoGoal",id,g.uid); return; }
+      if(a==="pause"){ const pz=(m.live&&m.live.pauses)||[], on=!(pz.length&&!pz[pz.length-1].b); sbDo("watchPause",id,{uid:sbUid("p"),on,at:Date.now()}); return; }
+      SB.step={k:a}; sbRender(); });
+    if(!s)return;
+    q("[data-sbo]",()=>{ SB.step={k:"own",side:s.side}; sbRender(); });
+    q("[data-sbp]",b=>{ const pid=b.dataset.sbp;
+      if(s.k==="goal"){ SB.step=Object.assign({},s,{pid}); sbRender(); }
+      else if(s.k==="own")sbDo("watchAddGoal",id,{uid:sbUid("g"),side:s.side,pid,own:true,min:min(),dev:sbDev()});
+      else if(s.k==="gk")sbDo("watchSetKeeper",id,{uid:sbUid("k"),side:s.side,pid,min:Math.max(0,min()-1)});
+      else if(s.k==="inj"){ SB.step=Object.assign({},s,{pid}); sbRender(); } });
+    q("[data-sba]",b=>sbDo("watchAddGoal",id,{uid:sbUid("g"),side:s.side,pid:s.pid,ast:b.dataset.sba||null,min:min(),dev:sbDev()}));
+    q("[data-sbs]",b=>{ SB.step=Object.assign({},s,{side:b.dataset.sbs}); sbRender(); });
+    q("[data-sbh]",b=>sbDo("watchEvent",id,{uid:sbUid("i"),k:"inj",pid:s.pid,side:side(s.pid),hard:b.dataset.sbh==="1",min:min()}));
+    q("[data-sbx]",b=>{ SB.step=Object.assign({},s,{out:b.dataset.sbx}); sbRender(); });
+    q("[data-sbi]",b=>sbDo("watchEvent",id,{uid:sbUid("s"),k:"sub",side:s.side,out:s.out,in:b.dataset.sbi,min:min()}));
+    q("[data-sby]",()=>sbDo("watchFinish",id)); }
+  function confirmSb(){ try{ return window.confirm("Fermer la session ? L'essai est effacé partout (téléphones, montres, Sheet)."); }catch(e){ return true; } }
+  /* les highlights de l'essai (aperçu, rien n'est enregistré) */
+  function sbHighlights(music){ const m=SB.live&&SB.live.match; if(!m||!m.goals.length){ toast("Pas de but dans l'essai : pas de highlights."); return; }
+    const present=m.teams.blanc.concat(m.teams.rouge).map(p=>p.id), team={}; m.teams.blanc.forEach(p=>team[p.id]="blanc"); m.teams.rouge.forEach(p=>team[p.id]="rouge");
+    const rec={id:m.id,date:new Date(),present,team,layout:{},goals:m.goals.map(g=>Object.assign({},g)),mvp:null,keepers:m.keepers,lv:{pauses:(m.live&&m.live.pauses)||[],ev:(m.live&&m.live.ev)||[]},duree:Math.max(1,Math.round(sbElapsed()/60000)),essai:true};
+    playHighlights(m.id,music,{preview:true,rec}); }
+  /* la page suit l'essai en direct (toutes les 3 s), jamais gardé dans le téléphone */
+  function sbPoll(){ sbStop(); SB.timer=setInterval(async()=>{ if(location.hash.replace("#","")!=="adm-sb"||document.hidden){ if(location.hash.replace("#","")!=="adm-sb")sbStop(); return; } if(SB.busy||SB.step)return; await sbLoad(true); sbRender(); },3000);
+    SB.tick=setInterval(()=>{ const c=document.getElementById("sbClk"), m=SB.live&&SB.live.match; if(c&&m&&m.start&&m.statut!=="termine"){ const pz=(m.live&&m.live.pauses)||[]; c.textContent=(pz.length&&!pz[pz.length-1].b?"❚❚ ":"")+Math.floor(sbElapsed()/60000)+"'"; } },1000); }
+  async function v73Sb(B){ B.innerHTML='<div id="sbBody"><p class="rg-status">Chargement…</p></div>'; SB.step=null; await sbLoad(); sbRender(); sbPoll(); }
+  /* accueil des orgas : un petit bandeau pendant une session (lu à chaque chargement, jamais gardé) */
+  function sbHomeBand(){ let el=document.getElementById("sbBand"); const S=isAdmin()&&SB_SUM;
+    if(!S||!S.on){ if(el)el.remove(); return; }
+    if(!el){ el=document.createElement("a"); el.id="sbBand"; el.href="#adm-sb"; const h=document.querySelector("#home .brand"); if(!h)return; h.insertAdjacentElement("afterend",el); }
+    el.innerHTML='🧪 <b>Bac à sable en cours</b> · session de '+v65E(S.by||"?")+(S.statut==="termine"?" (terminé)":"")+' <span>Rejoindre ›</span>'; }
+  function v65AdminPage(r){ const B=$("#apBody"), park=$("#v65Park"); $("#apTitle").textContent=V65_AP[r]||""; v65TitleIcon("adminPage",{ajust:"scale","adm-pond":"sliders","adm-evt":"star","adm-themes":"palette","adm-essai":"flask","adm-sb":"flask","adm-formes":"star","adm-course":"troph","adm-id":"user"}[r]||"gear");
     [...B.children].forEach(c=>{ if(c.classList.contains("pcardbox"))park.appendChild(c); }); B.innerHTML="";
     if(r==="adm-formes"){ v654Formes(B); return; }
     if(r==="adm-course"){ v655Course(B); return; }
+    if(r==="adm-sb"){ v73Sb(B); return; }
     if(r==="ajust"){ const p=document.createElement("p"); p.className="rg-status v65-apsub"; p.textContent="D'après les 3 derniers matchs de chaque joueur. Rien ne change sans votre accord."; B.appendChild(p);
       if(!V65_ADJ){ openAdjust(); return; } V65_ADJ(B); return; }
     const box=document.getElementById(V65_APBOX[r]); if(box){ B.appendChild(box); try{ renderReglages(); }catch(e){} } }
@@ -10696,6 +10835,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   /* ===== Le carnet du coach (organisateurs) : règles et calculs de l'appli, avec les réglages en cours.
      À METTRE À JOUR À CHAQUE VERSION : CARNET_NEWS (en tête = la plus récente) et le tiroir concerné si une règle change. ===== */
   const CARNET_NEWS=[
+    ["v73","16 déc. 2026","🧪","<b>Le bac à sable</b> (orgas) : Admin › 🧪 Bac à sable : un match d'essai pour tester l'appli, les montres Pixel et l'Apple Watch ensemble ou à distance, avec chrono accéléré (x5, x10, x20) et les highlights de l'essai à la fin. Rien ne compte, aucune notif aux joueurs, tout s'efface à la fermeture."],
     ["v72.06","16 déc. 2026","🎵","<b>Highlights</b> : les orgas peuvent choisir la musique : pour un match (🎙️ Phrases : musique en haut, « 👁 Aperçu avec ces phrases » joue la vidéo avec) ou par défaut pour tous les matchs (Auto, toujours la 1 ou toujours la 2). Une même phrase ne sort plus jamais 2 fois dans une vidéo, et deux voix ne se chevauchent plus (la phrase du coup d'envoi ne mord plus sur le 1er but). Ménage dans les voix : chaque phrase est rangée là où elle sonne le mieux."],
     ["v72.05","16 déc. 2026","🎬","<b>Highlights : la citation de la fin</b> (écrite en bas sur l'écran final) suit maintenant le mot de la fin qu'on entend : Thierry Roland ou Paul Tchoukriel, selon celui choisi par l'orga ou tiré au sort."],
     ["v72.04","16 déc. 2026","🎙️","<b>Highlights : 4 combos</b> (102 voix en tout). Deux phrases du même commentateur qui s'enchaînent : Thierry Roland (« Ah, c'est superbe ! Quel pied ! »), Paul Tchoukriel (« Ce garçon est différent… Mais de quelle planète est-il venu ? » et « Un but exceptionnel ! Ce talent-là est au-dessus ! ») pour les beaux buts, Stéphane Guy (« C'est incroyable ! C'est pas possible ! ») pour les tournants et les remontadas. Ils se retirent dans le catalogue comme les autres phrases."],
@@ -10958,6 +11098,14 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
         "<p><b>Où la voir</b> : en touchant la notif (fermer = retour à l'accueil), ou avec le bouton <b>🎥 Gazette</b> sous l'heure et la date de l'affiche du match. <b>Ce bouton n'apparaît, pour tout le monde (orgas compris), qu'une fois la notif de la Gazette vraiment partie</b> (le script note l'envoi) et seulement pour le match le plus proche : avant, rien sur le match, pas de spoil. Les orgas ont l'aperçu dans Admin › Événements et notifications › 🎬 La Gazette (👁 Aperçu), toujours sur le match le plus proche avec les chiffres du moment. Pendant la vidéo : le <b>lecteur commun</b> (v70, le même pour toutes les vidéos) : pendant la lecture, juste un trait fin de progression en bas ; 1 toucher = les commandes (son en haut à gauche, « Passer » ou ✕ en haut à droite, ❚❚ au centre, curseur en bas pour aller où on veut), la vidéo continue ; elles se cachent seules après 3 s ou au toucher suivant ; en pause elles restent, un toucher les cache (écran figé) et un autre les fait revenir ; double toucher à gauche / à droite = −10 s / +10 s. Avant chaque vidéo, un écran de chargement attend les photos, les stats et les sons.</p>"+
         "<p><b>Figée pour chaque match (v69)</b> : jusqu'au coup d'envoi, la Gazette suit les changements (compo, forme, votes). Chaque fois que quelqu'un la regarde après sa sortie, la version vue est enregistrée dans l'onglet « Gazettes » du Google Sheet (la dernière vue avant le match gagne : chiffres et textes, les cartes sont redessinées avec leurs notes de l'époque). Une fois le match commencé puis terminé, le bouton 🎥 Gazette reste sous le titre du match (onglet Détail) et rejoue exactement celle-là. Les matchs d'avant la v69 n'en ont pas.</p>"+
         "<p><b>Au lancement</b> : un écran « Chargement… » le temps que l'appli recharge les données, attende les photos et que la vidéo charge tous ses sons, puis <b>la vidéo part toute seule</b> (pas de bouton à toucher, contrairement à la soirée de la Team of the Season, plus longue). Ouverte par la notif sans toucher l'écran, il arrive que le téléphone bloque le son : l'image part quand même et un bandeau « 🔊 Touche pour le son » branche le son au bon moment. Le ✕ en haut ferme à tout moment ; à la fin : « ↺ Revoir » ou « Fermer ».</p>"],
+      ["bac","🧪","Le bac à sable","Match d'essai avec les montres",
+        "<p><b>C'est quoi</b> (v73) : un faux match pour tester l'appli, les montres Pixel et l'Apple Watch, tous ensemble autour du téléphone ou à distance (on se prévient sur WhatsApp). <b>Rien ne compte</b> : stats, scores, Hall of Fame, rédac, pronos, Gazette, notes. <b>Aucune notif aux joueurs</b> : les notifs de l'essai (buts, fin) ne partent qu'aux orgas, marquées « 🧪 ESSAI ».</p>"+
+        "<p><b>Lancer</b> : Admin › 🧪 Bac à sable : les joueurs (ceux du dernier match par défaut, à toucher pour en ajouter ou en enlever), les équipes équilibrées automatiquement (🔀 Mélanger pour une autre compo, 🧤 = gardien), la vitesse du chrono, puis « 🧪 Lancer la session ». Une seule session à la fois.</p>"+
+        "<p><b>Le chrono accéléré</b> : normal, x5, x10 ou x20 (x5 = 10 min de jeu en 2 min), changeable pendant l'essai sans que le temps saute. Sur les montres, la minute avance par petits sauts, à chaque synchronisation.</p>"+
+        "<p><b>Les montres</b> : pendant la session, les montres Pixel et l'Apple Watch passent toutes seules sur l'essai (« 🧪 ESSAI » affiché), sans rien réinstaller. Elles reviennent toutes seules sur le vrai match à la fermeture.</p>"+
+        "<p><b>Pendant l'essai</b> : sur le téléphone, la page se met à jour toute seule (toutes les 3 s) : coup d'envoi, buts (buteur, passe, CSC), gardien, blessé (il continue / il sort), remplacement, pause, « ↶ Annuler mon dernier but », Terminer. Le déroulé montre qui a saisi quoi (📱 téléphone, ⌚ montre, ⌚ Apple). Les autres orgas rejoignent avec le bandeau violet « Bac à sable en cours » de l'accueil.</p>"+
+        "<p><b>À la fin</b> : « 🎬 Highlights » avec la musique 1 ou 2, pour vérifier la vidéo avec les buts et incidents de l'essai (pas de vote MVP). Puis <b>« 🗑 Fermer la session »</b> : tout est effacé, partout, d'un coup.</p>"+
+        "<p><b>Les garde-fous</b> : l'essai est rangé à part dans le Google Sheet (onglets « Bac à sable » et « Bac à sable · buts »), jamais dans les matchs ni gardé dans les téléphones (plus de match fantôme comme avec l'ancien match d'essai). Pas de session pendant un vrai match ni dans les 3 h avant : les montres restent alors sur le vrai match. Une session oubliée s'efface toute seule au bout de 3 h sans activité.</p>"],
       ["highlights","🎬","Les highlights du match","La vidéo des temps forts, commentée",
         '<p class="cn-rd">« Je crois qu\'après avoir vu ça, on peut mourir tranquille. » Thierry Roland</p>'+
         "<p><b>C'est quoi</b> (v71.03) : une vidéo d'environ 1 min 30 fabriquée par l'appli pour chaque match terminé : l'affiche et les deux équipes, puis tous les buts dans l'ordre avec le chrono, le score et la courbe du match. Les <b>moments clés</b> passent en grand (carte du buteur, passeur, une phrase écrite et la voix d'un commentateur) ; les autres buts défilent « au fil du match », 4 par page, avec la foule, les tribunes ou une phrase générale. Fin : 3 coups de sifflet, le score et l'équipe qui gagne, puis le tableau final (⭐ MVP en grand, 🧤 meilleur gardien, 🛡️ patron de la défense ; s'il en manque un, le meilleur buteur), puis le logo, sur la phrase de Thierry Roland.</p>"+
@@ -11324,7 +11472,7 @@ body.viewer .act[data-go=historique]{grid-column:1/-1;min-height:0;flex-directio
   if("serviceWorker" in navigator){
     let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(reloaded)return; reloaded=true; location.reload(); });
-    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 72.06 · 16 déc. 2026"; }catch(e){}
+    try{ const av=document.getElementById("appVer"); if(av)av.textContent="FUT 5V5 · version 73.01 · 16 déc. 2026"; }catch(e){}
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then(reg=>{ setInterval(()=>reg.update().catch(()=>{}),30*60*1000); }).catch(()=>{}); });
   }
 
